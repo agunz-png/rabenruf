@@ -1,95 +1,5 @@
 [
   {
-    "id": "bi-buhurt-15b3998f88f51b66",
-    "name": "St. Georgen Cup 2.0 2027",
-    "type": "Buhurt",
-    "date": "2027-09-04",
-    "start": "2027-09-04",
-    "end": "2027-09-04",
-    "country": "Deutschland",
-    "city": "Schneeberg",
-    "postcode": "08289",
-    "lat": 50.58811559999999,
-    "lng": 12.6258948,
-    "source": "https://www.buhurtinternational.com/tournament/st.-georgen-cup-2.0"
-  },
-  {
-    "id": "bi-buhurt-fb9c4c12b207a574",
-    "name": "Grenzwacht-Cup Ehrenberg - Ehrenberger Turniertage 2027",
-    "type": "Buhurt",
-    "date": "2027-01-30",
-    "start": "2027-01-30",
-    "end": "2027-01-30",
-    "country": "Österreich",
-    "city": "Gemeinde Reutte",
-    "postcode": "6600",
-    "lat": 47.46360809999999,
-    "lng": 10.7185448,
-    "source": "https://www.buhurtinternational.com/tournament/grenzwacht-cup-ehrenberg-ehrenberger-turniertage-2027"
-  },
-  {
-    "id": "bi-buhurt-195efa5a3a5b65b2",
-    "name": "Handlhof Fight - Buhurt 2027",
-    "type": "Buhurt",
-    "date": "2027-03-27",
-    "start": "2027-03-27",
-    "end": "2027-03-27",
-    "country": "Österreich",
-    "city": "Gattring-Raking",
-    "postcode": "3143",
-    "lat": 48.1579801,
-    "lng": 15.7470196,
-    "source": "https://www.buhurtinternational.com/tournament/handlhof-fight-buhurt"
-  },
-  {
-    "id": "bi-buhurt-809ed43810bfe6d5",
-    "name": "Handlhof Fight - Duel 2027",
-    "type": "Buhurt",
-    "date": "2027-02-27",
-    "start": "2027-02-27",
-    "end": "2027-02-27",
-    "country": "Österreich",
-    "city": "Racking 4",
-    "postcode": "",
-    "lat": 0.0,
-    "lng": 0.0,
-    "source": "https://www.buhurtinternational.com/tournament/handlhof-fight-i"
-  },
-  {
-    "id": "eu-source-ec817b8cdae63f27",
-    "name": "Weltenzauber - Mittelalter und Fantasyspektakulum",
-    "type": "Markt",
-    "date": "2027-02-19 bis 2027-02-21",
-    "start": "2027-02-19",
-    "end": "2027-02-21",
-    "country": "Schweiz",
-    "city": "Winterthur",
-    "postcode": "",
-    "source": "https://www.mirimor.ch/kalender/",
-    "websites": [
-      "http://www.turnei.ch"
-    ],
-    "website": "http://www.turnei.ch",
-    "source_provider": "Mirimor"
-  },
-  {
-    "id": "eu-source-fdf426cd743ba3e2",
-    "name": "Mittelalter Lenz Spektakel Wattwil",
-    "type": "Markt",
-    "date": "2027-04-23 bis 2027-04-25",
-    "start": "2027-04-23",
-    "end": "2027-04-25",
-    "country": "Schweiz",
-    "city": "Wattwil",
-    "postcode": "",
-    "source": "https://www.mirimor.ch/kalender/",
-    "websites": [
-      "http://www.turnei.ch"
-    ],
-    "website": "http://www.turnei.ch",
-    "source_provider": "Mirimor"
-  },
-  {
     "id": "eu-source-22c8979909dca943",
     "name": "Mittelaltermarkt Allmendingen",
     "type": "Markt",
@@ -104,23 +14,6 @@
       "http://www.caligatus-feleus.ch"
     ],
     "website": "http://www.caligatus-feleus.ch",
-    "source_provider": "Mirimor"
-  },
-  {
-    "id": "eu-source-07ba7edf9bb3098e",
-    "name": "Jahrmarkt Fischingen - 340 Jahre Marktrecht",
-    "type": "Markt",
-    "date": "2027-10-10 bis 2027-10-11",
-    "start": "2027-10-10",
-    "end": "2027-10-11",
-    "country": "Schweiz",
-    "city": "Fischingen",
-    "postcode": "",
-    "source": "https://www.mirimor.ch/kalender/",
-    "websites": [
-      "http://www.turnei.ch"
-    ],
-    "website": "http://www.turnei.ch",
     "source_provider": "Mirimor"
   },
   {
@@ -151,23 +44,6 @@
       "source": "https://mittelalter-bremgarten.ch",
       "method": "event-jsonld-or-labelled-day-text"
     }
-  },
-  {
-    "id": "eu-source-7d55cad473ee380c",
-    "name": "Mittelalter Halloweenspektakel",
-    "type": "Markt",
-    "date": "2027-10-29 bis 2027-10-31",
-    "start": "2027-10-29",
-    "end": "2027-10-31",
-    "country": "Schweiz",
-    "city": "Zürich",
-    "postcode": "",
-    "source": "https://www.mirimor.ch/kalender/",
-    "websites": [
-      "http://www.turnei.ch"
-    ],
-    "website": "http://www.turnei.ch",
-    "source_provider": "Mirimor"
   },
   {
     "id": "eu-source-f8be6bb4a0779f42",
@@ -401,7 +277,24 @@
       "https://historisches-handwerk.ch"
     ],
     "website": "https://historisches-handwerk.ch",
-    "source_provider": "Mirimor"
+    "source_provider": "Mirimor",
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2028-10-28",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "date": "2028-10-29",
+          "open": "10:00",
+          "close": "17:00"
+        }
+      ],
+      "source": "https://historisches-handwerk.ch",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
   },
   {
     "id": "eu-source-dc38b0e8ceb2c192",
@@ -500,26 +393,6 @@
     "lng": 8.5300545
   },
   {
-    "id": "eu-source-81e3ca6852e1093a",
-    "name": "ANNO 1250 – Archäologiepark Höxter",
-    "type": "Markt",
-    "date": "2027-07-10 bis 2027-07-11",
-    "start": "2027-07-10",
-    "end": "2027-07-11",
-    "country": "Deutschland",
-    "city": "Höxter",
-    "postcode": "37671",
-    "source": "https://fyndling.de/e/7c37c45606c27e96",
-    "venue": "Archäologiepark Corvey, Am Hafen 2A",
-    "info": "Mittelalter-Fest und Markt im Archäologiepark nahe dem UNESCO-Welterbe Corvey, mit Heerlagern und Ritterturnier.",
-    "website": "https://anno-events.de/",
-    "websites": [
-      "https://anno-events.de/"
-    ],
-    "lat": 51.7865686,
-    "lng": 9.3446713
-  },
-  {
     "id": "eu-source-694a32592ad64f8b",
     "name": "ANNO 1238 – Planwiesen zu Telgte",
     "type": "Markt",
@@ -598,46 +471,6 @@
     ],
     "lat": 51.7654608,
     "lng": 8.540892
-  },
-  {
-    "id": "eu-source-4d4fb686756ccd88",
-    "name": "Pforzheimer Mittelaltermarkt",
-    "type": "Markt",
-    "date": "2027-11-22 bis 2027-12-30",
-    "start": "2027-11-22",
-    "end": "2027-12-30",
-    "country": "Deutschland",
-    "city": "Pforzheim",
-    "postcode": "75175",
-    "source": "https://fyndling.de/e/b57560277ad98595",
-    "venue": "Blumenhof & Barfüßergasse",
-    "info": "Mittelaltermarkt in der Adventszeit am Blumenhof und in der Barfüßergasse, mit Musik, Gaukelei, Feuershow, Badehaus und Taverne.",
-    "website": "https://lebendiges-mittelalter.de/",
-    "websites": [
-      "https://lebendiges-mittelalter.de/"
-    ],
-    "lat": 48.8838651,
-    "lng": 8.7124973
-  },
-  {
-    "id": "eu-source-1c438da4133094bb",
-    "name": "ANNO 1280 Wyhnacht",
-    "type": "Markt",
-    "date": "2027-12-10 bis 2027-12-12",
-    "start": "2027-12-10",
-    "end": "2027-12-12",
-    "country": "Deutschland",
-    "city": "Gütersloh-Isselhorst",
-    "postcode": "33334",
-    "source": "https://fyndling.de/e/c9a147cdc71975d9",
-    "venue": "Rittergut Kruse, Niederröhrmannsweg 1",
-    "info": "Historischer Adventsmarkt auf dem Rittergut Kruse mit mittelalterlichem Markt, Heerlagern und Kulturprogramm.",
-    "website": "https://anno-events.de/",
-    "websites": [
-      "https://anno-events.de/"
-    ],
-    "lat": 51.9444993,
-    "lng": 8.4173254
   },
   {
     "id": "eu-source-b85436abe16649a0",
@@ -1742,18 +1575,6 @@
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
-    "id": "mittelalterkalender-ba6b2662b397ebc1",
-    "name": "Burgfrühling mit Mittelalterfest",
-    "type": "Markt",
-    "date": "2027-03-13 bis 2027-03-14",
-    "start": "2027-03-13",
-    "end": "2027-03-14",
-    "country": "Deutschland",
-    "city": "Wertheim",
-    "postcode": "97877",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
     "id": "mittelalterkalender-8f7fa2593876e1f8",
     "name": "Mittelaltermarkt auf Gut Wolfgangshof",
     "type": "Markt",
@@ -1955,18 +1776,6 @@
     "country": "Deutschland",
     "city": "Weimar",
     "postcode": "99423",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
-    "id": "mittelalterkalender-b5e9eee4ac62b361",
-    "name": "Historienspektakel Fort Kugelbake",
-    "type": "Markt",
-    "date": "2027-08-12 bis 2027-08-14",
-    "start": "2027-08-12",
-    "end": "2027-08-14",
-    "country": "Deutschland",
-    "city": "Cuxhaven",
-    "postcode": "27454",
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
