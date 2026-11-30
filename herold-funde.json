@@ -17,6 +17,23 @@
     "source_provider": "Mirimor"
   },
   {
+    "id": "eu-source-026cfd9f4d795477",
+    "name": "19. Historischer Handwerker und Warenmarkt zu Huttwil",
+    "type": "Markt",
+    "date": "2027-07-03 bis 2027-07-04",
+    "start": "2027-07-03",
+    "end": "2027-07-04",
+    "country": "Schweiz",
+    "city": "Huttwil",
+    "postcode": "",
+    "source": "https://www.mirimor.ch/kalender/",
+    "websites": [
+      "http://www.spycher-handwerk.ch"
+    ],
+    "website": "http://www.spycher-handwerk.ch",
+    "source_provider": "Mirimor"
+  },
+  {
     "id": "eu-source-3eb044140a7c2a2d",
     "name": "Mittelaltermarkt Bremgarten",
     "type": "Markt",
@@ -277,7 +294,24 @@
       "https://historisches-handwerk.ch"
     ],
     "website": "https://historisches-handwerk.ch",
-    "source_provider": "Mirimor"
+    "source_provider": "Mirimor",
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2028-10-28",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "date": "2028-10-29",
+          "open": "10:00",
+          "close": "17:00"
+        }
+      ],
+      "source": "https://historisches-handwerk.ch",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
   },
   {
     "id": "eu-source-dc38b0e8ceb2c192",
