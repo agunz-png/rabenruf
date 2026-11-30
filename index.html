@@ -5001,7 +5001,7 @@ async function ladeHeroldEntscheide(){
 const EVENT_SNAPSHOT_KEY = "rabenrufFavoriteEventSnapshots";
 const EVENT_NOTICE_KEY = "rabenrufFavoriteEventNotices";
 const EVENT_TRACKED_FIELDS = {
-  name:"Veranstaltung", date:"Datum", start:"Beginn", end:"Ende",
+  status:"Status", name:"Veranstaltung", date:"Datum", start:"Beginn", end:"Ende",
   hours:"Uhrzeit", city:"Ort", country:"Land", venue:"Veranstaltungsort",
   address:"Adresse", organizer:"Veranstalter", website:"Webseite", info:"Beschreibung"
 };
@@ -5249,6 +5249,8 @@ function eventStatus(event){
   const start = dateObject(event.start);
 
   const end = dateObject(event.end);
+
+  if(event.status === "cancelled") return "❌ Abgesagt";
 
   if(today >= start && today <= end){
 
@@ -6555,6 +6557,7 @@ function renderMapMarkers(){
   countrySelect.value = countries.includes(previousCountry) ? previousCountry : "Alle";
   const selectedType = typeSelect.value;
   const visible = current.filter(e => {
+    if(e.status === "cancelled") return false;
     if(countrySelect.value !== "Alle" && e.country !== countrySelect.value) return false;
     if(selectedType !== "Alle" && e.type !== selectedType && !(Array.isArray(e.tags) && e.tags.includes(selectedType))) return false;
     const lat = Number(e.lat), lng = Number(e.lng);
@@ -7212,7 +7215,7 @@ function renderHeroldZeitFunde(){
    '<p>'+link+'</p><p class="muted">Nur nach Prüfung des richtigen Veranstaltungsjahres freigeben.</p>'+
    (unique?'<p>Kalendereintrag: '+escapeHTML(unique.event.name||"")+'</p><button id="herold-hour-approve-'+index+'" onclick="heroldZeitFreigeben('+index+')">✅ Geprüfte Zeiten übernehmen</button>':
    '<p class="muted">Noch keine eindeutige Zuordnung zu einem bestätigten Datenbankeintrag.</p><button type="button" onclick="heroldZeitZielWaehlen('+index+')">🔗 Zuordnen & Bestätigung ermöglichen</button>')+
-   '<div class="buttonRow"><button type="button" onclick="heroldZeitVerwerfen('+index+')">❌ Vorschlag verwerfen</button></div></div></details>';
+   '<div class="buttonRow"><button type="button" onclick="heroldZeitVerwerfen('+index+')">'+(isCancellation?'❌ Absage verwerfen':'❌ Vorschlag verwerfen')+'</button></div></div></details>';
  }).join(""):'<p>Keine offenen Zeitvorschläge.</p>');
  [...box.querySelectorAll("details.herold-compact-card")].forEach(el=>{if(openKeys.has(el.dataset.reviewKey))el.open=true;});
 }
@@ -7517,12 +7520,16 @@ function renderHeroldUpdates(){
         (isNew?escapeHTML(shown):escapeHTML(oldShown)+' → '+escapeHTML(shown))+'</span></p>';
     }).join("");
     const id=String(request.id||"");
+    const isCancellation=event.status==="cancelled";
+    const cancellationDetails=isCancellation
+      ? '<div class="card" style="border-color:#963e30"><strong>❌ Mögliche Absage erkannt</strong><p>Bitte prüfe die Originalquelle. Erst nach deiner Bestätigung wird der Termin als abgesagt gekennzeichnet.</p><p><b>Fundstelle:</b> '+escapeHTML(event.cancellation_evidence||event.info||"")+'</p>'+(event.cancellation_source?'<p><a href="'+escapeHTML(event.cancellation_source)+'" target="_blank" rel="noopener noreferrer">Originalquelle öffnen</a></p>':'')+'</div>'
+      : '';
     return '<details class="card herold-compact-card"><summary><h3 class="herold-compact-title">'+escapeHTML(event.name||"Terminänderung")+(isNew?' <span class="muted">· Neuer Termin</span>':'')+'</h3>'+
       '<p class="herold-compact-meta">📅 '+escapeHTML(event.date||"")+'<br>📍 '+escapeHTML((event.city||"")+", "+(event.country||""))+'</p></summary>'+
-      '<div class="herold-compact-body">'+changes+
+      '<div class="herold-compact-body">'+cancellationDetails+changes+
       '<button class="btn" onclick="korrigiereTerminVorschlag(\''+id+'\')">✏️ Korrigieren</button>'+ 
-      '<button class="btn green" onclick="entscheideTerminAenderung(\''+id+'\',\'approve\')">'+(isNew?'✅ Termin freigeben':'✅ Änderung freigeben')+'</button>'+
-      '<button class="btn" onclick="entscheideTerminAenderung(\''+id+'\',\'reject\')">❌ Vorschlag verwerfen</button></div></details>';
+      '<button class="btn green" onclick="entscheideTerminAenderung(\''+id+'\',\'approve\')">'+(isCancellation?'✅ Absage bestätigen':(isNew?'✅ Termin freigeben':'✅ Änderung freigeben'))+'</button>'+
+      '<button class="btn" onclick="entscheideTerminAenderung(\''+id+'\',\'reject\')">'+(isCancellation?'❌ Absage verwerfen':'❌ Vorschlag verwerfen')+'</button></div></details>';
   }).join("");
 }
 

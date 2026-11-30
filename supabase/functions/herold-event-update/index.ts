@@ -89,6 +89,10 @@ function validEvent(value: unknown, eventId: string): Record<string, unknown> | 
     organizer: cleanText(raw.organizer, 160),
     info: cleanText(raw.info, 1200),
     hours: cleanText(raw.hours, 240),
+    status: raw.status === "cancelled" ? "cancelled" : "active",
+    cancellation_evidence: cleanText(raw.cancellation_evidence, 700),
+    cancellation_source: safeUrl(raw.cancellation_source),
+    cancellation_detected_at: cleanText(raw.cancellation_detected_at, 50),
   };
 }
 async function coordinatesFor(city: string, country: string): Promise<{lat:number;lng:number}|null> {

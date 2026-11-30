@@ -12,6 +12,7 @@ on:
       - herold_weitere_quellen.py
       - herold_zeiten.py
       - herold_zeiten_bestaetigt.py
+      - herold_absagen.py
       - test_herold_zeiten_bestaetigt.py
       - .github/workflows/herold.yml
 
@@ -26,6 +27,8 @@ concurrency:
 permissions:
 
   contents: write
+
+  id-token: write
 
 jobs:
 
@@ -489,6 +492,10 @@ jobs:
           print("Funde ohne gültiges Datum entfernt:", invalid_count)
           print("Verbleibende Funde:", len(kept))
           PY
+      - name: Bestätigte Veranstaltungen auf Absagen prüfen
+        run: |
+          python3 herold_absagen.py
+
       - name: Änderungen speichern
         run: |
           git config user.name "Rabenruf Herold"
