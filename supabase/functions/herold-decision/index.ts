@@ -346,6 +346,17 @@ Deno.serve(async (req: Request) => {
     return reply({ ok: true, action, event_id: eventId, event, ...(typeof locationWarning !== "undefined" && locationWarning ? { warning: locationWarning } : {}) });
   } catch (error) {
     console.error("Herold-Aktion fehlgeschlagen:", error);
-    return reply({ error: error instanceof Error ? error.message : "Herold-Aktion fehlgeschlagen." }, 500);
+    const detail = error instanceof Error
+      ? error.message
+      : typeof error === "object" && error !== null && "message" in error
+        ? String((error as { message: unknown }).message)
+        : "Herold-Aktion fehlgeschlagen.";
+    if (/DUPLICATE_EVENT|herold_event_dedupe_no_overlap/i.test(detail)) {
+      return reply({
+        error: "Diese Veranstaltung überschneidet sich mit einem bereits bestätigten Eintrag gleichen Namens und Ortes.",
+        code: "DUPLICATE_EVENT",
+      }, 409);
+    }
+    return reply({ error: detail }, 500);
   }
 });
