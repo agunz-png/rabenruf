@@ -7215,7 +7215,7 @@ function renderHeroldZeitFunde(){
    '<p>'+link+'</p><p class="muted">Nur nach Prüfung des richtigen Veranstaltungsjahres freigeben.</p>'+
    (unique?'<p>Kalendereintrag: '+escapeHTML(unique.event.name||"")+'</p><button id="herold-hour-approve-'+index+'" onclick="heroldZeitFreigeben('+index+')">✅ Geprüfte Zeiten übernehmen</button>':
    '<p class="muted">Noch keine eindeutige Zuordnung zu einem bestätigten Datenbankeintrag.</p><button type="button" onclick="heroldZeitZielWaehlen('+index+')">🔗 Zuordnen & Bestätigung ermöglichen</button>')+
-   '<div class="buttonRow"><button type="button" onclick="heroldZeitVerwerfen('+index+')">'+(isCancellation?'❌ Absage verwerfen':'❌ Vorschlag verwerfen')+'</button></div></div></details>';
+   '<div class="buttonRow"><button type="button" onclick="heroldZeitVerwerfen('+index+')">'+'❌ Vorschlag verwerfen'+'</button></div></div></details>';
  }).join(""):'<p>Keine offenen Zeitvorschläge.</p>');
  [...box.querySelectorAll("details.herold-compact-card")].forEach(el=>{if(openKeys.has(el.dataset.reviewKey))el.open=true;});
 }
