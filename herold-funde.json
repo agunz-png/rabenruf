@@ -492,6 +492,44 @@
     "lng": 9.0922768
   },
   {
+    "id": "eu-source-86d370889f478f07",
+    "name": "Dunkelbunter Szenemarkt",
+    "type": "Markt",
+    "date": "2027-03-13 bis 2027-03-14",
+    "start": "2027-03-13",
+    "end": "2027-03-14",
+    "country": "Deutschland",
+    "city": "Mechernich-Satzvey",
+    "postcode": "53894",
+    "source": "https://fyndling.de/e/2970eeaef5d7bc0e",
+    "venue": "Burg Satzvey",
+    "website": "https://www.burgsatzvey.de/veranstaltungen/dunkelbunter-szenemarkt-4/",
+    "websites": [
+      "https://www.burgsatzvey.de/veranstaltungen/dunkelbunter-szenemarkt-4/"
+    ],
+    "lat": 50.6206995,
+    "lng": 6.7041733
+  },
+  {
+    "id": "eu-source-0864a373d20dca10",
+    "name": "25. Osterspektakulum",
+    "type": "Markt",
+    "date": "2027-03-27 bis 2027-03-29",
+    "start": "2027-03-27",
+    "end": "2027-03-29",
+    "country": "Deutschland",
+    "city": "Freital",
+    "postcode": "01705",
+    "source": "https://fyndling.de/e/7e5ad9f3bda6cd19",
+    "venue": "Schloß Burgk",
+    "website": "http://www.mittelalterspectaculum.de/",
+    "websites": [
+      "http://www.mittelalterspectaculum.de/"
+    ],
+    "lat": 50.9946012,
+    "lng": 13.6515834
+  },
+  {
     "id": "eu-source-f2621056e7eb91df",
     "name": "Landgrafentage",
     "type": "Markt",
@@ -528,6 +566,25 @@
     ],
     "lat": 52.5108903,
     "lng": 14.3286407
+  },
+  {
+    "id": "eu-source-cc893670449e4af6",
+    "name": "Mittelalterfestival",
+    "type": "Markt",
+    "date": "2027-04-16 bis 2027-04-18",
+    "start": "2027-04-16",
+    "end": "2027-04-18",
+    "country": "Schweiz",
+    "city": "Laupen",
+    "postcode": "3177",
+    "source": "https://fyndling.de/e/f79b2a4aa9d5b4aa",
+    "venue": "Schloss Laupen",
+    "website": "http://www.caligatus-feleus.ch/",
+    "websites": [
+      "http://www.caligatus-feleus.ch/"
+    ],
+    "lat": 46.9064578,
+    "lng": 7.2399673
   },
   {
     "id": "eu-source-9b0212c8bfe5a59d",
@@ -580,16 +637,16 @@
     }
   },
   {
-    "id": "eu-source-fcebbe5a873c7142",
+    "id": "eu-source-5788e4e4571860dc",
     "name": "Mittelalter- LARP- und Reenactment Flohmarkt",
     "type": "Markt",
-    "date": "2027-05-02 bis 2027-05-02",
-    "start": "2027-05-02",
-    "end": "2027-05-02",
+    "date": "2027-04-25 bis 2027-04-25",
+    "start": "2027-04-25",
+    "end": "2027-04-25",
     "country": "Deutschland",
     "city": "Büdingen",
     "postcode": "63654",
-    "source": "https://fyndling.de/e/efd88c3a8f624b26",
+    "source": "https://fyndling.de/e/6bf422ed404bcd81",
     "venue": "Im Hirschgraben neben dem Jerusalemer Tor",
     "website": "https://www.mittelalterverein-buedingen.de/termine-2026/",
     "websites": [
@@ -597,6 +654,56 @@
     ],
     "lat": 50.2868427,
     "lng": 9.1073152
+  },
+  {
+    "id": "eu-source-b10f0a2cfb92c145",
+    "name": "5. Mittelalter-Spektakulum",
+    "type": "Markt",
+    "date": "2027-04-30 bis 2027-05-02",
+    "start": "2027-04-30",
+    "end": "2027-05-02",
+    "country": "Deutschland",
+    "city": "Rostock",
+    "postcode": "18106",
+    "source": "https://fyndling.de/e/2eee15ec5568c276",
+    "venue": "IGA-Park - Schmarl-Dorf 40",
+    "website": "http://www.mittelalterspectaculum.de/",
+    "websites": [
+      "http://www.mittelalterspectaculum.de/"
+    ],
+    "lat": 54.1276245,
+    "lng": 12.0540892
+  },
+  {
+    "id": "eu-source-7b53323add53e108",
+    "name": "Hexennacht",
+    "type": "Markt",
+    "date": "2027-04-30 bis 2027-05-01",
+    "start": "2027-04-30",
+    "end": "2027-05-01",
+    "country": "Deutschland",
+    "city": "Mechernich-Satzvey",
+    "postcode": "53894",
+    "source": "https://fyndling.de/e/414ea7e7eacbbfea",
+    "venue": "Burg Satzvey",
+    "website": "https://www.burgsatzvey.de/veranstaltungen/hexennacht-2027/",
+    "websites": [
+      "https://www.burgsatzvey.de/veranstaltungen/hexennacht-2027/"
+    ],
+    "lat": 50.6206995,
+    "lng": 6.7041733,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-04-30",
+          "open": "10:00",
+          "close": "16:00"
+        }
+      ],
+      "source": "https://www.burgsatzvey.de/veranstaltungen/hexennacht-2027/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
   },
   {
     "id": "eu-source-11a570dab1c3f036",
@@ -704,6 +811,25 @@
     }
   },
   {
+    "id": "eu-source-c33bebb0ec3c9a7c",
+    "name": "Mittelalter Spectaculum",
+    "type": "Markt",
+    "date": "2027-07-16 bis 2027-07-18",
+    "start": "2027-07-16",
+    "end": "2027-07-18",
+    "country": "Deutschland",
+    "city": "Greifenstein",
+    "postcode": "35753",
+    "source": "https://fyndling.de/e/c5a0794866d01020",
+    "venue": "Burg Greifenstein",
+    "website": "http://www.vpz-veranstaltungen.de/",
+    "websites": [
+      "http://www.vpz-veranstaltungen.de/"
+    ],
+    "lat": 50.591799,
+    "lng": 8.2370296
+  },
+  {
     "id": "eu-source-2d3ab76991aff844",
     "name": "Mittelalterlich Phantasie Spectaculum",
     "type": "Markt",
@@ -783,6 +909,25 @@
       "source": "https://www.spectaculum.de/termine/rastede/",
       "method": "event-jsonld-or-labelled-day-text"
     }
+  },
+  {
+    "id": "eu-source-44e53ff249798742",
+    "name": "Mittelalter-Spektakulum",
+    "type": "Markt",
+    "date": "2027-09-04 bis 2027-09-05",
+    "start": "2027-09-04",
+    "end": "2027-09-05",
+    "country": "Deutschland",
+    "city": "Ottendorf-Okrilla",
+    "postcode": "01458",
+    "source": "https://fyndling.de/e/84e5b156c6f71247",
+    "venue": "Schloß Hermsdorf",
+    "website": "http://www.mittelalterspectaculum.de/",
+    "websites": [
+      "http://www.mittelalterspectaculum.de/"
+    ],
+    "lat": 51.1744296,
+    "lng": 13.8152643
   },
   {
     "id": "eu-source-5ef421b0be54f0b2",
@@ -951,6 +1096,24 @@
     "lng": 10.6782253
   },
   {
+    "id": "eu-source-593a7b2b6bfc4c6f",
+    "name": "Viking Rock Festival",
+    "type": "Markt",
+    "date": "2027-05-21 bis 2027-05-23",
+    "start": "2027-05-21",
+    "end": "2027-05-23",
+    "country": "Schweiz",
+    "city": "Allmendingen",
+    "postcode": "3112",
+    "source": "https://fyndling.de/e/64d070e2bc9e4928",
+    "website": "http://www.caligatus-feleus.ch/",
+    "websites": [
+      "http://www.caligatus-feleus.ch/"
+    ],
+    "lat": 46.9154842,
+    "lng": 7.5209106
+  },
+  {
     "id": "eu-source-f94ab254e3baf7b4",
     "name": "Sagenmarkt",
     "type": "Markt",
@@ -1041,6 +1204,24 @@
     "lng": 7.1539488
   },
   {
+    "id": "eu-source-c9dc01bed0e1620b",
+    "name": "Mittelalterfestival",
+    "type": "Markt",
+    "date": "2027-07-23 bis 2027-07-25",
+    "start": "2027-07-23",
+    "end": "2027-07-25",
+    "country": "Schweiz",
+    "city": "Burgdorf",
+    "postcode": "3401",
+    "source": "https://fyndling.de/e/08e7fb8790424fbe",
+    "website": "http://www.caligatus-feleus.ch/",
+    "websites": [
+      "http://www.caligatus-feleus.ch/"
+    ],
+    "lat": 47.0566761,
+    "lng": 7.6245438
+  },
+  {
     "id": "eu-source-7433be65fee52dad",
     "name": "Mittelaltermarkt",
     "type": "Markt",
@@ -1077,6 +1258,24 @@
     "lng": 9.1828359
   },
   {
+    "id": "eu-source-409c2a50ad1212d8",
+    "name": "Mittelalterfestival",
+    "type": "Markt",
+    "date": "2027-09-17 bis 2027-09-19",
+    "start": "2027-09-17",
+    "end": "2027-09-19",
+    "country": "Schweiz",
+    "city": "Biel",
+    "postcode": "2500",
+    "source": "https://fyndling.de/e/2d811daec447e07b",
+    "website": "http://www.caligatus-feleus.ch/",
+    "websites": [
+      "http://www.caligatus-feleus.ch/"
+    ],
+    "lat": 47.1381723,
+    "lng": 7.2554076
+  },
+  {
     "id": "eu-source-59e1f6187b98cc0e",
     "name": "Zwiebelmarkt Apolda",
     "type": "Markt",
@@ -1111,6 +1310,24 @@
     ],
     "lat": 50.9829805,
     "lng": 11.3235477
+  },
+  {
+    "id": "eu-source-a6059605c5463bcd",
+    "name": "Mittelaltermarkt Aubing-München",
+    "type": "Markt",
+    "date": "2027-02-11 bis 2027-02-14",
+    "start": "2027-02-11",
+    "end": "2027-02-14",
+    "country": "Deutschland",
+    "city": "Aubing-München",
+    "postcode": "",
+    "source": "https://fyndling.de/e/315c8f22f54c0808",
+    "website": "https://www.turbaevents.de/termine/aubing/",
+    "websites": [
+      "https://www.turbaevents.de/termine/aubing/"
+    ],
+    "lat": 48.1584371,
+    "lng": 11.4140662
   },
   {
     "id": "eu-source-0028cfb4c1f208f8",
@@ -1776,6 +1993,18 @@
     "country": "Deutschland",
     "city": "Weimar",
     "postcode": "99423",
+    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
+  },
+  {
+    "id": "mittelalterkalender-04190885e950108c",
+    "name": "33. Mittelalterstadtfest Bad Langensalza",
+    "type": "Markt",
+    "date": "2027-08-22 bis 2027-08-22",
+    "start": "2027-08-22",
+    "end": "2027-08-22",
+    "country": "Deutschland",
+    "city": "Bad Langensalza",
+    "postcode": "99947",
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {

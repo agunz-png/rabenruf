@@ -77,11 +77,25 @@
     "end": "2026-12-13"
   },
   {
+    "candidate_id": "eu-source-64c876809cdf6087",
+    "approved_event_id": "mittelalterkalender-a0e4442dfd209fcc",
+    "name": "1. Historisches Markttreiben zu Helmbrechts",
+    "start": "2027-02-13",
+    "end": "2027-02-14"
+  },
+  {
     "candidate_id": "eu-source-65211b119514ccbb",
     "approved_event_id": "mittelalterkalender-1acde9995fc717d4",
     "name": "ANNO 1280",
     "start": "2027-05-27",
     "end": "2027-05-30"
+  },
+  {
+    "candidate_id": "eu-source-6c521777e676d728",
+    "approved_event_id": "mittelalterkalender-113c0d5aae3b5c46",
+    "name": "Bal Renaissance - Danse Medievale",
+    "start": "2027-03-06",
+    "end": "2027-03-06"
   },
   {
     "candidate_id": "eu-source-6e07033aab60011f",
@@ -96,6 +110,13 @@
     "name": "Mittelalterlicher Weihnachtsmarkt",
     "start": "2026-12-04",
     "end": "2026-12-04"
+  },
+  {
+    "candidate_id": "eu-source-799fc26f6199476d",
+    "approved_event_id": "mittelalterkalender-348527f8a417d2de",
+    "name": "Burg und Pferd",
+    "start": "2027-05-27",
+    "end": "2027-05-30"
   },
   {
     "candidate_id": "eu-source-7f4e10146380db27",
