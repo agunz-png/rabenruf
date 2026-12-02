@@ -7040,39 +7040,29 @@ function heroldDateRange(event){
 function heroldSameEvent(a,b){
   if(!a || !b) return false;
   const datesA=heroldDateRange(a), datesB=heroldDateRange(b);
-  // Different date ranges are not automatically merged: an overlap alone is insufficient.
+  // An overlap alone is insufficient; both start and end must match.
   if(!datesA || !datesB || datesA.start!==datesB.start || datesA.end!==datesB.end) return false;
   const countryA=heroldNorm(a.country), countryB=heroldNorm(b.country);
-  if(countryA && countryB && countryA!==countryB) return false;
+  if(!countryA || !countryB || countryA!==countryB) return false;
   const cityA=heroldCityNorm(a.city), cityB=heroldCityNorm(b.city);
-  // Some sources accidentally put an organizer or the event title into the city field.
-  // Only bypass that malformed location when the distinctive title, country and full dates match.
-  if(cityA && cityB && cityA!==cityB){
-    const malformed = event => {
-      const city=heroldNorm(event.city), name=heroldNorm(event.name);
-      return city===name || city==="neues ok";
-    };
-    const sameTitle=heroldNorm(a.name)===heroldNorm(b.name);
-    const distinctive=heroldNameTokens(a.name).length>=2;
-    const knownCityAlias = sameTitle && (
-      (heroldNorm(a.name)==="mittelaltermarkt zu basselstorff" &&
-       [cityA,cityB].sort().join("|")==="basselstorff|bassersdorf") ||
-      (heroldNorm(a.name)==="mittelaltermarkt herrendingen" &&
-       [cityA,cityB].sort().join("|")==="eschenbach|eschenbach lu") ||
-      (heroldNorm(a.name)==="keltisches erntefest" &&
-       datesA.start==="2027-07-31" && datesA.end==="2027-08-01" &&
-       cityA.includes("kelbra") && cityB.includes("kelbra"))
-    );
-    if(!(countryA && countryA===countryB && (knownCityAlias || (sameTitle && distinctive && (malformed(a)||malformed(b)))))) return false;
-  }
+  const postcodeA=String(a.postcode||"").replace(/\D/g,"");
+  const postcodeB=String(b.postcode||"").replace(/\D/g,"");
+  const samePostcode=postcodeA.length>=4 && postcodeA===postcodeB;
+  const sameCity=Boolean(cityA && cityB && cityA===cityB);
+  const samePlace=sameCity || samePostcode;
   const tokensA=heroldNameTokens(a.name),tokensB=heroldNameTokens(b.name);
   const nameA=tokensA.join(" "),nameB=tokensB.join(" ");
-  if(!nameA || !nameB) return false;
-  // Names alone are insufficient: missing locations require manual review.
-  if(!cityA || !cityB || !countryA || !countryB) return false;
+  if(!nameA || !nameB || !samePlace) return false;
   if(nameA===nameB) return true;
-  // Similar titles can be separate events: never hide automatically.
-  return false;
+
+  // Source and calendar titles may differ. Only treat them as the same when
+  // full dates, country, exact place/postcode and official website also agree.
+  const hosts=event=>[event.website,event.url,...(Array.isArray(event.websites)?event.websites:[])]
+    .map(value=>String(value||"").trim().toLowerCase()
+      .replace(/^https?:\/\//,"").replace(/^www\./,"").split(/[/?#]/)[0])
+    .filter(Boolean);
+  const websiteA=new Set(hosts(a));
+  return hosts(b).some(host=>websiteA.has(host));
 }
 function heroldDeduplicate(list,existing=[]){
   const kept=[];
