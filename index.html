@@ -7049,7 +7049,18 @@ function heroldSameEvent(a,b){
   const postcodeB=String(b.postcode||"").replace(/\D/g,"");
   const samePostcode=postcodeA.length>=4 && postcodeA===postcodeB;
   const sameCity=Boolean(cityA && cityB && cityA===cityB);
-  const samePlace=sameCity || samePostcode;
+  const sameTitle=heroldNorm(a.name)===heroldNorm(b.name);
+  const malformed=event=>{
+    const city=heroldNorm(event.city),name=heroldNorm(event.name);
+    return city===name||city==="neues ok";
+  };
+  const knownCityAlias=sameTitle&&(
+    (heroldNorm(a.name)==="mittelaltermarkt zu basselstorff"&&[cityA,cityB].sort().join("|")==="basselstorff|bassersdorf")||
+    (heroldNorm(a.name)==="mittelaltermarkt herrendingen"&&[cityA,cityB].sort().join("|")==="eschenbach|eschenbach lu")||
+    (heroldNorm(a.name)==="keltisches erntefest"&&datesA.start==="2027-07-31"&&datesA.end==="2027-08-01"&&cityA.includes("kelbra")&&cityB.includes("kelbra"))
+  );
+  const malformedCityAlias=sameTitle&&heroldNameTokens(a.name).length>=2&&(malformed(a)||malformed(b));
+  const samePlace=sameCity||samePostcode||knownCityAlias||malformedCityAlias;
   const tokensA=heroldNameTokens(a.name),tokensB=heroldNameTokens(b.name);
   const nameA=tokensA.join(" "),nameB=tokensB.join(" ");
   if(!nameA || !nameB || !samePlace) return false;
