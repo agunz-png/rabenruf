@@ -1,10 +1,15 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const APP_ORIGIN = "https://agunz-png.github.io";
+const ALLOWED_ORIGINS = new Set([
+  "https://agunz-png.github.io",
+  "https://rabenruf-test.vercel.app",
+  "https://rabenruf.ch",
+  "https://www.rabenruf.ch",
+]);
 const ADMIN_EMAIL = "agunz@bluewin.ch";
 const corsHeaders = {
-  "Access-Control-Allow-Origin": APP_ORIGIN,
+  "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Vary": "Origin",
@@ -130,7 +135,8 @@ async function coordinatesFor(city: string, country: string): Promise<{lat:numbe
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return reply({ error: "Methode nicht erlaubt." }, 405);
-  if (req.headers.get("Origin") !== APP_ORIGIN) return reply({ error: "Diese Herkunft ist nicht zugelassen." }, 403);
+  const origin = req.headers.get("Origin") || "";
+  if (!ALLOWED_ORIGINS.has(origin)) return reply({ error: "Diese Herkunft ist nicht zugelassen." }, 403);
 
   const authHeader = req.headers.get("Authorization");
   const token = authHeader?.replace(/^Bearer\s+/i, "");
