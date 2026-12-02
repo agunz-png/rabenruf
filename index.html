@@ -7066,7 +7066,12 @@ function heroldSameEvent(a,b){
   if(!nameA || !nameB || !samePlace) return false;
   if(nameA===nameB) return true;
 
-  // Source and calendar titles may differ. Only treat them as the same when
+  // Fyndling often uses the generic title "Mittelalterfestival". With an
+  // exact country, full date range and place match, this is a duplicate candidate.
+  const genericTitles=new Set(["mittelalterfestival","mittelaltermarkt","mittelaltermarkt festival"]);
+  if(genericTitles.has(nameA)||genericTitles.has(nameB)) return true;
+
+  // Other source and calendar titles may differ. Only treat them as the same when
   // full dates, country, exact place/postcode and official website also agree.
   const hosts=event=>[event.website,event.url,...(Array.isArray(event.websites)?event.websites:[])]
     .map(value=>String(value||"").trim().toLowerCase()
