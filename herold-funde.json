@@ -322,24 +322,7 @@
       "https://historisches-handwerk.ch"
     ],
     "website": "https://historisches-handwerk.ch",
-    "source_provider": "Mirimor",
-    "hoursReview": {
-      "status": "pending",
-      "dailyHours": [
-        {
-          "date": "2028-10-28",
-          "open": "10:00",
-          "close": "18:00"
-        },
-        {
-          "date": "2028-10-29",
-          "open": "10:00",
-          "close": "17:00"
-        }
-      ],
-      "source": "https://historisches-handwerk.ch",
-      "method": "event-jsonld-or-labelled-day-text"
-    }
+    "source_provider": "Mirimor"
   },
   {
     "id": "eu-source-dc38b0e8ceb2c192",
@@ -594,6 +577,25 @@
     "lng": 7.2399673
   },
   {
+    "id": "eu-source-4f611bbd9cf9875b",
+    "name": "Ritterfest Maria Enzersdorf",
+    "type": "Markt",
+    "date": "2027-04-17 bis 2027-04-18",
+    "start": "2027-04-17",
+    "end": "2027-04-18",
+    "country": "Österreich",
+    "city": "Maria Enzersdorf",
+    "postcode": "2344",
+    "source": "https://fyndling.de/e/ef531761b6b9549c",
+    "venue": "Burgwiese Burg Liechtenstein",
+    "website": "https://www.mittelalterevent.com/termine.php#Termin_308",
+    "websites": [
+      "https://www.mittelalterevent.com/termine.php#Termin_308"
+    ],
+    "lat": 48.0964395,
+    "lng": 16.2849904
+  },
+  {
     "id": "eu-source-9b0212c8bfe5a59d",
     "name": "Mysterland Markt",
     "type": "Markt",
@@ -611,6 +613,25 @@
     ],
     "lat": 52.0459949,
     "lng": 7.1005455
+  },
+  {
+    "id": "eu-source-7757e3102c22f97a",
+    "name": "Ritterfest zu Katzenberg",
+    "type": "Markt",
+    "date": "2027-04-24 bis 2027-04-25",
+    "start": "2027-04-24",
+    "end": "2027-04-25",
+    "country": "Österreich",
+    "city": "Kirchdorf am Inn",
+    "postcode": "4982",
+    "source": "https://fyndling.de/e/025ae2768331f5f3",
+    "venue": "Schlosspark Katzenberg",
+    "website": "https://www.mittelalterevent.com/termine.php",
+    "websites": [
+      "https://www.mittelalterevent.com/termine.php"
+    ],
+    "lat": 48.2943094,
+    "lng": 13.2819617
   },
   {
     "id": "eu-source-d76eb01ecee6acaf",
@@ -642,6 +663,25 @@
       "source": "https://www.spectaculum.de/termine/saeckingen/",
       "method": "event-jsonld-or-labelled-day-text"
     }
+  },
+  {
+    "id": "eu-source-cda100643cd4d695",
+    "name": "Ritterfest Hirschstetten",
+    "type": "Markt",
+    "date": "2027-05-01 bis 2027-05-02",
+    "start": "2027-05-01",
+    "end": "2027-05-02",
+    "country": "Österreich",
+    "city": "Wien",
+    "postcode": "1220",
+    "source": "https://fyndling.de/e/f4237c8b981a4e62",
+    "venue": "Hirschstetten",
+    "website": "https://www.mittelalterevent.com/termine.php",
+    "websites": [
+      "https://www.mittelalterevent.com/termine.php"
+    ],
+    "lat": 48.2188854,
+    "lng": 16.4949074
   },
   {
     "id": "eu-source-11a570dab1c3f036",
@@ -711,6 +751,44 @@
     ],
     "lat": 50.4598574,
     "lng": 8.7364118
+  },
+  {
+    "id": "eu-source-53b3e28fe1a54942",
+    "name": "Ritterfest Taggerhof",
+    "type": "Markt",
+    "date": "2027-05-22 bis 2027-05-23",
+    "start": "2027-05-22",
+    "end": "2027-05-23",
+    "country": "Österreich",
+    "city": "Kainbach-Hönigtal",
+    "postcode": "8301",
+    "source": "https://fyndling.de/e/821b27e463f9d7ce",
+    "venue": "Taggerhof",
+    "website": "https://www.mittelalterevent.com/termine.php",
+    "websites": [
+      "https://www.mittelalterevent.com/termine.php"
+    ],
+    "lat": 47.0931769,
+    "lng": 15.5631674
+  },
+  {
+    "id": "eu-source-7f51145e1e367326",
+    "name": "Familienfest am Taggerhof",
+    "type": "Markt",
+    "date": "2027-05-29 bis 2027-05-30",
+    "start": "2027-05-29",
+    "end": "2027-05-30",
+    "country": "Österreich",
+    "city": "Kainbach-Hönigtal",
+    "postcode": "8301",
+    "source": "https://fyndling.de/e/60e2c6fbc7c77f39",
+    "venue": "Taggerhof",
+    "website": "https://www.mittelalterevent.com/termine.php",
+    "websites": [
+      "https://www.mittelalterevent.com/termine.php"
+    ],
+    "lat": 47.0931769,
+    "lng": 15.5631674
   },
   {
     "id": "eu-source-488092049c371bbf",
@@ -849,6 +927,44 @@
     }
   },
   {
+    "id": "eu-source-0e8f2a9dc662c4e3",
+    "name": "Ritterturnier zu Pferde Burg Clam",
+    "type": "Markt",
+    "date": "2027-09-04 bis 2027-09-05",
+    "start": "2027-09-04",
+    "end": "2027-09-05",
+    "country": "Österreich",
+    "city": "Sperken",
+    "postcode": "4352",
+    "source": "https://fyndling.de/e/4e1e03e9b97ae4ba",
+    "venue": "Burg Clam",
+    "website": "https://www.mittelalterevent.com/termine.php",
+    "websites": [
+      "https://www.mittelalterevent.com/termine.php"
+    ],
+    "lat": 48.252,
+    "lng": 14.765
+  },
+  {
+    "id": "eu-source-82b2299dc75f688e",
+    "name": "Ritterturnier zu Pferde Laxenburg",
+    "type": "Markt",
+    "date": "2027-09-18 bis 2027-09-19",
+    "start": "2027-09-18",
+    "end": "2027-09-19",
+    "country": "Österreich",
+    "city": "Laxenburg",
+    "postcode": "2361",
+    "source": "https://fyndling.de/e/acc437f9d0a31497",
+    "venue": "Schlosspark Laxenburg",
+    "website": "https://www.mittelalterevent.com/termine.php",
+    "websites": [
+      "https://www.mittelalterevent.com/termine.php"
+    ],
+    "lat": 48.0686831,
+    "lng": 16.3561206
+  },
+  {
     "id": "eu-source-5ef421b0be54f0b2",
     "name": "Mittelaltermarkt",
     "type": "Markt",
@@ -904,6 +1020,25 @@
     ],
     "lat": 49.3525958,
     "lng": 7.1189671
+  },
+  {
+    "id": "eu-source-89baa44d33fa09d8",
+    "name": "Mittelalterlicher Weihnachtsmarkt Burg Clam",
+    "type": "Markt",
+    "date": "2027-11-13 bis 2027-11-14",
+    "start": "2027-11-13",
+    "end": "2027-11-14",
+    "country": "Österreich",
+    "city": "Sperken",
+    "postcode": "4352",
+    "source": "https://fyndling.de/e/899f5b497271d3eb",
+    "venue": "Burg Clam",
+    "website": "https://www.mittelalterevent.com/termine.php",
+    "websites": [
+      "https://www.mittelalterevent.com/termine.php"
+    ],
+    "lat": 48.252,
+    "lng": 14.765
   },
   {
     "id": "eu-source-c7d1168796418379",
