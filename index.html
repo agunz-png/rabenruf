@@ -1054,18 +1054,7 @@ h2{font-size:clamp(21px,5.5vw,25px);line-height:1.3;overflow-wrap:break-word;}
 
     </button>
 
-    <button
-
-      id="chipReenactment"
-
-      class="chip"
-      onclick="setType('Reenactment')">
-
-      🛡️ Reenactment
-
-    </button>
-
-    <button
+<button
 
       id="chipBuhurt"
 
@@ -1138,13 +1127,13 @@ h2{font-size:clamp(21px,5.5vw,25px);line-height:1.3;overflow-wrap:break-word;}
 
   </div>
 
-  <div class="mapCompactFilters"><select id="mapCountryFilter" aria-label="Land filtern" onchange="renderMapMarkers()"><option value="Alle">🌍 Alle Länder</option></select><select id="mapTypeFilter" aria-label="Kategorie filtern" onchange="renderMapMarkers()"><option value="Alle">Alle Kategorien</option><option value="Buhurt">⚔️ Buhurt</option><option value="Markt">🏰 Markt</option><option value="Lager">🏕️ Lager</option><option value="MPS">🎭 MPS</option><option value="Reenactment">🛡️ Reenactment</option></select></div>
+  <div class="mapCompactFilters"><select id="mapCountryFilter" aria-label="Land filtern" onchange="renderMapMarkers()"><option value="Alle">🌍 Alle Länder</option></select><select id="mapTypeFilter" aria-label="Kategorie filtern" onchange="renderMapMarkers()"><option value="Alle">Alle Kategorien</option><option value="Buhurt">⚔️ Buhurt</option><option value="Markt">🏰 Markt</option><option value="Lager">🏕️ Lager</option><option value="MPS">🎭 MPS</option></select></div>
   <div id="mapCount" class="mapCount" aria-live="polite"></div>
   <div id="map"></div>
 
   <div class="notice">
 
-    🔴 Buhurt · 🟠 Markt · 🔵 Lager · 🟣 MPS · 🟢 Reenactment. Zahlen zeigen gruppierte Veranstaltungen. Hineinzoomen für einzelne Termine.
+    🔴 Buhurt · 🟠 Markt · 🔵 Lager · 🟣 MPS. Zahlen zeigen gruppierte Veranstaltungen. Hineinzoomen für einzelne Termine.
 
   </div>
 
@@ -1168,7 +1157,6 @@ h2{font-size:clamp(21px,5.5vw,25px);line-height:1.3;overflow-wrap:break-word;}
     <button class="chip" data-type="MPS" onclick="setCalendarType('MPS')">⚔️ MPS</button>
     <button class="chip" data-type="Markt" onclick="setCalendarType('Markt')">🏰 Märkte</button>
     <button class="chip" data-type="Lager" onclick="setCalendarType('Lager')">🏕️ Lager</button>
-    <button class="chip" data-type="Reenactment" onclick="setCalendarType('Reenactment')">🛡️ Reenactment</button>
     <button class="chip" data-type="Buhurt" onclick="setCalendarType('Buhurt')">⚔️ Buhurt</button>
   </div>
 
