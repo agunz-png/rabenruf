@@ -99,7 +99,7 @@ Deno.serve(async (req: Request) => {
     return reply({ error: "Für diese Herold-Aktion ist kein bestätigtes Admin-Konto angemeldet." }, 403);
   }
 
-  let payload: { action?: string; event_id?: string; approved_event_id?: string; overrides?: Record<string, unknown> };
+  let payload: { action?: string; event_id?: string; approved_event_id?: string; manual_confirmation?: boolean; overrides?: Record<string, unknown> };
   try { payload = await req.json(); } catch { return reply({ error: "Ungültige Anfrage." }, 400); }
   const action = payload.action;
   const eventId = String(payload.event_id || "").trim();
@@ -134,7 +134,7 @@ Deno.serve(async (req: Request) => {
         .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
       const city = (value: unknown) => canonical(value).replace(/\b(?:ag|ai|ar|be|bl|bs|fr|ge|gl|gr|ju|lu|ne|nw|ow|sg|sh|so|sz|tg|ti|ur|vd|vs|zg|zh)$/, "").trim();
       const title = (value: unknown) => canonical(String(value || "").replace(/&#(?:0*38|x0*26);|&amp;/gi, "&"))
-        .replace(/\b(?:geplant|mps|mittelalterliches|mittelalterlich)\b/g, "").trim();
+        .replace(/\b(?:geplant|mps|mittelalterliches|mittelalterlich)\b/g, " ").replace(/\s+/g, " ").trim();
       const approved = target.event as Record<string, unknown>;
       const sameDates = String(fund.start || "") === String(approved.start || "") &&
         String(fund.end || fund.start || "") === String(approved.end || approved.start || "");
@@ -154,8 +154,12 @@ Deno.serve(async (req: Request) => {
         /^20\d{2}(?:\s|$)/.test(approvedTitle.slice(fundTitle.length).trim());
       const subtitleAlias = fundTitle.length >= 16 && approvedTitle.length >= 16 &&
         (fundTitle.startsWith(approvedTitle + " ") || approvedTitle.startsWith(fundTitle + " "));
+      const exactCity = Boolean(city(fund.city) && city(fund.city) === city(approved.city));
+      const placeSuffix = " " + city(fund.city);
+      const citySuffixAlias = exactCity && Boolean(fundTitle && approvedTitle) &&
+        (fundTitle === approvedTitle + placeSuffix || approvedTitle === fundTitle + placeSuffix);
       const sameTitle = Boolean(fundTitle && (fundTitle === approvedTitle ||
-        ((genericMarketAlias || editionAlias || subtitleAlias) && sameDates && samePlace && sameCountry)));
+        ((genericMarketAlias || editionAlias || subtitleAlias || (action === "duplicate" && citySuffixAlias)) && sameDates && samePlace && sameCountry)));
       const changeAllowed = action === "date_change" && !sameDates && samePlace && sameCountry &&
         fundTitle.length >= 15 && fundTitle === approvedTitle &&
         String(fund.start || "").slice(0,4) === String(approved.start || "").slice(0,4) &&
@@ -163,7 +167,11 @@ Deno.serve(async (req: Request) => {
         /^20\d{2}-\d{2}-\d{2}$/.test(String(fund.end||"")) &&
         String(fund.end)>=String(fund.start) &&
         Math.abs(Date.parse(String(fund.start))-Date.parse(String(approved.start))) <= 31*86400000;
-      if (!(sameDates && samePlace && sameCountry && sameTitle) && !changeAllowed) {
+      // The admin can explicitly select a differently named event, but not
+      // bypass verification of the full dates, country, and exact city.
+      const manualDuplicate = action === "duplicate" && payload.manual_confirmation === true &&
+        Boolean(fundTitle && approvedTitle) && exactCity && sameDates && sameCountry;
+      if (!(sameDates && samePlace && sameCountry && sameTitle) && !changeAllowed && !manualDuplicate) {
         const differences: string[] = [];
         if (!sameTitle) differences.push("Name: Herold „" + String(fund.name || "–") + "“, Kalender „" + String(approved.name || "–") + "“");
         if (!samePlace) differences.push("Ort: Herold „" + String(fund.city || "–") + "“, Kalender „" + String(approved.city || "–") + "“");
