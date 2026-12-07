@@ -260,6 +260,33 @@ Deno.serve(async (req: Request) => {
       return reply({ ok: true, action: "delete", event_id: eventId });
     }
 
+    if (payload.action === "revise") {
+      const requestId = cleanText(payload.request_id, 80);
+      if (!/^[0-9a-f-]{36}$/i.test(requestId)) return reply({ error: "Ungültige Vorschlags-ID." }, 400);
+      const patchValue = payload.patch;
+      if (!patchValue || typeof patchValue !== "object" || Array.isArray(patchValue)) {
+        return reply({ error: "Die Korrekturdaten fehlen." }, 400);
+      }
+      const allowed = new Set(["name", "venue", "organizer", "website", "hours", "info", "source"]);
+      const patch = patchValue as Record<string, unknown>;
+      const keys = Object.keys(patch).filter(key => allowed.has(key));
+      if (!keys.length) return reply({ error: "Dieses Feld kann nicht korrigiert werden." }, 400);
+      const { data: request, error: readError } = await admin.from("herold_update_requests")
+        .select("id,proposed_event,status").eq("id", requestId).maybeSingle();
+      if (readError) throw readError;
+      if (!request || request.status !== "pending") return reply({ error: "Dieser Vorschlag ist nicht mehr offen." }, 404);
+      const proposed = { ...(request.proposed_event as Record<string, unknown>) };
+      for (const key of keys) {
+        const max = key === "info" ? 2000 : key === "source" || key === "website" ? 1000 : 500;
+        proposed[key] = cleanText(patch[key], max);
+      }
+      const { error: updateError } = await admin.from("herold_update_requests")
+        .update({ proposed_event: proposed, updated_at: new Date().toISOString() })
+        .eq("id", requestId).eq("status", "pending");
+      if (updateError) throw updateError;
+      return reply({ ok: true, action: "revise", request_id: requestId });
+    }
+
     if (payload.action === "approve" || payload.action === "reject") {
       const requestId = cleanText(payload.request_id, 80);
       if (!/^[0-9a-f-]{36}$/i.test(requestId)) return reply({ error: "Ungültige Änderungs-ID." }, 400);
