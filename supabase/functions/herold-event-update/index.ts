@@ -296,10 +296,20 @@ Deno.serve(async (req: Request) => {
       if (!request || request.status !== "pending") return reply({ error: "Dieser Vorschlag ist nicht mehr offen." }, 404);
 
       if (payload.action === "approve") {
-        const event = validEvent(request.proposed_event, request.event_id);
+        // Update submissions can carry a "herold-" display prefix while the approved
+        // calendar row is stored under the original ID. Reuse that canonical row so
+        // its dedupe reservation is updated in place instead of colliding with itself.
+        const eventIds = new Set([request.event_id]);
+        if (request.event_id.startsWith("herold-")) eventIds.add(request.event_id.slice("herold-".length));
+        const { data: existing, error: existingError } = await admin.from("herold_decisions")
+          .select("event_id,status").in("event_id", [...eventIds]).eq("status", "approved").limit(1).maybeSingle();
+        if (existingError) throw existingError;
+        const canonicalId = existing?.event_id || request.event_id;
+        const event = validEvent(request.proposed_event, canonicalId);
         if (!event) return reply({ error: "Der gespeicherte Änderungsvorschlag ist ungültig." }, 422);
+        event.id = canonicalId;
         const { error } = await admin.from("herold_decisions").upsert({
-          event_id: request.event_id, status: "approved", event, updated_at: new Date().toISOString(),
+          event_id: canonicalId, status: "approved", event, updated_at: new Date().toISOString(),
         }, { onConflict: "event_id" });
         if (error) throw error;
       }
