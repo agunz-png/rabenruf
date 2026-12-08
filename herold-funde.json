@@ -14,6 +14,283 @@
     "source": "https://www.buhurtinternational.com/tournament/bellum-vitudurum"
   },
   {
+    "id": "manual-fr-radepont-millenium-2027",
+    "name": "Médiévales du Millénium",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "country": "Frankreich",
+    "city": "Radepont",
+    "start": "2027-06-05",
+    "end": "2027-06-06",
+    "date": "2027-06-05 bis 2027-06-06",
+    "source": "https://www.millenium.fr/evenements/les-medievales-du-millenium",
+    "source_provider": "manual",
+    "venue": "Abbaye de Fontaine-Guérard"
+  },
+  {
+    "id": "manual-it-montecchio-la-faida-2027",
+    "name": "Montecchio Medievale – La Faida",
+    "type": "Spezialevent",
+    "tags": [
+      "Spezialevent"
+    ],
+    "country": "Italien",
+    "city": "Montecchio Maggiore",
+    "start": "2027-04-30",
+    "end": "2027-05-01",
+    "date": "2027-04-30 bis 2027-05-01",
+    "source": "https://www.comune.montecchio-maggiore.vi.it/s3/4305/allegati/avviso-manifestazione-interesse-sponsor-progetti-culturali-2027.pdf#page=1",
+    "source_provider": "manual",
+    "venue": "Castelli di Giulietta e Romeo"
+  },
+  {
+    "id": "manual-it-livorno-2027",
+    "name": "Tuscany Medieval Festival",
+    "type": "Spezialevent",
+    "tags": [
+      "Spezialevent"
+    ],
+    "country": "Italien",
+    "city": "Livorno",
+    "start": "2027-05-07",
+    "end": "2027-05-09",
+    "date": "2027-05-07 bis 2027-05-09",
+    "source": "https://www.regione.toscana.it/documents/d/guest/allegato-a-calendario-regionale-delle-manifestazioni-di-rievocazione-storica-anno-2027",
+    "source_provider": "manual",
+    "info": "Datum gemäss offiziellem Regionalkalender der Toskana. Vor Freigabe beim Veranstalter gegenprüfen."
+  },
+  {
+    "id": "manual-it-cortona-archidado-2027",
+    "name": "Giostra dell’Archidado",
+    "type": "Spezialevent",
+    "tags": [
+      "Spezialevent"
+    ],
+    "country": "Italien",
+    "city": "Cortona",
+    "start": "2027-06-10",
+    "end": "2027-06-13",
+    "date": "2027-06-10 bis 2027-06-13",
+    "source": "https://www.regione.toscana.it/documents/d/guest/allegato-a-calendario-regionale-delle-manifestazioni-di-rievocazione-storica-anno-2027",
+    "source_provider": "manual",
+    "info": "Datum gemäss offiziellem Regionalkalender der Toskana. Vor Freigabe beim Veranstalter gegenprüfen."
+  },
+  {
+    "id": "manual-it-fivizzano-arcieri-2027",
+    "name": "Disfida fra gli Arcieri di Terra e di Corte",
+    "type": "Spezialevent",
+    "tags": [
+      "Spezialevent"
+    ],
+    "country": "Italien",
+    "city": "Fivizzano",
+    "start": "2027-07-09",
+    "end": "2027-07-11",
+    "date": "2027-07-09 bis 2027-07-11",
+    "source": "https://www.regione.toscana.it/documents/d/guest/allegato-a-calendario-regionale-delle-manifestazioni-di-rievocazione-storica-anno-2027",
+    "source_provider": "manual",
+    "info": "Datum gemäss offiziellem Regionalkalender der Toskana. Vor Freigabe beim Veranstalter gegenprüfen."
+  },
+  {
+    "id": "manual-it-pontremoli-medievalis-2027",
+    "name": "Medievalis",
+    "type": "Spezialevent",
+    "tags": [
+      "Spezialevent"
+    ],
+    "country": "Italien",
+    "city": "Pontremoli",
+    "start": "2027-08-19",
+    "end": "2027-08-22",
+    "date": "2027-08-19 bis 2027-08-22",
+    "source": "https://www.regione.toscana.it/documents/d/guest/allegato-a-calendario-regionale-delle-manifestazioni-di-rievocazione-storica-anno-2027",
+    "source_provider": "manual",
+    "info": "Datum gemäss offiziellem Regionalkalender der Toskana. Vor Freigabe beim Veranstalter gegenprüfen."
+  },
+  {
+    "id": "manual-it-fucecchio-salamarzana-2027",
+    "name": "Salamarzana",
+    "type": "Spezialevent",
+    "tags": [
+      "Spezialevent"
+    ],
+    "country": "Italien",
+    "city": "Fucecchio",
+    "start": "2027-09-04",
+    "end": "2027-09-05",
+    "date": "2027-09-04 bis 2027-09-05",
+    "source": "https://www.regione.toscana.it/documents/d/guest/allegato-a-calendario-regionale-delle-manifestazioni-di-rievocazione-storica-anno-2027",
+    "source_provider": "manual",
+    "info": "Datum gemäss offiziellem Regionalkalender der Toskana. Vor Freigabe beim Veranstalter gegenprüfen."
+  },
+  {
+    "id": "manual-fr-allauch-saint-clair-2027",
+    "name": "Saint-Clair «Les Médiévales»",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "country": "Frankreich",
+    "city": "Allauch",
+    "start": "2027-01-09",
+    "end": "2027-01-10",
+    "date": "2027-01-09 bis 2027-01-10",
+    "source": "https://www.allauch.com/wp-content/uploads/2026/11/Livret_Noel_2026.pdf#page=7",
+    "source_provider": "manual"
+  },
+  {
+    "id": "manual-fr-biot-templiers-2027",
+    "name": "Biot et les Templiers",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "country": "Frankreich",
+    "city": "Biot",
+    "start": "2027-04-02",
+    "end": "2027-04-04",
+    "date": "2027-04-02 bis 2027-04-04",
+    "source": "https://www.biot.fr/oyez-oyez-biot-et-les-templiers-revient-du-2-au-4-avril-2027",
+    "source_provider": "manual"
+  },
+  {
+    "id": "manual-fr-guerande-2027",
+    "name": "Fête médiévale de Guérande",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "country": "Frankreich",
+    "city": "Guérande",
+    "start": "2027-05-29",
+    "end": "2027-05-30",
+    "date": "2027-05-29 bis 2027-05-30",
+    "source": "https://www.ville-guerande.fr/mes-loisirs/culture-et-evenementiel/la-fete-medievale/",
+    "source_provider": "manual"
+  },
+  {
+    "id": "manual-fr-dives-guillaume-2027",
+    "name": "Médiévales de Guillaume",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "country": "Frankreich",
+    "city": "Dives-sur-Mer",
+    "start": "2027-06-12",
+    "end": "2027-06-13",
+    "date": "2027-06-12 bis 2027-06-13",
+    "source": "https://www.normandie-cabourg-paysdauge-tourisme.fr/temps-fort/les-medievales-de-guillaume/",
+    "source_provider": "manual"
+  },
+  {
+    "id": "manual-fr-bayeux-2027",
+    "name": "Médiévales de Bayeux",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "country": "Frankreich",
+    "city": "Bayeux",
+    "start": "2027-07-02",
+    "end": "2027-07-04",
+    "date": "2027-07-02 bis 2027-07-04",
+    "source": "https://lesmedievales.bayeux.fr/programme2/",
+    "source_provider": "manual"
+  },
+  {
+    "id": "manual-fr-le-vaudreuil-2027",
+    "name": "Fête médiévale au Vaudreuil",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "country": "Frankreich",
+    "city": "Le Vaudreuil",
+    "start": "2027-07-03",
+    "end": "2027-07-04",
+    "date": "2027-07-03 bis 2027-07-04",
+    "source": "https://www.normandie-tourisme.fr/agenda/fete-medievale-au-vaudreuil-millenium-2027/",
+    "source_provider": "manual"
+  },
+  {
+    "id": "manual-fr-falaise-2027",
+    "name": "Médiévales de Falaise",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "country": "Frankreich",
+    "city": "Falaise",
+    "start": "2027-08-14",
+    "end": "2027-08-15",
+    "date": "2027-08-14 bis 2027-08-15",
+    "source": "https://www.falaise.fr/se-divertir-sengager/patrimoine/millenium-2027-annee-europeenne-des-normands/",
+    "source_provider": "manual"
+  },
+  {
+    "id": "manual-fr-auffay-2027",
+    "name": "Grande Fête Médiévale",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "country": "Frankreich",
+    "city": "Val-de-Scie (Auffay)",
+    "start": "2027-08-28",
+    "end": "2027-08-29",
+    "date": "2027-08-28 bis 2027-08-29",
+    "source": "https://www.normandie-tourisme.fr/agenda/grande-fete-medievale-millenium-guillaume-le-conquerant/",
+    "source_provider": "manual"
+  },
+  {
+    "id": "manual-fr-neussargues-2027",
+    "name": "Médiévales de Neussargues-Moissac",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "country": "Frankreich",
+    "city": "Neussargues-Moissac",
+    "start": "2027-09-11",
+    "end": "2027-09-11",
+    "date": "2027-09-11",
+    "source": "https://www.hautesterrestourisme.fr/fr/fiche/fete-et-manifestation/les-medievales-de-neussargues-moissac-neussargues-moissac_TFO8056533/",
+    "source_provider": "manual"
+  },
+  {
+    "id": "manual-it-bevagna-primavera-2027",
+    "name": "Primavera Medievale",
+    "type": "Spezialevent",
+    "tags": [
+      "Spezialevent"
+    ],
+    "country": "Italien",
+    "city": "Bevagna",
+    "start": "2027-04-29",
+    "end": "2027-05-02",
+    "date": "2027-04-29 bis 2027-05-02",
+    "source": "https://www.ilmercatodellegaite.it/mercato-delle-gaite-ecco-le-date-degli-eventi-2027/",
+    "source_provider": "manual"
+  },
+  {
+    "id": "manual-it-fosdinovo-2027",
+    "name": "Festa Medievale di Fosdinovo",
+    "type": "Spezialevent",
+    "tags": [
+      "Spezialevent"
+    ],
+    "country": "Italien",
+    "city": "Fosdinovo",
+    "start": "2027-07-03",
+    "end": "2027-07-04",
+    "date": "2027-07-03 bis 2027-07-04",
+    "source": "https://www.regione.toscana.it/-/calendario-manifestazioni",
+    "source_provider": "manual"
+  },
+  {
     "id": "eu-source-22c8979909dca943",
     "name": "Mittelaltermarkt Allmendingen",
     "type": "Markt",
@@ -544,6 +821,25 @@
     "lng": 8.540892
   },
   {
+    "id": "eu-source-05bb0c6c7fa90594",
+    "name": "Mittelalterspektskrl",
+    "type": "Markt",
+    "date": "2027-02-11 bis 2027-02-14",
+    "start": "2027-02-11",
+    "end": "2027-02-14",
+    "country": "Deutschland",
+    "city": "München Aubing",
+    "postcode": "81245",
+    "source": "https://fyndling.de/e/f528b5d9535d5a4e",
+    "venue": "Belandwiese",
+    "website": "http://www.turbaevents.de/",
+    "websites": [
+      "http://www.turbaevents.de/"
+    ],
+    "lat": 48.1559713,
+    "lng": 11.4131591
+  },
+  {
     "id": "eu-source-b85436abe16649a0",
     "name": "Sound of Warburgum Konzert",
     "type": "Markt",
@@ -563,16 +859,16 @@
     "lng": 9.0922768
   },
   {
-    "id": "eu-source-f2621056e7eb91df",
+    "id": "eu-source-aa7b2b7f16ce18f9",
     "name": "Landgrafentage",
     "type": "Markt",
-    "date": "2027-04-10 bis 2027-04-11",
-    "start": "2027-04-10",
-    "end": "2027-04-11",
+    "date": "2027-04-03 bis 2027-04-04",
+    "start": "2027-04-03",
+    "end": "2027-04-04",
     "country": "Deutschland",
     "city": "Pirmasens",
     "postcode": "66954",
-    "source": "https://fyndling.de/e/981d075480d72ca9",
+    "source": "https://fyndling.de/e/bcdb8cab403a97aa",
     "venue": "Schloßplatz",
     "website": "https://www.lorraine-medievale.de",
     "websites": [
@@ -720,6 +1016,25 @@
     }
   },
   {
+    "id": "eu-source-01a3c1a88c88e645",
+    "name": "Keilertage Nörten-Hardenberg",
+    "type": "Markt",
+    "date": "2027-05-07 bis 2027-05-09",
+    "start": "2027-05-07",
+    "end": "2027-05-09",
+    "country": "Deutschland",
+    "city": "Nörten-Hardenberg",
+    "postcode": "37176",
+    "source": "https://fyndling.de/e/66d08ea521dcc7a7",
+    "venue": "Schlosspark",
+    "website": "https://www.keilertage.de/",
+    "websites": [
+      "https://www.keilertage.de/"
+    ],
+    "lat": 51.6335796,
+    "lng": 9.9549054
+  },
+  {
     "id": "eu-source-6e0bf0df2db5fc54",
     "name": "Pfingst-Spectaculum (Konzertarena) im Schlosspark",
     "type": "Markt",
@@ -794,6 +1109,25 @@
     }
   },
   {
+    "id": "eu-source-49ef222e5b79d509",
+    "name": "Mittelaltermarkt",
+    "type": "Markt",
+    "date": "2027-06-12 bis 2027-06-13",
+    "start": "2027-06-12",
+    "end": "2027-06-13",
+    "country": "Deutschland",
+    "city": "Schmalkalden",
+    "postcode": "98574",
+    "source": "https://fyndling.de/e/28f9b5fafc368a26",
+    "venue": "Parc Stadt Fontaine",
+    "website": "https://www.lorraine-medievale.de",
+    "websites": [
+      "https://www.lorraine-medievale.de"
+    ],
+    "lat": 50.7134458,
+    "lng": 10.4285805
+  },
+  {
     "id": "eu-source-c33bebb0ec3c9a7c",
     "name": "Mittelalter Spectaculum",
     "type": "Markt",
@@ -811,6 +1145,25 @@
     ],
     "lat": 50.591799,
     "lng": 8.2370296
+  },
+  {
+    "id": "eu-source-508341ce0be71171",
+    "name": "4. Mittelalterliches Spektakel",
+    "type": "Markt",
+    "date": "2027-07-17 bis 2027-07-18",
+    "start": "2027-07-17",
+    "end": "2027-07-18",
+    "country": "Deutschland",
+    "city": "Neuhofen",
+    "postcode": "67141",
+    "source": "https://fyndling.de/e/3eb5600c3296c868",
+    "venue": "Fahr- und Reitverein Woog Straße",
+    "website": "https://www.heimdalls-erben.de/",
+    "websites": [
+      "https://www.heimdalls-erben.de/"
+    ],
+    "lat": 49.4104972,
+    "lng": 8.4237623
   },
   {
     "id": "eu-source-2d3ab76991aff844",
@@ -863,6 +1216,44 @@
     "lng": 11.1406526
   },
   {
+    "id": "eu-source-2006269c4b8e75a1",
+    "name": "Mittelaltermarkt",
+    "type": "Markt",
+    "date": "2027-07-31 bis 2027-08-02",
+    "start": "2027-07-31",
+    "end": "2027-08-02",
+    "country": "Deutschland",
+    "city": "Ahorntal",
+    "postcode": "95491",
+    "source": "https://fyndling.de/e/334f473b5485190d",
+    "venue": "Burg Rabenstein",
+    "website": "https://www.burg-rabenstein.de",
+    "websites": [
+      "https://www.burg-rabenstein.de"
+    ],
+    "lat": 49.8438096,
+    "lng": 11.4272872
+  },
+  {
+    "id": "eu-source-02261a0c31428b1f",
+    "name": "3. Mittelalterstadtfest",
+    "type": "Markt",
+    "date": "2027-08-21 bis 2027-08-22",
+    "start": "2027-08-21",
+    "end": "2027-08-22",
+    "country": "Deutschland",
+    "city": "Bad Langensalza",
+    "postcode": "99947",
+    "source": "https://fyndling.de/e/9a2fb2371aaac345",
+    "venue": "Innenstadt",
+    "website": "http://www.badlangensalza.de/",
+    "websites": [
+      "http://www.badlangensalza.de/"
+    ],
+    "lat": 51.1242532,
+    "lng": 10.6769762
+  },
+  {
     "id": "eu-source-8b38acc3e49904bc",
     "name": "Mittelalterlich Phantasie Spectaculum",
     "type": "Markt",
@@ -892,6 +1283,25 @@
       "source": "https://www.spectaculum.de/termine/rastede/",
       "method": "event-jsonld-or-labelled-day-text"
     }
+  },
+  {
+    "id": "eu-source-6660585b09f85a3a",
+    "name": "STAdtGESchichten",
+    "type": "Markt",
+    "date": "2027-09-19 bis 2027-09-21",
+    "start": "2027-09-19",
+    "end": "2027-09-21",
+    "country": "Deutschland",
+    "city": "Staufen",
+    "postcode": "79219",
+    "source": "https://fyndling.de/e/6226674c402f902c",
+    "venue": "Innenstadt",
+    "website": "https://www.stadtgeschichten-staufen.de/",
+    "websites": [
+      "https://www.stadtgeschichten-staufen.de/"
+    ],
+    "lat": 47.869787,
+    "lng": 7.7335326
   },
   {
     "id": "eu-source-5ef421b0be54f0b2",
@@ -1240,6 +1650,42 @@
     "lng": 7.2554076
   },
   {
+    "id": "eu-source-dd1464b1402a7df4",
+    "name": "ANNO 1525",
+    "type": "Markt",
+    "date": "2027-09-17 bis 2027-09-19",
+    "start": "2027-09-17",
+    "end": "2027-09-19",
+    "country": "Deutschland",
+    "city": "Markt Erkheim",
+    "postcode": "87746",
+    "source": "https://fyndling.de/e/69b2eb70171c31e5",
+    "website": "https://anno1525.de/",
+    "websites": [
+      "https://anno1525.de/"
+    ],
+    "lat": 48.0388308,
+    "lng": 10.3385167
+  },
+  {
+    "id": "eu-source-d2a019eeb9e89151",
+    "name": "20 Jahre Spiegelfechter",
+    "type": "Markt",
+    "date": "2027-09-18 bis 2027-09-19",
+    "start": "2027-09-18",
+    "end": "2027-09-19",
+    "country": "Deutschland",
+    "city": "Bietigheim",
+    "postcode": "76467",
+    "source": "https://fyndling.de/e/ca7ba59f17c816c8",
+    "website": "https://www.facebook.com/HistorischerSchwertkampfinBaden",
+    "websites": [
+      "https://www.facebook.com/HistorischerSchwertkampfinBaden"
+    ],
+    "lat": 48.904184,
+    "lng": 8.2605734
+  },
+  {
     "id": "eu-source-59e1f6187b98cc0e",
     "name": "Zwiebelmarkt Apolda",
     "type": "Markt",
@@ -1274,6 +1720,24 @@
     ],
     "lat": 50.9829805,
     "lng": 11.3235477
+  },
+  {
+    "id": "eu-source-71398710691d3d3f",
+    "name": "Mittelalterlicher Martinsmarkt",
+    "type": "Markt",
+    "date": "2027-11-12 bis 2027-11-14",
+    "start": "2027-11-12",
+    "end": "2027-11-14",
+    "country": "Deutschland",
+    "city": "Saarlouis",
+    "postcode": "66740",
+    "source": "https://fyndling.de/e/c4e2b3b97b5cdfa5",
+    "website": "https://www.facebook.com/events/1841413316986775?active_tab=about",
+    "websites": [
+      "https://www.facebook.com/events/1841413316986775?active_tab=about"
+    ],
+    "lat": 49.3112032,
+    "lng": 6.7475362
   },
   {
     "id": "eu-source-0028cfb4c1f208f8",
@@ -1964,313 +2428,5 @@
     "city": "Laupen BE Neues OK",
     "postcode": "",
     "source": "https://fyndling.de/e/8ee9268213454553"
-  },
-  {
-    "id": "manual-fr-allauch-saint-clair-2027",
-    "name": "Saint-Clair «Les Médiévales»",
-    "type": "Markt",
-    "tags": [
-      "Markt"
-    ],
-    "country": "Frankreich",
-    "city": "Allauch",
-    "start": "2027-01-09",
-    "end": "2027-01-10",
-    "date": "2027-01-09 bis 2027-01-10",
-    "source": "https://www.allauch.com/wp-content/uploads/2026/11/Livret_Noel_2026.pdf#page=7",
-    "source_provider": "manual"
-  },
-  {
-    "id": "manual-fr-biot-templiers-2027",
-    "name": "Biot et les Templiers",
-    "type": "Markt",
-    "tags": [
-      "Markt"
-    ],
-    "country": "Frankreich",
-    "city": "Biot",
-    "start": "2027-04-02",
-    "end": "2027-04-04",
-    "date": "2027-04-02 bis 2027-04-04",
-    "source": "https://www.biot.fr/oyez-oyez-biot-et-les-templiers-revient-du-2-au-4-avril-2027",
-    "source_provider": "manual"
-  },
-  {
-    "id": "manual-fr-guerande-2027",
-    "name": "Fête médiévale de Guérande",
-    "type": "Markt",
-    "tags": [
-      "Markt"
-    ],
-    "country": "Frankreich",
-    "city": "Guérande",
-    "start": "2027-05-29",
-    "end": "2027-05-30",
-    "date": "2027-05-29 bis 2027-05-30",
-    "source": "https://www.ville-guerande.fr/mes-loisirs/culture-et-evenementiel/la-fete-medievale/",
-    "source_provider": "manual"
-  },
-  {
-    "id": "manual-fr-radepont-millenium-2027",
-    "name": "Médiévales du Millénium",
-    "type": "Markt",
-    "tags": [
-      "Markt"
-    ],
-    "country": "Frankreich",
-    "city": "Radepont",
-    "start": "2027-06-05",
-    "end": "2027-06-06",
-    "date": "2027-06-05 bis 2027-06-06",
-    "source": "https://www.millenium.fr/evenements/les-medievales-du-millenium",
-    "source_provider": "manual",
-    "venue": "Abbaye de Fontaine-Guérard"
-  },
-  {
-    "id": "manual-fr-dives-guillaume-2027",
-    "name": "Médiévales de Guillaume",
-    "type": "Markt",
-    "tags": [
-      "Markt"
-    ],
-    "country": "Frankreich",
-    "city": "Dives-sur-Mer",
-    "start": "2027-06-12",
-    "end": "2027-06-13",
-    "date": "2027-06-12 bis 2027-06-13",
-    "source": "https://www.normandie-cabourg-paysdauge-tourisme.fr/temps-fort/les-medievales-de-guillaume/",
-    "source_provider": "manual"
-  },
-  {
-    "id": "manual-fr-bayeux-2027",
-    "name": "Médiévales de Bayeux",
-    "type": "Markt",
-    "tags": [
-      "Markt"
-    ],
-    "country": "Frankreich",
-    "city": "Bayeux",
-    "start": "2027-07-02",
-    "end": "2027-07-04",
-    "date": "2027-07-02 bis 2027-07-04",
-    "source": "https://lesmedievales.bayeux.fr/programme2/",
-    "source_provider": "manual"
-  },
-  {
-    "id": "manual-fr-le-vaudreuil-2027",
-    "name": "Fête médiévale au Vaudreuil",
-    "type": "Markt",
-    "tags": [
-      "Markt"
-    ],
-    "country": "Frankreich",
-    "city": "Le Vaudreuil",
-    "start": "2027-07-03",
-    "end": "2027-07-04",
-    "date": "2027-07-03 bis 2027-07-04",
-    "source": "https://www.normandie-tourisme.fr/agenda/fete-medievale-au-vaudreuil-millenium-2027/",
-    "source_provider": "manual"
-  },
-  {
-    "id": "manual-fr-falaise-2027",
-    "name": "Médiévales de Falaise",
-    "type": "Markt",
-    "tags": [
-      "Markt"
-    ],
-    "country": "Frankreich",
-    "city": "Falaise",
-    "start": "2027-08-14",
-    "end": "2027-08-15",
-    "date": "2027-08-14 bis 2027-08-15",
-    "source": "https://www.falaise.fr/se-divertir-sengager/patrimoine/millenium-2027-annee-europeenne-des-normands/",
-    "source_provider": "manual"
-  },
-  {
-    "id": "manual-fr-auffay-2027",
-    "name": "Grande Fête Médiévale",
-    "type": "Markt",
-    "tags": [
-      "Markt"
-    ],
-    "country": "Frankreich",
-    "city": "Val-de-Scie (Auffay)",
-    "start": "2027-08-28",
-    "end": "2027-08-29",
-    "date": "2027-08-28 bis 2027-08-29",
-    "source": "https://www.normandie-tourisme.fr/agenda/grande-fete-medievale-millenium-guillaume-le-conquerant/",
-    "source_provider": "manual"
-  },
-  {
-    "id": "manual-fr-neussargues-2027",
-    "name": "Médiévales de Neussargues-Moissac",
-    "type": "Markt",
-    "tags": [
-      "Markt"
-    ],
-    "country": "Frankreich",
-    "city": "Neussargues-Moissac",
-    "start": "2027-09-11",
-    "end": "2027-09-11",
-    "date": "2027-09-11",
-    "source": "https://www.hautesterrestourisme.fr/fr/fiche/fete-et-manifestation/les-medievales-de-neussargues-moissac-neussargues-moissac_TFO8056533/",
-    "source_provider": "manual"
-  },
-  {
-    "id": "manual-it-bevagna-primavera-2027",
-    "name": "Primavera Medievale",
-    "type": "Spezialevent",
-    "tags": [
-      "Spezialevent"
-    ],
-    "country": "Italien",
-    "city": "Bevagna",
-    "start": "2027-04-29",
-    "end": "2027-05-02",
-    "date": "2027-04-29 bis 2027-05-02",
-    "source": "https://www.ilmercatodellegaite.it/mercato-delle-gaite-ecco-le-date-degli-eventi-2027/",
-    "source_provider": "manual"
-  },
-  {
-    "id": "manual-it-montecchio-la-faida-2027",
-    "name": "Montecchio Medievale – La Faida",
-    "type": "Spezialevent",
-    "tags": [
-      "Spezialevent"
-    ],
-    "country": "Italien",
-    "city": "Montecchio Maggiore",
-    "start": "2027-04-30",
-    "end": "2027-05-01",
-    "date": "2027-04-30 bis 2027-05-01",
-    "source": "https://www.comune.montecchio-maggiore.vi.it/s3/4305/allegati/avviso-manifestazione-interesse-sponsor-progetti-culturali-2027.pdf#page=1",
-    "source_provider": "manual",
-    "venue": "Castelli di Giulietta e Romeo"
-  },
-  {
-    "id": "manual-it-livorno-2027",
-    "name": "Tuscany Medieval Festival",
-    "type": "Spezialevent",
-    "tags": [
-      "Spezialevent"
-    ],
-    "country": "Italien",
-    "city": "Livorno",
-    "start": "2027-05-07",
-    "end": "2027-05-09",
-    "date": "2027-05-07 bis 2027-05-09",
-    "source": "https://www.regione.toscana.it/documents/d/guest/allegato-a-calendario-regionale-delle-manifestazioni-di-rievocazione-storica-anno-2027",
-    "source_provider": "manual",
-    "info": "Datum gemäss offiziellem Regionalkalender der Toskana. Vor Freigabe beim Veranstalter gegenprüfen."
-  },
-  {
-    "id": "manual-it-cortona-archidado-2027",
-    "name": "Giostra dell’Archidado",
-    "type": "Spezialevent",
-    "tags": [
-      "Spezialevent"
-    ],
-    "country": "Italien",
-    "city": "Cortona",
-    "start": "2027-06-10",
-    "end": "2027-06-13",
-    "date": "2027-06-10 bis 2027-06-13",
-    "source": "https://www.regione.toscana.it/documents/d/guest/allegato-a-calendario-regionale-delle-manifestazioni-di-rievocazione-storica-anno-2027",
-    "source_provider": "manual",
-    "info": "Datum gemäss offiziellem Regionalkalender der Toskana. Vor Freigabe beim Veranstalter gegenprüfen."
-  },
-  {
-    "id": "manual-it-fosdinovo-2027",
-    "name": "Festa Medievale di Fosdinovo",
-    "type": "Spezialevent",
-    "tags": [
-      "Spezialevent"
-    ],
-    "country": "Italien",
-    "city": "Fosdinovo",
-    "start": "2027-07-03",
-    "end": "2027-07-04",
-    "date": "2027-07-03 bis 2027-07-04",
-    "source": "https://www.regione.toscana.it/-/calendario-manifestazioni",
-    "source_provider": "manual"
-  },
-  {
-    "id": "manual-it-fivizzano-arcieri-2027",
-    "name": "Disfida fra gli Arcieri di Terra e di Corte",
-    "type": "Spezialevent",
-    "tags": [
-      "Spezialevent"
-    ],
-    "country": "Italien",
-    "city": "Fivizzano",
-    "start": "2027-07-09",
-    "end": "2027-07-11",
-    "date": "2027-07-09 bis 2027-07-11",
-    "source": "https://www.regione.toscana.it/documents/d/guest/allegato-a-calendario-regionale-delle-manifestazioni-di-rievocazione-storica-anno-2027",
-    "source_provider": "manual",
-    "info": "Datum gemäss offiziellem Regionalkalender der Toskana. Vor Freigabe beim Veranstalter gegenprüfen."
-  },
-  {
-    "id": "manual-it-pontremoli-medievalis-2027",
-    "name": "Medievalis",
-    "type": "Spezialevent",
-    "tags": [
-      "Spezialevent"
-    ],
-    "country": "Italien",
-    "city": "Pontremoli",
-    "start": "2027-08-19",
-    "end": "2027-08-22",
-    "date": "2027-08-19 bis 2027-08-22",
-    "source": "https://www.regione.toscana.it/documents/d/guest/allegato-a-calendario-regionale-delle-manifestazioni-di-rievocazione-storica-anno-2027",
-    "source_provider": "manual",
-    "info": "Datum gemäss offiziellem Regionalkalender der Toskana. Vor Freigabe beim Veranstalter gegenprüfen."
-  },
-  {
-    "id": "manual-it-fucecchio-salamarzana-2027",
-    "name": "Salamarzana",
-    "type": "Spezialevent",
-    "tags": [
-      "Spezialevent"
-    ],
-    "country": "Italien",
-    "city": "Fucecchio",
-    "start": "2027-09-04",
-    "end": "2027-09-05",
-    "date": "2027-09-04 bis 2027-09-05",
-    "source": "https://www.regione.toscana.it/documents/d/guest/allegato-a-calendario-regionale-delle-manifestazioni-di-rievocazione-storica-anno-2027",
-    "source_provider": "manual",
-    "info": "Datum gemäss offiziellem Regionalkalender der Toskana. Vor Freigabe beim Veranstalter gegenprüfen."
-  },
-  {
-    "id": "manual-it-calenzano-1325-2027",
-    "name": "Calenzano 1325",
-    "type": "Spezialevent",
-    "tags": [
-      "Spezialevent"
-    ],
-    "country": "Italien",
-    "city": "Calenzano",
-    "start": "2027-10-03",
-    "end": "2027-10-03",
-    "date": "2027-10-03",
-    "source": "https://www.regione.toscana.it/documents/d/guest/allegato-a-calendario-regionale-delle-manifestazioni-di-rievocazione-storica-anno-2027",
-    "source_provider": "manual",
-    "info": "Datum gemäss offiziellem Regionalkalender der Toskana. Vor Freigabe beim Veranstalter gegenprüfen."
-  },
-  {
-    "id": "manual-it-ceprano-medievalia-2027",
-    "name": "Medievalia Fest",
-    "type": "Spezialevent",
-    "tags": [
-      "Spezialevent"
-    ],
-    "country": "Italien",
-    "city": "Ceprano",
-    "start": "2027-10-10",
-    "end": "2027-10-10",
-    "date": "2027-10-10",
-    "source": "https://www.medievaliafest.it/",
-    "source_provider": "manual"
   }
 ]
