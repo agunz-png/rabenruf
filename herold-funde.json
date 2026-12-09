@@ -585,24 +585,7 @@
       "https://historisches-handwerk.ch"
     ],
     "website": "https://historisches-handwerk.ch",
-    "source_provider": "Mirimor",
-    "hoursReview": {
-      "status": "pending",
-      "dailyHours": [
-        {
-          "date": "2028-10-28",
-          "open": "10:00",
-          "close": "18:00"
-        },
-        {
-          "date": "2028-10-29",
-          "open": "10:00",
-          "close": "17:00"
-        }
-      ],
-      "source": "https://historisches-handwerk.ch",
-      "method": "event-jsonld-or-labelled-day-text"
-    }
+    "source_provider": "Mirimor"
   },
   {
     "id": "eu-source-dc38b0e8ceb2c192",
@@ -779,6 +762,26 @@
     ],
     "lat": 52.4618895,
     "lng": 8.6339956
+  },
+  {
+    "id": "eu-source-c7f3e64dea86b3bb",
+    "name": "Hayner Burgfest",
+    "type": "Markt",
+    "date": "2027-09-10 bis 2027-09-12",
+    "start": "2027-09-10",
+    "end": "2027-09-12",
+    "country": "Deutschland",
+    "city": "Dreieichenhain",
+    "postcode": "63303",
+    "source": "https://fyndling.de/e/1987c94247e1e957",
+    "venue": "Reichsburg Hayn in der Dreieich",
+    "info": "Motto 2027: **Robin Hood – Rebell für die Freiheit**. Mittelalter-Markt „Herrenborn“ in der historischen Altstadt von Dreieichenhain mit rund hundert Handwerkern, Händlern und Schankwirten sowie Spielleuten, Gauklern und Schauspielern. Bogenschießen ist ein Schwerpunktthema.…",
+    "website": "https://www.hayner-burgfest.de/",
+    "websites": [
+      "https://www.hayner-burgfest.de/"
+    ],
+    "lat": 50.010273,
+    "lng": 8.7163809
   },
   {
     "id": "eu-source-0b7caf21a2e7cb7b",
@@ -1666,24 +1669,6 @@
     ],
     "lat": 48.0388308,
     "lng": 10.3385167
-  },
-  {
-    "id": "eu-source-d2a019eeb9e89151",
-    "name": "20 Jahre Spiegelfechter",
-    "type": "Markt",
-    "date": "2027-09-18 bis 2027-09-19",
-    "start": "2027-09-18",
-    "end": "2027-09-19",
-    "country": "Deutschland",
-    "city": "Bietigheim",
-    "postcode": "76467",
-    "source": "https://fyndling.de/e/ca7ba59f17c816c8",
-    "website": "https://www.facebook.com/HistorischerSchwertkampfinBaden",
-    "websites": [
-      "https://www.facebook.com/HistorischerSchwertkampfinBaden"
-    ],
-    "lat": 48.904184,
-    "lng": 8.2605734
   },
   {
     "id": "eu-source-59e1f6187b98cc0e",
