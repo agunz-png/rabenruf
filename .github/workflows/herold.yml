@@ -13,6 +13,7 @@ on:
       - herold_zeiten.py
       - herold_zeiten_bestaetigt.py
       - herold_absagen.py
+      - test_herold_absagen.py
       - test_herold_zeiten_bestaetigt.py
       - .github/workflows/herold.yml
 
@@ -494,6 +495,7 @@ jobs:
           PY
       - name: Bestätigte Veranstaltungen auf Absagen prüfen
         run: |
+          python3 -m unittest -v test_herold_absagen.py
           python3 herold_absagen.py
 
       - name: Änderungen speichern

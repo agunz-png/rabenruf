@@ -89,7 +89,7 @@ def scan_event(row):
     excerpt = text[max(0, match.start()-500):min(len(text), match.end()+500)]
     evidence_text = normalized(excerpt)
     event_year = str(event.get("start") or "")[:4]
-    if not re.fullmatch(r"20\\d{2}", event_year) or event_year not in evidence_text:
+    if not re.fullmatch(r"20[0-9]{2}", event_year) or event_year not in evidence_text:
         return None
     if not all(token in evidence_text for token in title_tokens):
         return None
