@@ -824,25 +824,6 @@
     "lng": 8.540892
   },
   {
-    "id": "eu-source-05bb0c6c7fa90594",
-    "name": "Mittelalterspektskrl",
-    "type": "Markt",
-    "date": "2027-02-11 bis 2027-02-14",
-    "start": "2027-02-11",
-    "end": "2027-02-14",
-    "country": "Deutschland",
-    "city": "München Aubing",
-    "postcode": "81245",
-    "source": "https://fyndling.de/e/f528b5d9535d5a4e",
-    "venue": "Belandwiese",
-    "website": "http://www.turbaevents.de/",
-    "websites": [
-      "http://www.turbaevents.de/"
-    ],
-    "lat": 48.1559713,
-    "lng": 11.4131591
-  },
-  {
     "id": "eu-source-b85436abe16649a0",
     "name": "Sound of Warburgum Konzert",
     "type": "Markt",
@@ -1074,6 +1055,37 @@
     ],
     "lat": 50.4598574,
     "lng": 8.7364118
+  },
+  {
+    "id": "eu-source-fc4022b46fc861c3",
+    "name": "Mittelaltermarkt Feldkirch in Österreich",
+    "type": "Markt",
+    "date": "2027-05-27 bis 2027-05-30",
+    "start": "2027-05-27",
+    "end": "2027-05-30",
+    "country": "Österreich",
+    "city": "Feldkirch in Österreich",
+    "postcode": "6800",
+    "source": "https://fyndling.de/e/c2bca6d05345b0d5",
+    "info": "Mittelaltermarkt in der Feldkircher Innenstadt mit Bühnen am Leonhardsplatz, in der Neustadt und im Rösslepark, Ritterturnier im Reichenfeld und Feuershow. Händler- und Handwerkermarkt mit Lagerleben, Gauklern und Musikanten.",
+    "website": "https://www.turbaevents.de/termine/feldkirch/",
+    "websites": [
+      "https://www.turbaevents.de/termine/feldkirch/"
+    ],
+    "lat": 47.2546756,
+    "lng": 9.5800654,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-05-30",
+          "open": "11:00",
+          "close": "19:00"
+        }
+      ],
+      "source": "https://www.turbaevents.de/termine/feldkirch/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
   },
   {
     "id": "eu-source-488092049c371bbf",
@@ -1326,25 +1338,6 @@
     "lng": 11.2148517
   },
   {
-    "id": "eu-source-49f1bab3f4c1d0b4",
-    "name": "Mittelaltermarkt",
-    "type": "Markt",
-    "date": "2027-10-15 bis 2027-10-17",
-    "start": "2027-10-15",
-    "end": "2027-10-17",
-    "country": "Deutschland",
-    "city": "Feuchtwangen",
-    "postcode": "91555",
-    "source": "https://fyndling.de/e/3abc073a9b12ba19",
-    "venue": "Sulzachpark",
-    "website": "http://www.turbaevents.de/",
-    "websites": [
-      "http://www.turbaevents.de/"
-    ],
-    "lat": 49.1726337,
-    "lng": 10.3340151
-  },
-  {
     "id": "eu-source-b91a1c65f353e50a",
     "name": "FaRK",
     "type": "Markt",
@@ -1453,24 +1446,6 @@
     ],
     "lat": 48.409,
     "lng": 11.323
-  },
-  {
-    "id": "eu-source-fb8c744607bb47fb",
-    "name": "Mittelaltermarkt",
-    "type": "Markt",
-    "date": "2027-05-06 bis 2027-05-09",
-    "start": "2027-05-06",
-    "end": "2027-05-09",
-    "country": "Deutschland",
-    "city": "Harburg",
-    "postcode": "86655",
-    "source": "https://fyndling.de/e/2449d7f0cf068245",
-    "website": "http://www.turbaevents.de/",
-    "websites": [
-      "http://www.turbaevents.de/"
-    ],
-    "lat": 48.7784387,
-    "lng": 10.6782253
   },
   {
     "id": "eu-source-593a7b2b6bfc4c6f",
@@ -1599,42 +1574,6 @@
     "lng": 7.6245438
   },
   {
-    "id": "eu-source-7433be65fee52dad",
-    "name": "Mittelaltermarkt",
-    "type": "Markt",
-    "date": "2027-08-21 bis 2027-08-22",
-    "start": "2027-08-21",
-    "end": "2027-08-22",
-    "country": "Deutschland",
-    "city": "Fürstenfeldbruck",
-    "postcode": "82256",
-    "source": "https://fyndling.de/e/069e355c619dc911",
-    "website": "http://www.turbaevents.de/",
-    "websites": [
-      "http://www.turbaevents.de/"
-    ],
-    "lat": 48.1794132,
-    "lng": 11.2200636
-  },
-  {
-    "id": "eu-source-beeb99ba998ce90e",
-    "name": "Mittelaltermarkt",
-    "type": "Markt",
-    "date": "2027-09-10 bis 2027-09-12",
-    "start": "2027-09-10",
-    "end": "2027-09-12",
-    "country": "Deutschland",
-    "city": "Sigmaringen",
-    "postcode": "72488",
-    "source": "https://fyndling.de/e/ba70f1ab2d73d7ec",
-    "website": "http://www.turbaevents.de/",
-    "websites": [
-      "http://www.turbaevents.de/"
-    ],
-    "lat": 48.09104,
-    "lng": 9.1828359
-  },
-  {
     "id": "eu-source-409c2a50ad1212d8",
     "name": "Mittelalterfestival",
     "type": "Markt",
@@ -1705,24 +1644,6 @@
     ],
     "lat": 50.9829805,
     "lng": 11.3235477
-  },
-  {
-    "id": "eu-source-71398710691d3d3f",
-    "name": "Mittelalterlicher Martinsmarkt",
-    "type": "Markt",
-    "date": "2027-11-12 bis 2027-11-14",
-    "start": "2027-11-12",
-    "end": "2027-11-14",
-    "country": "Deutschland",
-    "city": "Saarlouis",
-    "postcode": "66740",
-    "source": "https://fyndling.de/e/c4e2b3b97b5cdfa5",
-    "website": "https://www.facebook.com/events/1841413316986775?active_tab=about",
-    "websites": [
-      "https://www.facebook.com/events/1841413316986775?active_tab=about"
-    ],
-    "lat": 49.3112032,
-    "lng": 6.7475362
   },
   {
     "id": "eu-source-0028cfb4c1f208f8",
