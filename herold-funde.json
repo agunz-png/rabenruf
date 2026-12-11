@@ -624,6 +624,26 @@
     "source_provider": "Mirimor"
   },
   {
+    "id": "eu-source-740ff272431628f8",
+    "name": "Lätare-Spende",
+    "type": "Markt",
+    "date": "2027-03-07 bis 2027-03-07",
+    "start": "2027-03-07",
+    "end": "2027-03-07",
+    "country": "Deutschland",
+    "city": "Verden (Aller)",
+    "postcode": "27283",
+    "source": "https://fyndling.de/e/6bdc0c503e493e50",
+    "venue": "Rathausvorplatz, Große Straße",
+    "info": "Traditionelle Spende drei Wochen vor Ostern: Vor dem Rathaus werden Brot und Heringe an die Bevölkerung verteilt, der Überlieferung nach zurückgehend auf Klaus Störtebeker. Kein Markt im engeren Sinn. Die Fogelvreien sind mit ihrer Piraten-Spielestrecke dabei.",
+    "website": "https://www.fogelvrei.de/termine/",
+    "websites": [
+      "https://www.fogelvrei.de/termine/"
+    ],
+    "lat": 52.9235815,
+    "lng": 9.2283355
+  },
+  {
     "id": "eu-source-7384ddfdca60c607",
     "name": "ANNO 1425 – Schwanenteich zu Laer",
     "type": "Markt",
@@ -642,6 +662,26 @@
     ],
     "lat": 52.0587392,
     "lng": 7.3650662
+  },
+  {
+    "id": "eu-source-e7c6048d68eafa03",
+    "name": "Burgfest mit Walpurgisnacht und Frühlingsfest",
+    "type": "Markt",
+    "date": "2027-04-30 bis 2027-05-02",
+    "start": "2027-04-30",
+    "end": "2027-05-02",
+    "country": "Deutschland",
+    "city": "Bad Bodenteich",
+    "postcode": "29389",
+    "source": "https://fyndling.de/e/c0f80d090d4c6e02",
+    "venue": "Burg Bodenteich",
+    "info": "- **30. April:** Beltane- und Walpurgisfeier mit Fabelwesen, Musik und Walpurgisfeuer - **1. Mai:** Frühlingsfest mit alten Bräuchen und Aktionen für Familien - **2. Mai:** Burgfest und Spektakel mit Rittern, Falknerei, Spielleuten, Gauklern, Handwerk und Markt auf der Burg und…",
+    "website": "https://www.fogelvrei.de/termine/",
+    "websites": [
+      "https://www.fogelvrei.de/termine/"
+    ],
+    "lat": 52.8437047,
+    "lng": 10.6953169
   },
   {
     "id": "eu-source-3422526d002eba0f",
@@ -664,6 +704,26 @@
     "lng": 8.5360507
   },
   {
+    "id": "eu-source-f145c3033de3525e",
+    "name": "Klostermarkt",
+    "type": "Markt",
+    "date": "2027-05-08 bis 2027-05-09",
+    "start": "2027-05-08",
+    "end": "2027-05-09",
+    "country": "Deutschland",
+    "city": "Rühn",
+    "postcode": "18246",
+    "source": "https://fyndling.de/e/09bcbe33a97fb8f0",
+    "venue": "Kloster Rühn, Klosterhof",
+    "info": "Klostermarkt im ehemaligen Zisterzienserinnenkloster Rühn bei Bützow. Akteure von Ars Vivendi e.V. sind beim Klosterfest dabei. Der Termin stammt von Fogelvrei; der Klosterverein hat das Datum für 2027 noch nicht veröffentlicht.",
+    "website": "https://www.fogelvrei.de/termine/",
+    "websites": [
+      "https://www.fogelvrei.de/termine/"
+    ],
+    "lat": 53.8222905,
+    "lng": 11.9364058
+  },
+  {
     "id": "eu-source-fde5dcbcd4c9d66b",
     "name": "Mittelaltermarkt Hockenheim",
     "type": "Markt",
@@ -684,6 +744,46 @@
     "lng": 8.5300545
   },
   {
+    "id": "eu-source-c8209ac1df1348ed",
+    "name": "Mittelalterlicher Markt",
+    "type": "Markt",
+    "date": "2027-05-27 bis 2027-05-30",
+    "start": "2027-05-27",
+    "end": "2027-05-30",
+    "country": "Deutschland",
+    "city": "Hamm",
+    "postcode": "59071",
+    "source": "https://fyndling.de/e/2c7a6fbe3bdc8bc1",
+    "venue": "Maximilianpark",
+    "info": "Mittelalterlicher Markt mit Ritterturnier im Maximilianpark.",
+    "website": "https://www.fogelvrei.de/termine/",
+    "websites": [
+      "https://www.fogelvrei.de/termine/"
+    ],
+    "lat": 51.6770974,
+    "lng": 7.912907
+  },
+  {
+    "id": "eu-source-ac1c50fe79f8b4fa",
+    "name": "Matjestage und Freibeutertreiben",
+    "type": "Markt",
+    "date": "2027-06-19 bis 2027-06-20",
+    "start": "2027-06-19",
+    "end": "2027-06-20",
+    "country": "Deutschland",
+    "city": "Bremen-Vegesack",
+    "postcode": "28757",
+    "source": "https://fyndling.de/e/a6b5c621c77c9ea2",
+    "venue": "Utkiek",
+    "info": "Kleines Markttreiben mit Freibeuterlager, Booten, Kultur und Handwerk am Utkiek an der Weser zur Anlandung des neuen Matjes.",
+    "website": "https://www.fogelvrei.de/termine/",
+    "websites": [
+      "https://www.fogelvrei.de/termine/"
+    ],
+    "lat": 53.1681746,
+    "lng": 8.6233404
+  },
+  {
     "id": "eu-source-717f68dd9cb7c82c",
     "name": "Füssen in der Renaissance",
     "type": "Markt",
@@ -702,6 +802,26 @@
     ],
     "lat": 47.5857052,
     "lng": 10.6832942
+  },
+  {
+    "id": "eu-source-a1c10ee4707fb6d6",
+    "name": "Sparrenburgfest",
+    "type": "Markt",
+    "date": "2027-07-23 bis 2027-07-25",
+    "start": "2027-07-23",
+    "end": "2027-07-25",
+    "country": "Deutschland",
+    "city": "Bielefeld",
+    "postcode": "33602",
+    "source": "https://fyndling.de/e/8c8ec4144924f3db",
+    "venue": "Sparrenburg",
+    "info": "Mittelalterliches Burgfest auf der Sparrenburg. Fogelvrei ist mit dabei; das Programm erscheint ab Juni 2027.",
+    "website": "https://www.bielefeld.jetzt/sparrenburgfest",
+    "websites": [
+      "https://www.bielefeld.jetzt/sparrenburgfest"
+    ],
+    "lat": 52.0149,
+    "lng": 8.52702
   },
   {
     "id": "eu-source-22b2f315c22fd825",
@@ -742,6 +862,46 @@
     ],
     "lat": 51.9972475,
     "lng": 7.8190016
+  },
+  {
+    "id": "eu-source-2ea304058e3b92f3",
+    "name": "Ritterfest",
+    "type": "Markt",
+    "date": "2027-08-07 bis 2027-08-08",
+    "start": "2027-08-07",
+    "end": "2027-08-08",
+    "country": "Deutschland",
+    "city": "Dornum",
+    "postcode": "26553",
+    "source": "https://fyndling.de/e/8a5280fc4e799905",
+    "venue": "Wasserschloss Norderburg",
+    "info": "Ritterfest mit Turnieren zu Pferd, Falknerei und Kampfvorführungen auf der Schlosswiese, dazu Gaukler, Spielleute und Heerlager mit historischen Darstellungen.",
+    "website": "https://www.fogelvrei.de/termine/",
+    "websites": [
+      "https://www.fogelvrei.de/termine/"
+    ],
+    "lat": 53.6551304,
+    "lng": 7.4158423
+  },
+  {
+    "id": "eu-source-911e973dd9b97a56",
+    "name": "Lux Noctis & Ritterfest",
+    "type": "Markt",
+    "date": "2027-08-13 bis 2027-08-15",
+    "start": "2027-08-13",
+    "end": "2027-08-15",
+    "country": "Deutschland",
+    "city": "Dornum",
+    "postcode": "26553",
+    "source": "https://fyndling.de/e/2e064f2678adaca7",
+    "venue": "Wasserschloss Norderburg",
+    "info": "- **Freitag, 13. August:** Lux Noctis, Mittelaltermarkt mit Lichternacht, Illuminationen und Fabelwesen - **14.–15. August:** Ritterfest mit Turnieren zu Pferd, Falknerei, Kampfvorführungen, Gauklern, Spielleuten und Heerlagern",
+    "website": "https://www.fogelvrei.de/termine/",
+    "websites": [
+      "https://www.fogelvrei.de/termine/"
+    ],
+    "lat": 53.6551304,
+    "lng": 7.4158423
   },
   {
     "id": "eu-source-647f474bbc1cfc97",
@@ -804,6 +964,26 @@
     "lng": 9.4804868
   },
   {
+    "id": "eu-source-db1db622da9c049d",
+    "name": "Burgmannentage",
+    "type": "Markt",
+    "date": "2027-09-25 bis 2027-09-26",
+    "start": "2027-09-25",
+    "end": "2027-09-26",
+    "country": "Deutschland",
+    "city": "Vechta",
+    "postcode": "49377",
+    "source": "https://fyndling.de/e/43ef6a6e643af41f",
+    "venue": "Zitadellenpark",
+    "info": "Mittelalterliche Burgmannentage im Zitadellenpark. In Kooperation mit Fogelvrei bilden Stände von Ars Vivendi e.V. ein kleines Marktrund.",
+    "website": "https://www.fogelvrei.de/termine/",
+    "websites": [
+      "https://www.fogelvrei.de/termine/"
+    ],
+    "lat": 52.7268273,
+    "lng": 8.2798387
+  },
+  {
     "id": "eu-source-4c2443e73c749608",
     "name": "ANNO Halloween & Samhain Special",
     "type": "Markt",
@@ -824,6 +1004,26 @@
     "lng": 8.540892
   },
   {
+    "id": "eu-source-11438a55c87abae7",
+    "name": "Schlachtezauber, maritimer Markt zur Adventszeit",
+    "type": "Markt",
+    "date": "2027-11-22 bis 2027-12-23",
+    "start": "2027-11-22",
+    "end": "2027-12-23",
+    "country": "Deutschland",
+    "city": "Bremen",
+    "postcode": "28195",
+    "source": "https://fyndling.de/e/04aa314dbc1f0336",
+    "venue": "Schlachte",
+    "info": "Maritimer Markt mit Bukanieren und Freibeutern am ehemaligen Hafen an der Schlachte, täglich bis 23. Dezember.",
+    "website": "https://www.fogelvrei.de/termine/",
+    "websites": [
+      "https://www.fogelvrei.de/termine/"
+    ],
+    "lat": 53.080418,
+    "lng": 8.8051764
+  },
+  {
     "id": "eu-source-b85436abe16649a0",
     "name": "Sound of Warburgum Konzert",
     "type": "Markt",
@@ -841,6 +1041,25 @@
     ],
     "lat": 51.5134977,
     "lng": 9.0922768
+  },
+  {
+    "id": "eu-source-1ad2a6eb55006750",
+    "name": "Kieler Umschlag",
+    "type": "Markt",
+    "date": "2027-02-25 bis 2027-02-28",
+    "start": "2027-02-25",
+    "end": "2027-02-28",
+    "country": "Deutschland",
+    "city": "Kiel",
+    "postcode": "24103",
+    "source": "https://fyndling.de/e/9adc56373cb16cd6",
+    "info": "Mittelaltermarkt nach dem Vorbild des historischen Kieler Umschlags, einem der wichtigsten Wintermärkte im Land, auf dem Kaufleute Geschäfte abschlossen und Schulden eintrieben.",
+    "website": "https://www.fogelvrei.de/termine/",
+    "websites": [
+      "https://www.fogelvrei.de/termine/"
+    ],
+    "lat": 54.322678,
+    "lng": 10.134688
   },
   {
     "id": "eu-source-aa7b2b7f16ce18f9",
@@ -1036,6 +1255,25 @@
     ],
     "lat": 52.7711793,
     "lng": 13.2878028
+  },
+  {
+    "id": "eu-source-71b96d73a68ca705",
+    "name": "Pfingstspektakel",
+    "type": "Markt",
+    "date": "2027-05-15 bis 2027-05-17",
+    "start": "2027-05-15",
+    "end": "2027-05-17",
+    "country": "Deutschland",
+    "city": "Rotenburg Wümme",
+    "postcode": "27343",
+    "source": "https://fyndling.de/e/ccf16b30a2ecac05",
+    "info": "Markt, Kulturspektakel und Lagerleben. Am Sonntag mit einem Ausflug in die mystischen Vorstellungswelten des Mittelalters.",
+    "website": "https://www.fogelvrei.de/termine/",
+    "websites": [
+      "https://www.fogelvrei.de/termine/"
+    ],
+    "lat": 53.1108906,
+    "lng": 9.4049292
   },
   {
     "id": "eu-source-7a48a0d9db0f3692",
@@ -1300,6 +1538,25 @@
     }
   },
   {
+    "id": "eu-source-44e04ba4b2334d10",
+    "name": "Katharinenmarkt",
+    "type": "Markt",
+    "date": "2027-09-18 bis 2027-09-19",
+    "start": "2027-09-18",
+    "end": "2027-09-19",
+    "country": "Deutschland",
+    "city": "Hoya",
+    "postcode": "27318",
+    "source": "https://fyndling.de/e/9c90536dfa28f2d1",
+    "info": "Zeitreise ins 15. Jahrhundert an den Hof der Grafen zu Hoya.",
+    "website": "https://www.fogelvrei.de/termine/",
+    "websites": [
+      "https://www.fogelvrei.de/termine/"
+    ],
+    "lat": 52.8426704,
+    "lng": 9.133674
+  },
+  {
     "id": "eu-source-6660585b09f85a3a",
     "name": "STAdtGESchichten",
     "type": "Markt",
@@ -1536,6 +1793,24 @@
     ],
     "lat": 47.3919098,
     "lng": 8.6802923
+  },
+  {
+    "id": "eu-source-4696bdaa2ace1785",
+    "name": "Heider Marktfrieden – Ein Dithmarscher Fest",
+    "type": "Markt",
+    "date": "2027-07-02 bis 2027-07-04",
+    "start": "2027-07-02",
+    "end": "2027-07-04",
+    "country": "Deutschland",
+    "city": "Heide",
+    "postcode": "25746",
+    "source": "https://fyndling.de/e/fb35bc39dc3b1048",
+    "website": "https://www.fogelvrei.de/termine/",
+    "websites": [
+      "https://www.fogelvrei.de/termine/"
+    ],
+    "lat": 54.1950713,
+    "lng": 9.0890044
   },
   {
     "id": "eu-source-e7c67e77e6fe12d0",
