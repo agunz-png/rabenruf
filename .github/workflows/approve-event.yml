@@ -218,7 +218,10 @@ jobs:
               "lng": lng,
               "website": fund.get("website") or fund.get("source", ""),
               "organizer": "",
-              "info": "Gefunden und bestätigt durch den Herold",
+              "sourceProvider": fund.get("source_provider", ""),
+              "sourceCreator": fund.get("source_creator", ""),
+              "sourceUpdatedAt": fund.get("source_updated_at", ""),
+              "info": (fund.get("info") or "Gefunden und bestätigt durch den Herold") if fund.get("source_provider") == "DATAtourisme" else "Gefunden und bestätigt durch den Herold",
               "hours": ""
           }
 
