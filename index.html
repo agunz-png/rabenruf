@@ -7754,7 +7754,36 @@ async function entscheideTerminAenderung(requestId,action){
 let heroldFilter = "alle";
 let heroldDashboardTab="new";
 let heroldDashboardSearch="";
-function heroldDashboardIsDuplicate(fund){return heroldMoeglicheDuplikate(fund).length>0 || heroldDatumsAenderungen(fund).length>0;}
+// Suggest a comparison before anyone approves a source's differently dated alias.
+function heroldDatumsKonflikt(fund,event){
+ const a=heroldDateRange(fund),b=heroldDateRange(event);
+ if(!a||!b||a.start>a.end||b.start>b.end||a.end<b.start||b.end<a.start||
+    (a.start===b.start&&a.end===b.end)||a.start.slice(0,4)!==b.start.slice(0,4))return false;
+ const near=(x,y)=>Math.abs(Date.parse(x)-Date.parse(y))<=86400000;
+ if(!near(a.start,b.start)||!near(a.end,b.end))return false;
+ const country=heroldNorm(fund.country),city=heroldCityNorm(fund.city);
+ if(!country||!city||country!==heroldNorm(event.country)||city!==heroldCityNorm(event.city))return false;
+ const normalizedTitle=value=>{
+   const title=heroldNorm(value).replace(/^\d+\s+/,"");
+   return title.endsWith(" "+city)?title.slice(0,-city.length-1):title;
+ };
+ const first=normalizedTitle(fund.name),second=normalizedTitle(event.name);
+ const generic=new Set(["mittelaltermarkt","mittelalterfestival","mittelalterfest","markt"]);
+ if(first.length>=12&&first===second&&!generic.has(first))return true;
+ const venue=heroldNorm(fund.venue),otherVenue=heroldNorm(event.venue);
+ return generic.has(first)&&!generic.has(second)&&venue.length>=8&&
+   (otherVenue===venue||(" "+second+" ").includes(" "+venue+" "));
+}
+function heroldDatumsKonflikte(fund){
+ const result=new Map();
+ for(const target of heroldApprovedDuplicateTargets){
+   if(!target.id||!heroldDatumsKonflikt(fund,target.event))continue;
+   const key=String(target.id).replace(/^herold-/,"");
+   if(!result.has(key)||target.linkable)result.set(key,target);
+ }
+ return [...result.values()];
+}
+function heroldDashboardIsDuplicate(fund){return heroldMoeglicheDuplikate(fund).length>0 || heroldDatumsKonflikte(fund).length>0 || heroldDatumsAenderungen(fund).length>0;}
 function renderHeroldDashboard(){
  const dashboard=byId("heroldDashboard");if(!dashboard)return;
  dashboard.style.display=heroldIsAdmin()?"":"none";
@@ -7862,7 +7891,8 @@ function renderHerold(){
   const field=(index,key,label,value,type="text")=>
     '<label>'+label+'<input class="eventEditField" id="herold-edit-'+index+'-'+key+'" type="'+type+'" value="'+escapeHTML(value||"")+'"></label>';
   box.innerHTML=filters+visible.map(({fund,index})=>{
-    const dateChanges=heroldDatumsAenderungen(fund);
+    const dateConflicts=heroldDatumsKonflikte(fund);
+    const dateChanges=dateConflicts.length?[]:heroldDatumsAenderungen(fund);
     const categories=["Markt","MPS","Lager","Reenactment","Buhurt","Spezialevent"];
     // Some importers provide tags: [] even though type is populated.
     // Prefer nonempty tags, then fall back to the source type; never show an empty selection.
@@ -7875,6 +7905,18 @@ function renderHerold(){
     }
     const choices=categories.map(type=>'<label><input type="checkbox" class="herold-edit-'+index+'-tag" value="'+type+'" '+(selected.includes(type)?"checked":"")+'> '+type+'</label>').join("");
     const possible=heroldMoeglicheDuplikate(fund);
+    const conflictDates=({start,end})=>escapeHTML(start+(start!==end?" bis "+end:""));
+    const conflictSummary=dateConflicts.length
+      ? '<p class="herold-compact-meta"><b>Kalendertermin mit abweichendem Datum:</b> '+
+        dateConflicts.map(({event})=>escapeHTML(event.name||"")+' · '+conflictDates(heroldDateRange(event))).join('<br>')+'</p>'
+      : '';
+    const conflictNotice=dateConflicts.length
+      ? '<p class="muted">Kalender und Fund nennen unterschiedliche Tage. Vergleiche bei Bedarf die Veranstalterquelle. Keine Daten wurden automatisch geändert.</p>'+
+        '<div class="buttonRow">'+dateConflicts.map(({id,event})=>{
+          const calendarId=[event.id,id,"herold-"+id].find(value=>typeof value==="string"&&/^[A-Za-z0-9_-]{1,120}$/.test(value)&&events.some(item=>String(item.id)===value));
+          return calendarId?'<button type="button" onclick="openEvent(\''+calendarId+'\')">Kalendertermin ansehen</button>':"";
+        }).join("")+'</div>'
+      : '';
     const duplicateNotice=possible.length
       ? '<div style="border:1px solid #96764b;border-radius:10px;padding:12px;margin:12px 0"><strong>🔎 Möglicher Doppeleintrag – bitte prüfen</strong>'+
         possible.map(({event})=>'<p>Im Kalender: <b>'+escapeHTML(event.name||"")+'</b> · '+escapeHTML(event.city||"")+
@@ -7883,8 +7925,8 @@ function renderHerold(){
       : '';
     return '<details class="card herold-compact-card" id="herold-card-'+index+'"><summary aria-label="Veranstaltung öffnen: '+escapeHTML(fund.name||"Veranstaltung")+'">'+
       '<h3 class="herold-compact-title">'+escapeHTML(fund.name||"Veranstaltung")+'</h3>'+
-      '<p class="herold-compact-meta">📅 '+escapeHTML(fund.date||[fund.start,fund.end].filter(Boolean).join(" bis "))+'<br>📍 '+escapeHTML((fund.city?fund.city+", ":"")+(fund.country||""))+'</p></summary>'+
-      '<div class="herold-compact-body">'+duplicateNotice+
+      '<p class="herold-compact-meta">📅 '+escapeHTML(fund.date||[fund.start,fund.end].filter(Boolean).join(" bis "))+'<br>📍 '+escapeHTML((fund.city?fund.city+", ":"")+(fund.country||""))+'</p>'+conflictSummary+'</summary>'+
+      '<div class="herold-compact-body">'+duplicateNotice+conflictNotice+
       '<details id="herold-details-'+index+'" style="margin-top:12px"><summary>Alle Angaben prüfen und korrigieren</summary>'+
       '<div class="eventEditForm" style="margin-top:12px">'+
       field(index,"name","Veranstaltungsname",fund.name)+
@@ -7900,8 +7942,8 @@ function renderHerold(){
       heroldZeitVorschlag(index,fund)+
       '<p class="muted">Quelle: '+escapeHTML(fund.source||"keine Quelle angegeben")+'</p></div></details>'+
       (dateChanges.length?'<div class="card"><strong>📅 Mögliche Datumsänderung</strong>'+dateChanges.map(item=>'<p>Kalender: '+escapeHTML(item.event.start)+' bis '+escapeHTML(item.event.end||item.event.start)+'<br>Neuer Fund: '+escapeHTML(fund.start)+' bis '+escapeHTML(fund.end||fund.start)+'</p>').join('')+'<p class="muted">Nur nach Prüfung der Originalquelle übernehmen.</p><button type="button" onclick="heroldDatumsAenderungPruefen('+index+')">📅 Datumsänderung prüfen und übernehmen</button></div>':'')+
-      '<div class="buttonRow">'+(dateChanges.length?'':'<button onclick="heroldUebernehmen('+index+', event)">✅ Übernehmen</button>')+
-      (dateChanges.length?'':'<button onclick="heroldDuplikatZuordnen('+index+')">'+(possible.length?'🔗 Doppelten Fund zuordnen':'🔗 Bereits im Kalender')+'</button>')+
+      '<div class="buttonRow">'+(dateChanges.length?'':'<button onclick="heroldUebernehmen('+index+', event)">'+(dateConflicts.length?'Als separaten Termin übernehmen':'✅ Übernehmen')+'</button>')+
+      (dateChanges.length||dateConflicts.length?'':'<button onclick="heroldDuplikatZuordnen('+index+')">'+(possible.length?'🔗 Doppelten Fund zuordnen':'🔗 Bereits im Kalender')+'</button>')+
       '<button onclick="heroldVerwerfen('+index+', event)">❌ Verwerfen</button></div></div></details>';
   }).join("");
   if(!visible.length)box.innerHTML+='<div class="card">Keine passenden Veranstaltungen in diesem Bereich.</div>';
@@ -7991,6 +8033,8 @@ function heroldKorrekturen(index){
   };
 }
 function heroldUebernehmen(index, event){
+ if(heroldFunde[index]&&heroldDatumsKonflikte(heroldFunde[index]).length&&
+   !confirm("Ein ähnlicher Termin steht bereits im Kalender. Nur fortfahren, wenn es sich um eine separate Veranstaltung handelt."))return;
   starteHeroldAktion(index,"approve",event?.currentTarget);
 }
 
