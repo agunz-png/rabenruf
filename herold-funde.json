@@ -308,23 +308,6 @@
     "source_provider": "Mirimor"
   },
   {
-    "id": "eu-source-026cfd9f4d795477",
-    "name": "19. Historischer Handwerker und Warenmarkt zu Huttwil",
-    "type": "Markt",
-    "date": "2027-07-03 bis 2027-07-04",
-    "start": "2027-07-03",
-    "end": "2027-07-04",
-    "country": "Schweiz",
-    "city": "Huttwil",
-    "postcode": "",
-    "source": "https://www.mirimor.ch/kalender/",
-    "websites": [
-      "http://www.spycher-handwerk.ch"
-    ],
-    "website": "http://www.spycher-handwerk.ch",
-    "source_provider": "Mirimor"
-  },
-  {
     "id": "eu-source-3eb044140a7c2a2d",
     "name": "Mittelaltermarkt Bremgarten",
     "type": "Markt",
@@ -585,7 +568,24 @@
       "https://historisches-handwerk.ch"
     ],
     "website": "https://historisches-handwerk.ch",
-    "source_provider": "Mirimor"
+    "source_provider": "Mirimor",
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2028-10-28",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "date": "2028-10-29",
+          "open": "10:00",
+          "close": "17:00"
+        }
+      ],
+      "source": "https://historisches-handwerk.ch",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
   },
   {
     "id": "eu-source-dc38b0e8ceb2c192",
@@ -722,26 +722,6 @@
     ],
     "lat": 53.8222905,
     "lng": 11.9364058
-  },
-  {
-    "id": "eu-source-fde5dcbcd4c9d66b",
-    "name": "Mittelaltermarkt Hockenheim",
-    "type": "Markt",
-    "date": "2027-05-27 bis 2027-05-30",
-    "start": "2027-05-27",
-    "end": "2027-05-30",
-    "country": "Deutschland",
-    "city": "Hockenheim",
-    "postcode": "68766",
-    "source": "https://fyndling.de/e/25e170f4bdea3174",
-    "venue": "Gartenschaupark - Eisenbahnstraße",
-    "info": "Mittelaltermarkt im Gartenschaupark Hockenheim, ausgerichtet von MB historische Eventplanung, dem Team des Mittelaltermarkts Freisen (in Hockenheim seit 2024). **Parken:** Parkplätze des Hockenheimrings (P2). Die Parkplätze direkt am Gartenschaupark sind während des Marktes für…",
-    "website": "https://mittelaltermarkt-freisen.de/veranstaltungen/2027",
-    "websites": [
-      "https://mittelaltermarkt-freisen.de/veranstaltungen/2027"
-    ],
-    "lat": 49.3312783,
-    "lng": 8.5300545
   },
   {
     "id": "eu-source-c8209ac1df1348ed",
@@ -984,26 +964,6 @@
     "lng": 8.2798387
   },
   {
-    "id": "eu-source-4c2443e73c749608",
-    "name": "ANNO Halloween & Samhain Special",
-    "type": "Markt",
-    "date": "2027-10-29 bis 2027-10-31",
-    "start": "2027-10-29",
-    "end": "2027-10-31",
-    "country": "Deutschland",
-    "city": "Delbrück",
-    "postcode": "33129",
-    "source": "https://fyndling.de/e/ddf404980f3c85a0",
-    "venue": "Tierpark Nadermann, Grafhörster Weg 5",
-    "info": "Halloween- und Samhain-Fest im Tierpark Nadermann mit Markt, Heerlager, Geisterzug und Feuershow.",
-    "website": "https://anno-events.de/",
-    "websites": [
-      "https://anno-events.de/"
-    ],
-    "lat": 51.7654608,
-    "lng": 8.540892
-  },
-  {
     "id": "eu-source-11438a55c87abae7",
     "name": "Schlachtezauber, maritimer Markt zur Adventszeit",
     "type": "Markt",
@@ -1157,68 +1117,6 @@
     "lng": 7.1005455
   },
   {
-    "id": "eu-source-d76eb01ecee6acaf",
-    "name": "Mittelalterlich Phantasie Spectaculum",
-    "type": "Markt",
-    "date": "2027-04-24 bis 2027-04-25",
-    "start": "2027-04-24",
-    "end": "2027-04-25",
-    "country": "Deutschland",
-    "city": "Bad Säckingen",
-    "postcode": "79713",
-    "source": "https://fyndling.de/e/2d5948480ea3c73e",
-    "venue": "Schloßpark",
-    "website": "https://www.spectaculum.de/termine/saeckingen/",
-    "websites": [
-      "https://www.spectaculum.de/termine/saeckingen/"
-    ],
-    "lat": 47.5681286,
-    "lng": 7.956592,
-    "hoursReview": {
-      "status": "pending",
-      "dailyHours": [
-        {
-          "date": "2027-04-25",
-          "open": "11:00",
-          "close": "19:00"
-        }
-      ],
-      "source": "https://www.spectaculum.de/termine/saeckingen/",
-      "method": "event-jsonld-or-labelled-day-text"
-    }
-  },
-  {
-    "id": "eu-source-11a570dab1c3f036",
-    "name": "Mittelalterlich Phantasie Spectaculum",
-    "type": "Markt",
-    "date": "2027-05-06 bis 2027-05-09",
-    "start": "2027-05-06",
-    "end": "2027-05-09",
-    "country": "Deutschland",
-    "city": "Rastede bei Oldenburg",
-    "postcode": "26180",
-    "source": "https://fyndling.de/e/2a1b61c242e1c9e9",
-    "venue": "Schloßpark",
-    "website": "https://www.spectaculum.de/termine/rastede/",
-    "websites": [
-      "https://www.spectaculum.de/termine/rastede/"
-    ],
-    "lat": 53.2159416,
-    "lng": 8.2179551,
-    "hoursReview": {
-      "status": "pending",
-      "dailyHours": [
-        {
-          "date": "2027-05-09",
-          "open": "11:00",
-          "close": "19:00"
-        }
-      ],
-      "source": "https://www.spectaculum.de/termine/rastede/",
-      "method": "event-jsonld-or-labelled-day-text"
-    }
-  },
-  {
     "id": "eu-source-01a3c1a88c88e645",
     "name": "Keilertage Nörten-Hardenberg",
     "type": "Markt",
@@ -1326,42 +1224,6 @@
     }
   },
   {
-    "id": "eu-source-488092049c371bbf",
-    "name": "Mittelaltermarkt",
-    "type": "Markt",
-    "date": "2027-06-05 bis 2027-06-06",
-    "start": "2027-06-05",
-    "end": "2027-06-06",
-    "country": "Deutschland",
-    "city": "Balje",
-    "postcode": "21730",
-    "source": "https://fyndling.de/e/74a42be585440938",
-    "venue": "Neuenhof 8",
-    "website": "https://www.natureum-niederelbe.de",
-    "websites": [
-      "https://www.natureum-niederelbe.de"
-    ],
-    "lat": 53.8319387,
-    "lng": 9.1092079,
-    "hoursReview": {
-      "status": "pending",
-      "dailyHours": [
-        {
-          "date": "2027-06-05",
-          "open": "10:00",
-          "close": "17:00"
-        },
-        {
-          "date": "2027-06-06",
-          "open": "10:00",
-          "close": "17:00"
-        }
-      ],
-      "source": "https://www.natureum-niederelbe.de",
-      "method": "event-jsonld-or-labelled-day-text"
-    }
-  },
-  {
     "id": "eu-source-c33bebb0ec3c9a7c",
     "name": "Mittelalter Spectaculum",
     "type": "Markt",
@@ -1379,144 +1241,6 @@
     ],
     "lat": 50.591799,
     "lng": 8.2370296
-  },
-  {
-    "id": "eu-source-2d3ab76991aff844",
-    "name": "Mittelalterlich Phantasie Spectaculum",
-    "type": "Markt",
-    "date": "2027-07-24 bis 2027-07-25",
-    "start": "2027-07-24",
-    "end": "2027-07-25",
-    "country": "Deutschland",
-    "city": "Bückeburg",
-    "postcode": "31675",
-    "source": "https://fyndling.de/e/80c4121a4951916c",
-    "venue": "Schloßpark",
-    "website": "https://www.spectaculum.de/termine/bueckeburg_1/",
-    "websites": [
-      "https://www.spectaculum.de/termine/bueckeburg_1/"
-    ],
-    "lat": 52.2920256,
-    "lng": 9.039933,
-    "hoursReview": {
-      "status": "pending",
-      "dailyHours": [
-        {
-          "date": "2027-07-25",
-          "open": "11:00",
-          "close": "19:00"
-        }
-      ],
-      "source": "https://www.spectaculum.de/termine/bueckeburg_1/",
-      "method": "event-jsonld-or-labelled-day-text"
-    }
-  },
-  {
-    "id": "eu-source-3b2a0284e8a897ed",
-    "name": "Keltisches Erntefest",
-    "type": "Markt",
-    "date": "2027-07-31 bis 2027-08-01",
-    "start": "2027-07-31",
-    "end": "2027-08-01",
-    "country": "Deutschland",
-    "city": "Tilleda",
-    "postcode": "06537",
-    "source": "https://fyndling.de/e/12a7407c193190b3",
-    "venue": "Königspfalz",
-    "website": "http://www.corvosdieraben.de/",
-    "websites": [
-      "http://www.corvosdieraben.de/"
-    ],
-    "lat": 51.4207892,
-    "lng": 11.1406526
-  },
-  {
-    "id": "eu-source-2006269c4b8e75a1",
-    "name": "Mittelaltermarkt",
-    "type": "Markt",
-    "date": "2027-07-31 bis 2027-08-02",
-    "start": "2027-07-31",
-    "end": "2027-08-02",
-    "country": "Deutschland",
-    "city": "Ahorntal",
-    "postcode": "95491",
-    "source": "https://fyndling.de/e/334f473b5485190d",
-    "venue": "Burg Rabenstein",
-    "website": "https://www.burg-rabenstein.de",
-    "websites": [
-      "https://www.burg-rabenstein.de"
-    ],
-    "lat": 49.8438096,
-    "lng": 11.4272872
-  },
-  {
-    "id": "eu-source-02261a0c31428b1f",
-    "name": "3. Mittelalterstadtfest",
-    "type": "Markt",
-    "date": "2027-08-21 bis 2027-08-22",
-    "start": "2027-08-21",
-    "end": "2027-08-22",
-    "country": "Deutschland",
-    "city": "Bad Langensalza",
-    "postcode": "99947",
-    "source": "https://fyndling.de/e/9a2fb2371aaac345",
-    "venue": "Innenstadt",
-    "website": "http://www.badlangensalza.de/",
-    "websites": [
-      "http://www.badlangensalza.de/"
-    ],
-    "lat": 51.1242532,
-    "lng": 10.6769762
-  },
-  {
-    "id": "eu-source-8b38acc3e49904bc",
-    "name": "Mittelalterlich Phantasie Spectaculum",
-    "type": "Markt",
-    "date": "2027-08-21 bis 2027-08-22",
-    "start": "2027-08-21",
-    "end": "2027-08-22",
-    "country": "Deutschland",
-    "city": "Speyer",
-    "postcode": "67346",
-    "source": "https://fyndling.de/e/af2048f25f40700a",
-    "venue": "Unterer Domgarten",
-    "website": "https://www.spectaculum.de/termine/rastede/",
-    "websites": [
-      "https://www.spectaculum.de/termine/rastede/"
-    ],
-    "lat": 49.3290791,
-    "lng": 8.4343415,
-    "hoursReview": {
-      "status": "pending",
-      "dailyHours": [
-        {
-          "date": "2027-08-22",
-          "open": "11:00",
-          "close": "19:00"
-        }
-      ],
-      "source": "https://www.spectaculum.de/termine/rastede/",
-      "method": "event-jsonld-or-labelled-day-text"
-    }
-  },
-  {
-    "id": "eu-source-5ef421b0be54f0b2",
-    "name": "Mittelaltermarkt",
-    "type": "Markt",
-    "date": "2027-09-25 bis 2027-09-26",
-    "start": "2027-09-25",
-    "end": "2027-09-26",
-    "country": "Deutschland",
-    "city": "Heldrungen",
-    "postcode": "06577",
-    "source": "https://fyndling.de/e/e05f22a8a0a3a6b0",
-    "venue": "brWasserburg Heldrungen<>Schlossstr. 13",
-    "website": "https://www.mittelaltermarkt-heldrungen.de",
-    "websites": [
-      "https://www.mittelaltermarkt-heldrungen.de"
-    ],
-    "lat": 51.2934012,
-    "lng": 11.2148517
   },
   {
     "id": "eu-source-b91a1c65f353e50a",
@@ -1627,24 +1351,6 @@
     ],
     "lat": 48.409,
     "lng": 11.323
-  },
-  {
-    "id": "eu-source-593a7b2b6bfc4c6f",
-    "name": "Viking Rock Festival",
-    "type": "Markt",
-    "date": "2027-05-21 bis 2027-05-23",
-    "start": "2027-05-21",
-    "end": "2027-05-23",
-    "country": "Schweiz",
-    "city": "Allmendingen",
-    "postcode": "3112",
-    "source": "https://fyndling.de/e/64d070e2bc9e4928",
-    "website": "http://www.caligatus-feleus.ch/",
-    "websites": [
-      "http://www.caligatus-feleus.ch/"
-    ],
-    "lat": 46.9154842,
-    "lng": 7.5209106
   },
   {
     "id": "eu-source-f94ab254e3baf7b4",
@@ -1842,57 +1548,6 @@
     "lng": 6.8387055
   },
   {
-    "id": "eu-source-f29ee39afa164a73",
-    "name": "Burgfest",
-    "type": "Markt",
-    "date": "2027-04-10 bis 2027-04-11",
-    "start": "2027-04-10",
-    "end": "2027-04-11",
-    "country": "Deutschland",
-    "city": "Geestland",
-    "postcode": "27624",
-    "source": "https://fyndling.de/e/e70803634b8bbddb",
-    "venue": "Burg Bederkesa - Amtsstraße 17",
-    "lat": 53.5975841,
-    "lng": 8.8403946
-  },
-  {
-    "id": "eu-source-bf2b21c793bf03d5",
-    "name": "Mittelaltermarkt Schloss Lenzburg Geplant!",
-    "type": "Markt",
-    "date": "2027-09-10 bis 2027-09-12",
-    "start": "2027-09-10",
-    "end": "2027-09-12",
-    "country": "Schweiz",
-    "city": "Schloss Lenzburg Lenzburg AG",
-    "postcode": "",
-    "source": "https://fyndling.de/e/421319c3d725a967",
-    "website": "http://www.museumaargau.ch/schloss-lenzburg",
-    "websites": [
-      "http://www.museumaargau.ch/schloss-lenzburg"
-    ],
-    "lat": 47.3872674,
-    "lng": 8.1852444
-  },
-  {
-    "id": "eu-source-e8a5aa4e0620e5bb",
-    "name": "Mittelaltermarkt Herrendingen",
-    "type": "Markt",
-    "date": "2027-09-25 bis 2027-09-26",
-    "start": "2027-09-25",
-    "end": "2027-09-26",
-    "country": "Schweiz",
-    "city": "Eschenbach LU",
-    "postcode": "",
-    "source": "https://fyndling.de/e/4ac7e397391362bc",
-    "website": "http://www.arbor-noctuarum.ch",
-    "websites": [
-      "http://www.arbor-noctuarum.ch"
-    ],
-    "lat": 47.1330227,
-    "lng": 8.317969
-  },
-  {
     "id": "eu-source-1cc54c004ef71e30",
     "name": "Mittelaltermarkt im Park Seleger Moor Geplant!",
     "type": "Markt",
@@ -1922,22 +1577,6 @@
     "website": "https://www.suendenfrei.tv/terminuebersicht",
     "websites": [
       "https://www.suendenfrei.tv/terminuebersicht"
-    ]
-  },
-  {
-    "id": "eu-source-a290b66685c44f19",
-    "name": "Historischer Herbstmarkt Wangen a. Aare",
-    "type": "Markt",
-    "date": "2027-10-09 bis 2027-10-10",
-    "start": "2027-10-09",
-    "end": "2027-10-10",
-    "country": "Schweiz",
-    "city": "Historischer Herbstmarkt Wangen a. Aare",
-    "postcode": "",
-    "source": "https://fyndling.de/e/66c938e086022fed",
-    "website": "http://www.marktzunft.ch",
-    "websites": [
-      "http://www.marktzunft.ch"
     ]
   },
   {
@@ -2169,42 +1808,6 @@
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
-    "id": "mittelalterkalender-6aa5f9514487ab79",
-    "name": "10. Mittelalter-Spektakel zu Bietigheim",
-    "type": "Markt",
-    "date": "2027-02-26 bis 2027-02-28",
-    "start": "2027-02-26",
-    "end": "2027-02-28",
-    "country": "Deutschland",
-    "city": "Bietigheim-Bissingen",
-    "postcode": "74321",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
-    "id": "mittelalterkalender-ad2aac9c70c57ef4",
-    "name": "Bal Renaissance - Danse Medievale",
-    "type": "Markt",
-    "date": "2027-04-24 bis 2027-04-24",
-    "start": "2027-04-24",
-    "end": "2027-04-24",
-    "country": "Deutschland",
-    "city": "München",
-    "postcode": "81825",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
-    "id": "mittelalterkalender-a70393a43b2afd90",
-    "name": "Mittelaltermarkt am Osnabrücker Ringwall",
-    "type": "Markt",
-    "date": "2027-08-13 bis 2027-08-15",
-    "start": "2027-08-13",
-    "end": "2027-08-15",
-    "country": "Deutschland",
-    "city": "Osnabrück",
-    "postcode": "49082",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
     "id": "mittelalterkalender-bc4baee81bab544a",
     "name": "Mittelalterliche Tafeley",
     "type": "Markt",
@@ -2277,30 +1880,6 @@
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
-    "id": "mittelalterkalender-50e439df7c6ee310",
-    "name": "Bal Renaissance - Danse Medievale: Historisches Tanzfest mit Okzitanis",
-    "type": "Markt",
-    "date": "2027-03-06 bis 2027-03-06",
-    "start": "2027-03-06",
-    "end": "2027-03-06",
-    "country": "Deutschland",
-    "city": "Bonn",
-    "postcode": "53229",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
-    "id": "mittelalterkalender-8f7fa2593876e1f8",
-    "name": "Mittelaltermarkt auf Gut Wolfgangshof",
-    "type": "Markt",
-    "date": "2027-04-24 bis 2027-04-25",
-    "start": "2027-04-24",
-    "end": "2027-04-25",
-    "country": "Deutschland",
-    "city": "Zirndorf",
-    "postcode": "90513",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
     "id": "mittelalterkalender-e716585b3e6a7c45",
     "name": "Ritterturnier Hausler Hof",
     "type": "Markt",
@@ -2313,18 +1892,6 @@
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
-    "id": "mittelalterkalender-8887950354152216",
-    "name": "Ritterturnier und Mittelalterspektakel",
-    "type": "Markt",
-    "date": "2027-09-18 bis 2027-09-19",
-    "start": "2027-09-18",
-    "end": "2027-09-19",
-    "country": "Deutschland",
-    "city": "Pettendorf-Adlersberg",
-    "postcode": "93186",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
     "id": "mittelalterkalender-91dd5449c29ad899",
     "name": "Mittelalterspectaculum Burg Greifenstein",
     "type": "Markt",
@@ -2334,18 +1901,6 @@
     "country": "Deutschland",
     "city": "Greifenstein",
     "postcode": "35753",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
-    "id": "mittelalterkalender-2cc4628a1b2de35c",
-    "name": "Mittelalterspektakel Schloss Tüschenbroich",
-    "type": "Markt",
-    "date": "2027-04-17 bis 2027-04-18",
-    "start": "2027-04-17",
-    "end": "2027-04-18",
-    "country": "Deutschland",
-    "city": "Wegberg",
-    "postcode": "41844",
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
@@ -2409,42 +1964,6 @@
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
-    "id": "mittelalterkalender-74f26fc021d2d000",
-    "name": "Fantasy- und Mittelalterfest",
-    "type": "Markt",
-    "date": "2027-08-14 bis 2027-08-15",
-    "start": "2027-08-14",
-    "end": "2027-08-15",
-    "country": "Deutschland",
-    "city": "Stolpen",
-    "postcode": "01833",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
-    "id": "mittelalterkalender-2361e9c8da0d54b7",
-    "name": "Ritterturnier & Walpurgisnacht",
-    "type": "Markt",
-    "date": "2027-04-30 bis 2027-05-02",
-    "start": "2027-04-30",
-    "end": "2027-05-02",
-    "country": "Deutschland",
-    "city": "Freyburg (Unstrut)",
-    "postcode": "06632",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
-    "id": "mittelalterkalender-0a6a45c2a8c659df",
-    "name": "Die Wikinger kommen",
-    "type": "Markt",
-    "date": "2027-04-10 bis 2027-04-11",
-    "start": "2027-04-10",
-    "end": "2027-04-11",
-    "country": "Deutschland",
-    "city": "Saalburg-Ebersdorf",
-    "postcode": "07929",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
     "id": "mittelalterkalender-39e0083f0169970d",
     "name": "Mittelalterspektakel & Ritterturnier",
     "type": "Markt",
@@ -2454,18 +1973,6 @@
     "country": "Deutschland",
     "city": "Kranichfeld",
     "postcode": "99448",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
-    "id": "mittelalterkalender-f02e1b64a3d8e466",
-    "name": "Mittelalterfest",
-    "type": "Markt",
-    "date": "2027-09-11 bis 2027-09-12",
-    "start": "2027-09-11",
-    "end": "2027-09-12",
-    "country": "Deutschland",
-    "city": "Kyffhäuserland-Steinthaleben",
-    "postcode": "99707",
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
