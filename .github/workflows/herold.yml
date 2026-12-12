@@ -254,6 +254,7 @@ jobs:
           )
           with urllib.request.urlopen(duplicate_request, timeout=30) as response:
               duplicate_links = json.load(response)
+          # Honour saved manual links before comparing dates, including source variants with different date boundaries.
           linked_ids = {str(row["candidate_id"]) for row in duplicate_links if row.get("candidate_id")}
 
           approved_ids = {
