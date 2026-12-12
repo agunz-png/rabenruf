@@ -956,6 +956,63 @@ h2{font-size:clamp(21px,5.5vw,25px);line-height:1.3;overflow-wrap:break-word;}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rabenruf">
 
+<!-- Desktop browser theme; installed and small-screen layouts use the original app styles. -->
+<style id="rabenruf-desktop-theme">
+.webNav,.webHero,.webFooter{display:none}
+.webHeaderInner,.webHeaderInner>div{display:contents}
+@media (min-width:900px) and (display-mode:browser){
+  html.rabenruf-website{background:#13100e}
+  .rabenruf-website body{background:#13100e}
+  .rabenruf-website .app{display:flex;flex-direction:column;max-width:none;padding-bottom:0;box-shadow:none;background:linear-gradient(#201610 0,#13100e 38rem)}
+  .rabenruf-website header{padding:0 32px;background:#15110ff5;border-color:#473322}
+  .rabenruf-website .webHeaderInner{max-width:1280px;margin:auto;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .rabenruf-website .webHeaderInner>div{display:block}
+  .rabenruf-website header .logo{font-size:27px;white-space:nowrap}
+  .rabenruf-website header .subtitle{display:none}
+  .rabenruf-website .bottom{display:none}
+  .rabenruf-website .webNav{display:flex;align-items:center;gap:4px}
+  .rabenruf-website .webNav button,.rabenruf-website .webFooter button{cursor:pointer;color:#ddd0bf;background:none;border:1px solid transparent;border-radius:7px;padding:10px 12px;font-size:14px;white-space:nowrap}
+  .rabenruf-website .webNav button:hover,.rabenruf-website .webNav button[aria-current="page"]{background:#302218;color:#f5d394;border-color:#58402a}
+  .rabenruf-website .webNav .webNavAdmin{margin-left:8px;border-color:#61492e}
+  .rabenruf-website main{width:min(100%,1280px);margin-inline:auto;padding:38px 32px 49px}
+  .rabenruf-website main:not(#home)>h2{font-size:36px;margin-top:0}
+  .rabenruf-website #home>.hero{display:none}
+  .rabenruf-website .webHero{display:grid;position:relative;overflow:hidden;isolation:isolate;grid-template-columns:minmax(0,1fr) minmax(250px, .8fr);align-items:center;min-height:362px;margin-bottom:32px;border:1px solid #5e442a;border-radius:14px;background:linear-gradient(116deg,#271a15 0%,#352115 52%,#271a14 100%)}
+  .rabenruf-website .webHeroText{padding:45px 0 45px 48px;z-index:1}
+  .rabenruf-website .webEyebrow{margin:0 0 13px;color:#e4bc78;letter-spacing:.16em;font-weight:750;font-size:12px;text-transform:uppercase}
+  .rabenruf-website .webHero h1{margin:0;font-size:clamp(40px,4.55vw,68px);letter-spacing:-.055em;line-height:1.05;color:#f7ebd8}
+  .rabenruf-website .webHero h1 span{color:#e9ba73}
+  .rabenruf-website .webHeroDesc{font-size:16px;color:#eadac6;max-width:41ch;line-height:1.6;margin:16px 0 21px}
+  .rabenruf-website .webHeroActions{display:flex;flex-wrap:wrap;gap:8px}
+  .rabenruf-website .webHeroActions button{padding:11px 16px;border:1px solid #91704b;border-radius:7px;background:#2f2118;color:#f8e7cf;font-weight:700;font-size:14px;cursor:pointer}
+  .rabenruf-website .webHeroActions button:first-child{background:#e7b66e;border-color:#e7b66e;color:#24180f}
+  .rabenruf-website .webHeroActions button:hover{filter:brightness(1.14)}
+  .rabenruf-website .webHeroArt{width:100%;height:100%;position:absolute;right:0;top:0;z-index:-1;pointer-events:none;opacity:.95}
+  .rabenruf-website .webHeroArt svg{position:absolute;right:0;bottom:0;height:100%;width:min(58%,680px);object-fit:cover;mask-image:linear-gradient(to right,transparent,#000 32%);-webkit-mask-image:linear-gradient(to right,transparent,#000 32%)}
+  .rabenruf-website #home .filterBox{grid-template-columns:repeat(2,minmax(0,235px));max-width:490px}
+  .rabenruf-website #home .sectionTitle{margin-top:19px;border-bottom:1px solid #4c3727}
+  .rabenruf-website #home .sectionTitle h2{font-size:32px}
+  .rabenruf-website #eventList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:13px}
+  .rabenruf-website #eventList>.card{margin:0;min-width:0;padding:17px;border-color:#553d2b}
+  .rabenruf-website #eventList>.card:hover{border-color:#a38157}
+  .rabenruf-website #map{height:clamp(460px,68vh,850px)}
+  .rabenruf-website .webFooter{display:block;margin-top:auto;border-top:1px solid #4c3727;background:#15110f}
+  .rabenruf-website .webFooterInner{width:min(100%,1280px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 32px;color:#c6b6a2;font-size:13px}
+  .rabenruf-website .webFooter strong{color:#edc381;font-family:Georgia,serif;font-size:17px;margin-right:12px}
+  .rabenruf-website button:focus-visible{outline:2px solid #f0cb87;outline-offset:3px}
+}
+@media (min-width:900px) and (max-width:1030px) and (display-mode:browser){
+  .rabenruf-website #eventList{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rabenruf-website .webHeaderInner{gap:16px}
+}
+</style>
+<script>
+  if (!window.navigator.standalone && !window.Capacitor?.isNativePlatform?.() && !window.webkit?.messageHandlers?.bridge &&
+      /^https?:$/.test(window.location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
+    document.documentElement.classList.add("rabenruf-website");
+  }
+</script>
+
 </head>
 
 <body>
@@ -963,6 +1020,8 @@ h2{font-size:clamp(21px,5.5vw,25px);line-height:1.3;overflow-wrap:break-word;}
 <div class="app">
 
 <header>
+<div class="webHeaderInner">
+<div>
 
   <div class="logo">🐦‍⬛ Rabenruf</div>
 
@@ -972,11 +1031,50 @@ h2{font-size:clamp(21px,5.5vw,25px);line-height:1.3;overflow-wrap:break-word;}
 
   </div>
 
+</div>
+  <nav class="webNav" aria-label="Hauptnavigation">
+    <button type="button" data-web-page="home" aria-current="page" onclick="show('home')">Start</button>
+    <button type="button" data-web-page="calendar" onclick="show('calendar')">Kalender</button>
+    <button type="button" data-web-page="mapPage" onclick="showMap()">Karte</button>
+    <button type="button" data-web-page="favorites" onclick="showFavorites()">Favoriten</button>
+    <button type="button" data-web-page="contact" onclick="show('contact')">Kontakt</button>
+    <button type="button" data-web-page="herold" class="webNavAdmin" onclick="showHerold()">Herold</button>
+  </nav>
+</div>
 </header>
 
 <div id="calendarEventUpdateNotice" class="hidden" role="status" aria-live="polite"></div>
 
 <main id="home">
+  <section class="webHero" aria-labelledby="web-hero-title">
+    <div class="webHeroText">
+      <p class="webEyebrow">Der Mittelalterkalender für Europa</p>
+      <h1 id="web-hero-title">Dein Weg ins<br><span>Mittelalter</span></h1>
+      <p class="webHeroDesc">Entdecke Mittelaltermärkte, Heerlager und Turniere. Finde die passenden Termine und den Weg zum Fest.</p>
+      <div class="webHeroActions">
+        <button type="button" onclick="show('calendar')">Kalender öffnen</button>
+        <button type="button" onclick="showMap()">Karte ansehen</button>
+      </div>
+    </div>
+    <div class="webHeroArt" aria-hidden="true">
+      <svg viewBox="0 0 600 365" preserveAspectRatio="xMaxYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="webSky" x2="0%" y2="100%"><stop stop-color="#3c261c"/><stop offset=".73" stop-color="#89623e"/><stop offset="1" stop-color="#33221c"/></linearGradient>
+          <pattern id="webGrain" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h1v1H0zm3 2h1v1H3z" fill="#efd1a2" opacity=".13"/></pattern>
+        </defs>
+        <rect width="600" height="365" fill="url(#webSky)"/>
+        <circle cx="413" cy="134" r="82" fill="#d5a563" opacity=".28"/>
+        <circle cx="413" cy="134" r="67" fill="#d5a563" opacity=".63"/>
+        <path d="M0 291 63 263 123 274 203 228 248 244 305 197 370 225 463 176 528 205 600 170V365H0Z" fill="#6b5039"/>
+        <path d="M0 326 71 310 188 257 252 264 297 229 350 235 440 254 500 225 600 233V365H0Z" fill="#4b382b"/>
+        <path d="M216 323 257 287 291 279 313 258 364 244 407 251 441 232 470 262 529 277 600 311V365H0V349Z" fill="#241b18"/>
+        <path d="M304 271V190h9v-9h8v9h8v-9h9v90m-1-12v-46h13v10h12v-10h14v10h13v-10h13v44m-16 0v-94h8l22-27 23 27h8v100m-8-12v-59h12v-10h11v10h11v-10h10v72" fill="#2a1c19"/>
+        <path d="M415 170v-52h2v2h31l-12 8 12 8h-31v34m-91 37h3v13h-3zm88-29h4v15h-4zm58 30h4v12h-4z" fill="#d5a566" opacity=".85"/>
+        <path d="M474 75q14-7 24 0 13-8 24-4-11 4-18 13l-6 1-4-5q-8-1-20-5m-139 30q7-4 13 1 7-4 12-2-6 2-10 7h-4q-4-4-11-6" fill="#2a1c19"/>
+        <rect width="600" height="365" fill="url(#webGrain)"/>
+      </svg>
+    </div>
+  </section>
 
   <div class="hero">
 
@@ -1305,6 +1403,8 @@ h2{font-size:clamp(21px,5.5vw,25px);line-height:1.3;overflow-wrap:break-word;}
     <div id="heroldUpdateList"></div>
   </div>
 </main>
+
+<footer class="webFooter"><div class="webFooterInner"><div><strong>Rabenruf</strong> Mittelalterveranstaltungen in Europa</div><button type="button" onclick="show('contact')">Kontakt</button></div></footer>
 
 <nav class="bottom">
 
@@ -5343,6 +5443,11 @@ function show(id){
 }
 
 function setActiveNav(page){
+  document.querySelectorAll(".webNav [data-web-page]").forEach(button => {
+    if (button.dataset.webPage === page) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+
 
   document
 
