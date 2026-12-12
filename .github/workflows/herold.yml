@@ -10,6 +10,7 @@ on:
     paths:
       - herold_europa.py
       - herold_weitere_quellen.py
+      - datatourisme_import.py
       - herold_zeiten.py
       - herold_zeiten_bestaetigt.py
       - herold_absagen.py
@@ -58,6 +59,10 @@ jobs:
         run: |
 
           python3 -m pip install --quiet beautifulsoup4
+
+      - name: DATAtourisme-Import testen
+        run: |
+          python3 -m unittest discover -s tests -p 'test_datatourisme_import.py' -t .
 
       - name: Gespeicherte Dubletten-Zuordnungen lesen
         run: |
@@ -226,6 +231,12 @@ jobs:
       - name: Weitere Europa-Quellen prüfen
         run: |
           python3 herold_weitere_quellen.py
+
+      - name: DATAtourisme Frankreich prüfen
+        env:
+          DATATOURISME_API_KEY: ${{ secrets.DATATOURISME_API_KEY }}
+        run: |
+          python3 datatourisme_import.py
 
       - name: Buhurt-Turniere Europa prüfen
         run: |
