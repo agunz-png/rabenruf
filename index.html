@@ -1383,6 +1383,8 @@ h2{font-size:clamp(21px,5.5vw,25px);line-height:1.3;overflow-wrap:break-word;}
           <div><label for="manualCountry">Land *</label><input id="manualCountry" name="country" required maxlength="100" placeholder="z. B. Deutschland"></div>
         </div>
         <label for="manualVenue">Veranstaltungsort</label><input id="manualVenue" name="venue" maxlength="180" placeholder="z. B. Schloss, Marktgelände">
+        <div id="heroldManualPinFields" hidden><label for="manualAddress">Strasse / Adresse</label><input id="manualAddress" name="address" maxlength="240">
+          <label for="manualPostcode">Postleitzahl</label><input id="manualPostcode" name="postcode" maxlength="20"></div>
         <label for="manualOrganizer">Veranstalter</label><input id="manualOrganizer" name="organizer" maxlength="160">
         <label for="manualWebsite">Veranstalter-Webseite</label><input id="manualWebsite" name="website" type="url" maxlength="500" placeholder="https://…">
         <label for="manualSource">Quelle / Fundlink</label><input id="manualSource" name="source" type="url" maxlength="500" placeholder="https://…">
@@ -1405,6 +1407,7 @@ h2{font-size:clamp(21px,5.5vw,25px);line-height:1.3;overflow-wrap:break-word;}
     <div id="heroldDashboard" class="card">
       <h2>🐦‍⬛ Herold-Verwaltung</h2>
       <div id="heroldDashboardTabs" class="herold-tabs"></div>
+      <details id="heroldPinReview" hidden><summary id="heroldPinReviewTitle">📍 Pin prüfen</summary><div id="heroldPinReviewList"></div></details>
       <label for="heroldDashboardSearch">Suche nach Name oder Ort</label>
       <input id="heroldDashboardSearch" type="search" placeholder="Veranstaltung suchen" oninput="heroldDashboardSearch=this.value;renderHerold()">
     </div>
@@ -5027,7 +5030,15 @@ function heroldEventIstGeloescht(event, ids=gelöschteHeroldEventIds){
   return ids.has(id) || (id.startsWith("herold-") && ids.has(id.slice("herold-".length)));
 }
 
+const isHeroldPinTest = () => location.hostname==="rabenruf-test.vercel.app" &&
+  !navigator.standalone && !matchMedia("(display-mode: standalone)").matches &&
+  !window.Capacitor?.isNativePlatform?.() && !window.webkit?.messageHandlers?.bridge;
 async function heroldApi(pfad, optionen = {}){
+  if(isHeroldPinTest()){
+    const action=optionen.body?.action;
+    if(pfad==="functions/v1/herold-decision"&&action==="approve")pfad="functions/v1/herold-decision-pin-test";
+    if(pfad==="functions/v1/herold-event-update"&&["create","submit","approve","revise"].includes(action))pfad="functions/v1/herold-event-update-pin-test";
+  }
   const headers = {
     "apikey": RABENRUF_SUPABASE_KEY,
     "Authorization": "Bearer " + (optionen.token || RABENRUF_SUPABASE_KEY)
@@ -6448,6 +6459,7 @@ function bearbeiteTermin(id){
     field("country","Land",event.country,"text",true,100) +
     field("venue","Veranstaltungsort",event.venue,"text",false,180) +
     field("address","Adresse",event.address,"text",false,240) +
+    (isHeroldPinTest()?field("postcode","Postleitzahl",event.postcode,"text",false,20):"") +
     field("organizer","Veranstalter",event.organizer,"text",false,160) +
     field("website","Veranstalter-Webseite",event.website,"url",false,500) +
     field("flyer","Flyer-Bildadresse (optional)",event.flyer || event.flyerUrl || event.image || event.image_url || event.imageUrl || event.poster || event.bild,"url",false,1000) +
@@ -6513,7 +6525,7 @@ async function sendeTerminAenderung(){
     id:eventEditId,
     name:value("name"),type:categories[0],tags:[...categories,...JSON.parse(categoryField.dataset.extraTags||"[]")],start:value("start"),end:value("end"),
     city:value("city"),country:value("country"),venue:value("venue"),
-    address:value("address"),organizer:value("organizer"),website:value("website"),
+    address:value("address"),...(isHeroldPinTest()?{postcode:value("postcode")}:{}),organizer:value("organizer"),website:value("website"),
     flyer:value("flyer"),
     info:value("info"),hours:value("hours")
   };
@@ -7639,7 +7651,7 @@ function renderHeroldUpdates(){
       ? '<div class="card" style="border-color:#963e30"><strong>❌ Mögliche Absage erkannt</strong><p>Bitte prüfe die Originalquelle. Erst nach deiner Bestätigung wird der Termin als abgesagt gekennzeichnet.</p><p><b>Fundstelle:</b> '+escapeHTML(event.cancellation_evidence||event.info||"")+'</p>'+(event.cancellation_source?'<p><a href="'+escapeHTML(event.cancellation_source)+'" target="_blank" rel="noopener noreferrer">Originalquelle öffnen</a></p>':'')+'</div>'
       : '';
     return '<details class="card herold-compact-card"><summary><h3 class="herold-compact-title">'+escapeHTML(event.name||"Terminänderung")+(isNew?' <span class="muted">· Neuer Termin</span>':'')+'</h3>'+
-      '<p class="herold-compact-meta">📅 '+escapeHTML(event.date||"")+'<br>📍 '+escapeHTML((event.city||"")+", "+(event.country||""))+'</p></summary>'+
+      '<p class="herold-compact-meta">📅 '+escapeHTML(event.date||"")+'<br>📍 '+escapeHTML((event.city||"")+", "+(event.country||""))+(isHeroldPinTest()&&event.pin_status==="needs_review"?' · Pin prüfen':'')+'</p></summary>'+
       '<div class="herold-compact-body">'+cancellationDetails+changes+
       '<button class="btn" onclick="korrigiereTerminVorschlag(\''+id+'\')">✏️ Korrigieren</button>'+ 
       '<button class="btn green" onclick="entscheideTerminAenderung(\''+id+'\',\'approve\')">'+(isCancellation?'✅ Absage bestätigen':(isNew?'✅ Termin freigeben':'✅ Änderung freigeben'))+'</button>'+
@@ -7688,7 +7700,8 @@ async function sendeManuellenTermin(event){
     id:eventId,name:String(data.get("name")||"").trim(),type,
     tags:[...categories,...(categories.includes("Buhurt")?["Turnier"]:[]),"Herold"],
     start,end,date:start===end?start:start+" bis "+end,
-    city,country,address:city+", "+country,
+    city,country,address:String(data.get("address")||"").trim()||city+", "+country,
+    ...(isHeroldPinTest()?{postcode:String(data.get("postcode")||"").trim()}:{}),
     venue:String(data.get("venue")||"").trim(),
     organizer:String(data.get("organizer")||"").trim(),
     website:String(data.get("website")||"").trim(),
@@ -7708,7 +7721,7 @@ async function sendeManuellenTermin(event){
     form.reset();
     const categoryField=byId("manualType");
     if(categoryField){categoryField.value="";categoryField.dataset.categories="[]";categoryField.dataset.confirmed="false";}
-    if(status) status.textContent="Vorschlag gespeichert. Du findest ihn unten bei „Vorschläge zur Prüfung“. Er erscheint erst nach Freigabe im Kalender.";
+    if(status) status.textContent="Vorschlag gespeichert. Du findest ihn unten bei „Vorschläge zur Prüfung“. Er erscheint erst nach Freigabe im Kalender."+(result.warning?" "+result.warning:"");
     await ladeHeroldUpdates();
   }catch(error){
     if(status) status.textContent=error.message || "Speichern hat nicht funktioniert. Bitte versuche es erneut.";
@@ -7720,7 +7733,7 @@ async function sendeManuellenTermin(event){
 async function korrigiereTerminVorschlag(requestId){
  const request=heroldUpdates.find(item=>String(item.id)===String(requestId));
  if(!request)return alert("Vorschlag nicht gefunden.");
- const fields={name:"Veranstaltungsname",venue:"Veranstaltungsort",organizer:"Veranstalter",website:"Veranstalter-Webseite",hours:"Öffnungszeiten",info:"Beschreibung",source:"Quellenlink"};
+ const fields={name:"Veranstaltungsname",venue:"Veranstaltungsort",...(isHeroldPinTest()?{city:"Ort",country:"Land",postcode:"Postleitzahl",address:"Adresse"}:{}),organizer:"Veranstalter",website:"Veranstalter-Webseite",hours:"Öffnungszeiten",info:"Beschreibung",source:"Quellenlink"};
  const choice=prompt("Welches Feld korrigieren?\n"+Object.entries(fields).map(([key,label])=>key+" = "+label).join("\n"),"hours");
  if(choice===null)return;
  const key=choice.trim().toLowerCase();
@@ -7749,7 +7762,7 @@ async function entscheideTerminAenderung(requestId,action){
     });
     if(!result?.ok) throw new Error(result?.error || "Die Herold-Aktion ist fehlgeschlagen.");
     await ladeHeroldUpdates();
-    if(action==="approve") await ladeFreigegebeneEvents();
+    if(action==="approve") {await ladeFreigegebeneEvents(); renderHeroldDashboard(); if(result.warning)alert(result.warning);}
   }catch(error){
     alert(error.message || "Die Herold-Aktion ist fehlgeschlagen.");
   }
@@ -7792,6 +7805,22 @@ function renderHeroldDashboard(){
  const dashboard=byId("heroldDashboard");if(!dashboard)return;
  dashboard.style.display=heroldIsAdmin()?"":"none";
  if(!heroldIsAdmin())return;
+ const pinTest=isHeroldPinTest();
+ byId("heroldManualPinFields").hidden=!pinTest;
+ const pinReview=byId("heroldPinReview");
+ const pendingPins=pinTest?getCurrentEvents().filter(e=>e.pin_status==="needs_review"&&e.status!=="cancelled"):[];
+ pinReview.hidden=pendingPins.length===0;
+ byId("heroldPinReviewTitle").textContent="📍 Pin prüfen ("+pendingPins.length+")";
+ const pinList=byId("heroldPinReviewList");
+ pinList.replaceChildren();
+ for(const e of pendingPins){
+   const button=document.createElement("button");
+   button.className="btn";
+   button.type="button";
+   button.textContent=e.name+" · "+e.city;
+   button.addEventListener("click",()=>openEvent(e.id));
+   pinList.appendChild(button);
+ }
  const counts={new:heroldFunde.filter(f=>!heroldDashboardIsDuplicate(f)).length,
  changes:heroldUpdates.length,corrections:heroldFunde.filter(heroldDashboardIsDuplicate).length,
  hours:heroldZeitFunde.length};
@@ -7939,6 +7968,7 @@ function renderHerold(){
       field(index,"end","Ende",""+(fund.end||fund.start||""),"date")+
       field(index,"city","Ort / Stadt",fund.city)+field(index,"country","Land",fund.country)+
       field(index,"venue","Veranstaltungsort",fund.venue)+field(index,"address","Adresse",fund.address)+
+      (isHeroldPinTest()?field(index,"postcode","Postleitzahl",fund.postcode):"")+
       field(index,"organizer","Veranstalter",fund.organizer)+field(index,"website","Veranstalter-Webseite",fund.website||fund.organizer_url)+
       field(index,"flyer","Flyer-Adresse",fund.flyer)+
       '<label>Beschreibung<textarea class="eventEditField" id="herold-edit-'+index+'-info">'+escapeHTML(fund.info||"")+'</textarea></label>'+
@@ -7999,7 +8029,7 @@ async function starteHeroldAktion(index, aktion, sourceButton=null){
     heroldFunde=heroldFunde.filter(item=>String(item?.id||"")!==eventId);
     renderHerold();
     await ladeHeroldFunde();
-    if(aktion==="approve") await ladeFreigegebeneEvents();
+    if(aktion==="approve") {await ladeFreigegebeneEvents(); renderHeroldDashboard();}
     alert(aktion==="approve"?(data.warning || "Veranstaltung übernommen. Sie erscheint jetzt im Kalender."):"Meldung verworfen.");
   }catch(fehler){
     if(knopf?.isConnected){
@@ -8032,7 +8062,7 @@ function heroldKorrekturen(index){
   return {
     name:read("name"),type:tags[0]||"Markt",tags,
     start:read("start"),end:read("end"),city:read("city"),country:read("country"),
-    venue:read("venue"),address:read("address"),organizer:read("organizer"),
+    venue:read("venue"),address:read("address"),...(isHeroldPinTest()?{postcode:read("postcode")}:{}),organizer:read("organizer"),
     website:read("website"),flyer:read("flyer"),info:read("info"),hours:read("hours")
   };
 }

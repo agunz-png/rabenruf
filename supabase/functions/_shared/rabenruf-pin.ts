@@ -1,0 +1,108 @@
+type Data = Record<string, unknown>;
+type Pin = { lat: number; lng: number };
+export type PinResult = Pin & { pin_status: "verified"; pin_source: string } |
+  { lat: null; lng: null; pin_status: "needs_review"; pin_source: "" };
+const needsReview: PinResult = { lat:null, lng:null, pin_status:"needs_review", pin_source:"" };
+const clean = (v:unknown) => typeof v==="string" ? v.trim().slice(0,240) : "";
+const canon = (v:unknown) => clean(v).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const part = (v:unknown) => canon(v).split(" ").filter(w=>w&&!["le","la","les","de","du","des","d","l"].includes(w)).join(" ");
+export const locationChanged = (a:Data,b:Data) => ["city","country","postcode","address","venue"].some(k=>canon(a[k])!==canon(b[k]));
+const countries:Record<string,string> = { frankreich:"fr",france:"fr",fr:"fr", deutschland:"de",de:"de", schweiz:"ch",ch:"ch", osterreich:"at",at:"at", italien:"it",it:"it", belgien:"be",be:"be", niederlande:"nl",nl:"nl", luxemburg:"lu",lu:"lu", spanien:"es",es:"es", portugal:"pt",pt:"pt", danemark:"dk",dk:"dk", schweden:"se",se:"se", norwegen:"no",no:"no", finnland:"fi",fi:"fi", polen:"pl",pl:"pl", tschechien:"cz",cz:"cz", ungarn:"hu",hu:"hu", "vereinigtes konigreich":"gb",gb:"gb", irland:"ie",ie:"ie" };
+function finite(v:unknown) { return typeof v==="number" || (typeof v==="string" && v.trim()!== "") ? Number(v): NaN; }
+export function readPin(value: Data):Pin|null {
+  const lat=finite(value.lat),lng=finite(value.lng);
+  return Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180&&(lat!==0||lng!==0)?{lat,lng}:null;
+}
+const entries=(v:unknown)=>Array.isArray(v)?v:[v];
+function nearby(a:Pin,b:Pin){
+  const lat=(a.lat+b.lat)*Math.PI/360;
+  return Math.hypot(a.lat-b.lat,(a.lng-b.lng)*Math.cos(lat))<=0.002;
+}
+const verified=(p:Pin,source:string):PinResult=>({...p,pin_status:"verified",pin_source:source});
+function areaMatches(actual:unknown, expected:unknown) {
+  return entries(actual).some(v=>canon(v)===canon(expected)||canon(v).startsWith(canon(expected)+" en "));
+}
+function lookupInput(event:Data) {
+  const city=clean(event.city), country=clean(event.country), venue=clean(event.venue);
+  const address=clean(event.address);
+  const cc=countries[canon(country)]||"";
+  const explicit=clean(event.postcode);
+  const postcode=explicit || (cc==="fr" ? address.match(/\b\d{5}\b/)?.[0] || "" : "");
+  const components=address.split(",").map(x=>x.trim()).filter(Boolean);
+  const street=components.find(x=>canon(x)!==canon(city)&&!canon(x).startsWith(canon(city)+" ")&&canon(x)!==canon(country)&&canon(x)!==cc&&
+      !(postcode&&canon(x).startsWith(canon(postcode)+" "))&&canon(x)!==canon(postcode))||"";
+  const term=street||venue;
+  return {city,country,venue,street,term,postcode,cc};
+}
+function exactLabel(actual:unknown, expected:string, city:string) {
+  const wanted=part(expected), place=part(city);
+  const names=[place,part(canon(city).split(" en ")[0])].filter(s=>s.length>=5);
+  const variants=[wanted,...names.filter(s=>wanted.endsWith(" "+s)).map(s=>wanted.slice(0,-s.length-1))];
+  return entries(actual).some(v=>variants.includes(part(v)));
+}
+export async function resolvePin(event:Data, options:{previous?:Data; source?:Data; key?:string; request?:typeof fetch}={}):Promise<PinResult> {
+  if(options.previous&&!locationChanged(options.previous,event)) {
+    const p=readPin(options.previous);
+    if(p)return verified(p,clean(options.previous.pin_source)||"preserved");
+  }
+  const {city,term,postcode,cc}=lookupInput(event);
+  if(!city||!cc)return needsReview;
+  const trusted=options.source;
+  const inFrance=(p:Pin)=>p.lat>=41&&p.lat<=52&&p.lng>=-6&&p.lng<=10;
+  // Only trust source-supplied points with explicit provenance, never a bare city geocode.
+  if(trusted&&!locationChanged(trusted,event)){
+    const pin=readPin(trusted);
+    const provider=canon(trusted.source_provider);
+    if(pin&&((trusted.geo_verified===true)||(provider==="datatourisme"&&cc==="fr"&&inFrance(pin)))) {
+      return verified(pin,provider==="datatourisme"?"datatourisme":"source");
+    }
+  }
+  if(!term||part(term).length<4||part(term)===part(city))return needsReview;
+  const request=options.request||fetch;
+  const text=[term,postcode,city].filter(Boolean).join(" ");
+  if(cc==="fr") {
+    try {
+      const q=new URLSearchParams({q:text,index:"address,poi",limit:"15"});
+      const response=await request("https://data.geopf.fr/geocodage/search?"+q,{signal:AbortSignal.timeout(4500),redirect:"error"});
+      if(response.ok){
+        const json=await response.json();
+        const found:Pin[]=[];
+        for(const f of Array.isArray(json?.features)?json.features:[]){
+          const p=f?.properties||{}, coords=f?.geometry?.coordinates;
+          if(!Array.isArray(coords)||f?.geometry?.type!=="Point")continue;
+          if(!(Number(p.score)>=0.6)||!(areaMatches(p.city,city)||areaMatches(p.oldcity,city)))continue;
+          if(postcode&&!entries(p.postcode).some(v=>canon(v)===canon(postcode)))continue;
+          // Street/address matches must name the requested street. Do not take a generic POI
+          // e.g. a similarly named housing zone returned before the real château.
+          const addr=p._type==="address"&&(p.type==="housenumber"||p.type==="street")&&exactLabel(p.name,term,city);
+          const poi=p._type==="poi"&&exactLabel(p.name,term,city)&&!entries(p.category).some(v=>/zone d habitation|lieu dit habite/.test(canon(v)));
+          if(!addr&&!poi)continue;
+          const pin=readPin({lat:coords[1],lng:coords[0]});
+          if(pin&&inFrance(pin))found.push(pin);
+        }
+        if(found.length&&found.every(p=>nearby(p,found[0])))return verified(found[0],"ign");
+        if(found.length>1)return needsReview;
+      }
+    }catch{/* No exact match: try configured fallback. */}
+  }
+  if(options.key){
+    try {
+      const params=new URLSearchParams({text,filter:"countrycode:"+cc,limit:"8",format:"json",apiKey:options.key});
+      const response=await request("https://api.geoapify.com/v1/geocode/search?"+params,{signal:AbortSignal.timeout(4500),redirect:"error"});
+      if(response.ok){
+        const data=await response.json();
+        const found:Pin[]=[];
+        for(const f of Array.isArray(data?.results)?data.results:[]){
+          if(f?.country_code!==cc || !areaMatches([f.city,f.town,f.village],city))continue;
+          if(postcode&&canon(f.postcode)!==canon(postcode))continue;
+          if(!(Number(f.rank?.confidence)>=0.8)||!["building","street","amenity"].includes(f.result_type))continue;
+          if(!exactLabel([f.name,f.address_line1,f.street],term,city))continue;
+          const pin=readPin(f);
+          if(pin)found.push(pin);
+        }
+        if(found.length&&found.every(p=>nearby(p,found[0])))return verified(found[0],"geoapify");
+      }
+    }catch{/* An unavailable provider must not block publishing the calendar entry. */}
+  }
+  return needsReview;
+}
