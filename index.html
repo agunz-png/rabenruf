@@ -960,6 +960,13 @@ h2{font-size:clamp(21px,5.5vw,25px);line-height:1.3;overflow-wrap:break-word;}
 <style id="rabenruf-desktop-theme">
 .webNav,.webHero,.webFooter{display:none}
 .webHeaderInner,.webHeaderInner>div{display:contents}
+.no-web-favorites [data-web-page="favorites"],
+.no-web-favorites #navFavorites,
+.no-web-favorites .heart,
+.no-web-favorites .eventFavoriteAction,
+.no-web-favorites #calendarEventUpdateNotice{display:none!important}
+.no-web-favorites .bottom .nav{width:20%}
+.no-web-favorites .cardTitle{padding-right:0}
 @media (min-width:900px) and (display-mode:browser){
   html.rabenruf-website{background:#13100e}
   .rabenruf-website body{background:#13100e}
@@ -1010,6 +1017,9 @@ h2{font-size:clamp(21px,5.5vw,25px);line-height:1.3;overflow-wrap:break-word;}
   if (!window.navigator.standalone && !window.Capacitor?.isNativePlatform?.() && !window.webkit?.messageHandlers?.bridge &&
       /^https?:$/.test(window.location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
     document.documentElement.classList.add("rabenruf-website");
+    if (window.location.hostname === "rabenruf-test.vercel.app") {
+      document.documentElement.classList.add("no-web-favorites");
+    }
   }
 </script>
 
@@ -6316,7 +6326,7 @@ function openEvent(id){
 
     <button
 
-      class="btn"
+      class="btn eventFavoriteAction"
 
       onclick="
 
@@ -7059,6 +7069,7 @@ function applyCalendarFilters(){
    ========================================= */
 
 function showFavorites(){
+  if (document.documentElement.classList.contains("no-web-favorites")) return;
   show("favorites");
 
   const today = new Date();
