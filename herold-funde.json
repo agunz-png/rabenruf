@@ -1362,25 +1362,6 @@
     }
   },
   {
-    "id": "eu-source-49ef222e5b79d509",
-    "name": "Mittelaltermarkt",
-    "type": "Markt",
-    "date": "2027-06-12 bis 2027-06-13",
-    "start": "2027-06-12",
-    "end": "2027-06-13",
-    "country": "Deutschland",
-    "city": "Schmalkalden",
-    "postcode": "98574",
-    "source": "https://fyndling.de/e/28f9b5fafc368a26",
-    "venue": "Parc Stadt Fontaine",
-    "website": "https://www.lorraine-medievale.de",
-    "websites": [
-      "https://www.lorraine-medievale.de"
-    ],
-    "lat": 50.7134458,
-    "lng": 10.4285805
-  },
-  {
     "id": "eu-source-c33bebb0ec3c9a7c",
     "name": "Mittelalter Spectaculum",
     "type": "Markt",
@@ -1398,25 +1379,6 @@
     ],
     "lat": 50.591799,
     "lng": 8.2370296
-  },
-  {
-    "id": "eu-source-508341ce0be71171",
-    "name": "4. Mittelalterliches Spektakel",
-    "type": "Markt",
-    "date": "2027-07-17 bis 2027-07-18",
-    "start": "2027-07-17",
-    "end": "2027-07-18",
-    "country": "Deutschland",
-    "city": "Neuhofen",
-    "postcode": "67141",
-    "source": "https://fyndling.de/e/3eb5600c3296c868",
-    "venue": "Fahr- und Reitverein Woog Straße",
-    "website": "https://www.heimdalls-erben.de/",
-    "websites": [
-      "https://www.heimdalls-erben.de/"
-    ],
-    "lat": 49.4104972,
-    "lng": 8.4237623
   },
   {
     "id": "eu-source-2d3ab76991aff844",
@@ -1536,44 +1498,6 @@
       "source": "https://www.spectaculum.de/termine/rastede/",
       "method": "event-jsonld-or-labelled-day-text"
     }
-  },
-  {
-    "id": "eu-source-44e04ba4b2334d10",
-    "name": "Katharinenmarkt",
-    "type": "Markt",
-    "date": "2027-09-18 bis 2027-09-19",
-    "start": "2027-09-18",
-    "end": "2027-09-19",
-    "country": "Deutschland",
-    "city": "Hoya",
-    "postcode": "27318",
-    "source": "https://fyndling.de/e/9c90536dfa28f2d1",
-    "info": "Zeitreise ins 15. Jahrhundert an den Hof der Grafen zu Hoya.",
-    "website": "https://www.fogelvrei.de/termine/",
-    "websites": [
-      "https://www.fogelvrei.de/termine/"
-    ],
-    "lat": 52.8426704,
-    "lng": 9.133674
-  },
-  {
-    "id": "eu-source-6660585b09f85a3a",
-    "name": "STAdtGESchichten",
-    "type": "Markt",
-    "date": "2027-09-19 bis 2027-09-21",
-    "start": "2027-09-19",
-    "end": "2027-09-21",
-    "country": "Deutschland",
-    "city": "Staufen",
-    "postcode": "79219",
-    "source": "https://fyndling.de/e/6226674c402f902c",
-    "venue": "Innenstadt",
-    "website": "https://www.stadtgeschichten-staufen.de/",
-    "websites": [
-      "https://www.stadtgeschichten-staufen.de/"
-    ],
-    "lat": 47.869787,
-    "lng": 7.7335326
   },
   {
     "id": "eu-source-5ef421b0be54f0b2",
@@ -1793,24 +1717,6 @@
     ],
     "lat": 47.3919098,
     "lng": 8.6802923
-  },
-  {
-    "id": "eu-source-4696bdaa2ace1785",
-    "name": "Heider Marktfrieden – Ein Dithmarscher Fest",
-    "type": "Markt",
-    "date": "2027-07-02 bis 2027-07-04",
-    "start": "2027-07-02",
-    "end": "2027-07-04",
-    "country": "Deutschland",
-    "city": "Heide",
-    "postcode": "25746",
-    "source": "https://fyndling.de/e/fb35bc39dc3b1048",
-    "website": "https://www.fogelvrei.de/termine/",
-    "websites": [
-      "https://www.fogelvrei.de/termine/"
-    ],
-    "lat": 54.1950713,
-    "lng": 9.0890044
   },
   {
     "id": "eu-source-e7c67e77e6fe12d0",
