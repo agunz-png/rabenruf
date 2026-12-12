@@ -7170,6 +7170,10 @@ function heroldSameEvent(a,b){
   if(!nameA || !nameB || !samePlace) return false;
   if(nameA===nameB) return true;
 
+  // This Bremen event is stored under two source titles. Match only the same edition.
+  if(countryA==="deutschland" && cityA==="bremen" && cityB==="bremen" &&
+    [nameA,nameB].sort().join("|")==="schlachte zauber bremen|schlachtezauber eine reise ins mittelalter") return true;
+
   // Fyndling often uses the generic title "Mittelalterfestival". With an
   // exact country, full date range and place match, this is a duplicate candidate.
   const genericTitles=new Set(["mittelalterfestival","mittelaltermarkt","mittelaltermarkt festival"]);
