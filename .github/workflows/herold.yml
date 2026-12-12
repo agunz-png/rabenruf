@@ -60,6 +60,10 @@ jobs:
 
           python3 -m pip install --quiet beautifulsoup4
 
+      - name: DATAtourisme-Import testen
+        run: |
+          python3 -m unittest discover -s tests -p 'test_datatourisme_import.py' -t .
+
       - name: Gespeicherte Dubletten-Zuordnungen lesen
         run: |
           python3 - <<'PY'
