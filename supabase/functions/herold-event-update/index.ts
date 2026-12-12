@@ -305,7 +305,7 @@ Deno.serve(async (req: Request) => {
           .select("event_id,status").in("event_id", [...eventIds]).eq("status", "approved").limit(1).maybeSingle();
         if (existingError) throw existingError;
         const canonicalId = existing?.event_id || request.event_id;
-        const event = validEvent(request.proposed_event, canonicalId);
+        const event = validEvent(request.proposed_event, request.event_id);
         if (!event) return reply({ error: "Der gespeicherte Änderungsvorschlag ist ungültig." }, 422);
         event.id = canonicalId;
         const { error } = await admin.from("herold_decisions").upsert({
