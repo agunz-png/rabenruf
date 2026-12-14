@@ -11,6 +11,9 @@ on:
       - herold_europa.py
       - herold_weitere_quellen.py
       - datatourisme_import.py
+      - tests/__init__.py
+      - tests/test_datatourisme_import.py
+      - tests/test_herold_queue_dedup.py
       - herold_zeiten.py
       - herold_zeiten_bestaetigt.py
       - herold_absagen.py
@@ -60,9 +63,9 @@ jobs:
 
           python3 -m pip install --quiet beautifulsoup4
 
-      - name: DATAtourisme-Import testen
+      - name: Import und Fundschutz testen
         run: |
-          python3 -m unittest discover -s tests -p 'test_datatourisme_import.py' -t .
+          python3 -m unittest -v tests.test_datatourisme_import tests.test_herold_queue_dedup
 
       - name: Gespeicherte Dubletten-Zuordnungen lesen
         run: |
@@ -246,7 +249,8 @@ jobs:
         run: |
           python3 - <<'PY'
           import json
-          from herold_weitere_quellen import deduplicate_events
+          import subprocess
+          from herold_weitere_quellen import deduplicate_events, is_manual_event
 
           path = "herold-funde.json"
           try:
@@ -256,6 +260,15 @@ jobs:
               events = []
 
           unique, removed = deduplicate_events(events)
+          baseline = json.loads(subprocess.check_output(
+              ["git", "show", f"HEAD:{path}"], text=True
+          ))
+          manual_ids = {e["id"] for e in baseline if is_manual_event(e) and e.get("id")}
+          retained_ids = {e.get("id") for e in unique}
+          missing = sorted(manual_ids - retained_ids)
+          if missing:
+              raise SystemExit("Manuelle Funde vor dem Freigabefilter verloren: " + ", ".join(missing))
+          print("Manuelle Fund-IDs bis zum Freigabefilter erhalten:", len(manual_ids))
           with open(path, "w", encoding="utf-8") as handle:
               json.dump(unique, handle, ensure_ascii=False, indent=2)
 

@@ -771,6 +771,7 @@ SOURCE_DOMAINS = {
     "fyndling.de",
     "mittelalterkalender.info",
     "mittelaltermarkt-info.de",
+    "datatourisme.fr",
 }
 
 
@@ -806,7 +807,6 @@ def same_event(left, right):
 
     left_start, left_end = event_range(left)
     right_start, right_end = event_range(right)
-    same_year = bool(left_start and right_start and left_start.year == right_start.year)
     overlapping_dates = bool(
         left_start and left_end and right_start and right_end
         and left_start <= right_end and right_start <= left_end
@@ -816,7 +816,11 @@ def same_event(left, right):
     if name_similarity >= 0.90 and overlapping_dates:
         return True
 
-    return name_similarity >= 0.86 and same_year and same_official_site
+    return name_similarity >= 0.86 and overlapping_dates and same_official_site
+
+
+def is_manual_event(item):
+    return norm(item.get("source_provider", "")) == "manual" or str(item.get("id") or "").startswith("manual-")
 
 
 def source_priority(item):
@@ -840,6 +844,7 @@ def deduplicate_events(events):
     ordered = sorted(
         enumerate(events),
         key=lambda pair: (
+            not is_manual_event(pair[1]),
             source_priority(pair[1]),
             -detail_score(pair[1]),
             pair[0],
@@ -848,7 +853,9 @@ def deduplicate_events(events):
     for _, candidate in ordered:
         match_index = next(
             (index for index, current in enumerate(kept)
-             if same_event(candidate, current)),
+             if not (is_manual_event(candidate) and is_manual_event(current)
+                     and candidate.get("id") != current.get("id"))
+             and same_event(candidate, current)),
             None,
         )
         if match_index is None:

@@ -237,7 +237,12 @@ def main():
     if not api_key:
         print("DATAtourisme: GitHub Actions secret DATATOURISME_API_KEY fehlt; Quelle wird übersprungen.")
         return 0
-    fresh = fetch_candidates(api_key)
+    try:
+        fresh = fetch_candidates(api_key)
+    except (RuntimeError, json.JSONDecodeError) as exc:
+        # An unavailable optional source must not stop the remaining checks.
+        print(f"DATAtourisme übersprungen; vorhandene Funde bleiben erhalten: {exc}", file=sys.stderr)
+        return 0
     existing = []
     try:
         with open("herold-funde.json", encoding="utf-8") as handle:
@@ -249,10 +254,12 @@ def main():
     app_events = load_app_events()
     fresh = [candidate for candidate in fresh
              if not any(same_event(candidate, approved) for approved in app_events)]
-    # Refresh this source on every run while preserving all other Herold finds.
-    other_sources = [item for item in existing
-                     if item.get("source_provider") != "DATAtourisme"]
-    combined, removed = deduplicate_events(fresh + other_sources)
+    # The paginated response is capped: absence is not evidence a find was withdrawn.
+    fresh_ids = {item["id"] for item in fresh}
+    combined, removed = deduplicate_events(
+        fresh + [item for item in existing if item.get("id") not in fresh_ids
+                 or item.get("source_provider") != "DATAtourisme"]
+    )
     with open("herold-funde.json", "w", encoding="utf-8") as handle:
         json.dump(combined, handle, ensure_ascii=False, indent=2)
     print(f"DATAtourisme Frankreich: {len(fresh)} neue/aktuelle Kandidaten; {removed} Dubletten entfernt.")
