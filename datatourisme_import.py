@@ -14,7 +14,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 
-from herold_weitere_quellen import deduplicate_events, load_app_events, same_event
+from herold_datatourisme_filter import is_datatourisme
 
 
 API_URL = "https://api.datatourisme.fr/v1/entertainmentAndEvent"
@@ -251,18 +251,15 @@ def main():
             existing = []
     except (OSError, json.JSONDecodeError):
         pass
-    app_events = load_app_events()
-    fresh = [candidate for candidate in fresh
-             if not any(same_event(candidate, approved) for approved in app_events)]
-    # The paginated response is capped: absence is not evidence a find was withdrawn.
+    # Preserve cached rows omitted by a capped response. The dedicated curation
+    # step then runs before any shared deduper; unrelated sources keep their rows.
     fresh_ids = {item["id"] for item in fresh}
-    combined, removed = deduplicate_events(
-        fresh + [item for item in existing if item.get("id") not in fresh_ids
-                 or item.get("source_provider") != "DATAtourisme"]
-    )
+    combined = existing if not fresh else fresh + [
+        item for item in existing if not is_datatourisme(item) or item.get("id") not in fresh_ids
+    ]
     with open("herold-funde.json", "w", encoding="utf-8") as handle:
         json.dump(combined, handle, ensure_ascii=False, indent=2)
-    print(f"DATAtourisme Frankreich: {len(fresh)} neue/aktuelle Kandidaten; {removed} Dubletten entfernt.")
+    print(f"DATAtourisme Frankreich: {len(fresh)} neue/aktuelle Rohkandidaten vor dem Qualitätsfilter.")
     return 0
 
 

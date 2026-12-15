@@ -11,6 +11,8 @@ on:
       - herold_europa.py
       - herold_weitere_quellen.py
       - datatourisme_import.py
+      - herold_datatourisme_filter.py
+      - tests/test_herold_datatourisme_filter.py
       - tests/__init__.py
       - tests/test_datatourisme_import.py
       - tests/test_herold_queue_dedup.py
@@ -65,7 +67,7 @@ jobs:
 
       - name: Import und Fundschutz testen
         run: |
-          python3 -m unittest -v tests.test_datatourisme_import tests.test_herold_queue_dedup
+          python3 -m unittest -v tests.test_datatourisme_import tests.test_herold_queue_dedup tests.test_herold_datatourisme_filter
 
       - name: Gespeicherte Dubletten-Zuordnungen lesen
         run: |
@@ -241,6 +243,9 @@ jobs:
         run: |
           python3 datatourisme_import.py
 
+      - name: Französische DATAtourisme-Funde eingrenzen
+        run: python3 herold_datatourisme_filter.py --apply
+
       - name: Buhurt-Turniere Europa prüfen
         run: |
           python3 herold_buhurt.py
@@ -287,6 +292,7 @@ jobs:
           import urllib.request
           from datetime import date
           from difflib import SequenceMatcher
+          from herold_datatourisme_filter import is_datatourisme, matching_primary
 
           supabase_url = "https://xsrcdvtavnftwkndcfsr.supabase.co"
           publishable_key = "sb_publishable_YeEqizrxcYL2mRZQai9HUw__Z8GlkPD"
@@ -350,6 +356,8 @@ jobs:
               if not candidate_name or not candidate_city or not candidate_dates:
                   return False
               for event in approved_events:
+                  if is_datatourisme(candidate) and matching_primary(candidate, event):
+                      return True
                   name = normalized(event.get("name"))
                   city = normalized_city(event.get("city"))
                   dates = date_range(event)
@@ -555,7 +563,7 @@ jobs:
         run: |
           git config user.name "Rabenruf Herold"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add herold-funde.json herold-filter-protokoll.jsonl herold-zeiten-pruefung.json herold-auto-duplikate.json
+          git add herold-funde.json herold-filter-protokoll.jsonl herold-zeiten-pruefung.json herold-auto-duplikate.json herold-datatourisme-pruefung.json
           if git diff --cached --quiet; then
             echo "Keine neuen Funde."
             exit 0
