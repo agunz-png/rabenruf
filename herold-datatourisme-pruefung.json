@@ -1,5 +1,14 @@
 [
   {
+    "id": "datatourisme-2a390d25-9565-3ed8-b145-f061a704cfb1-2026-12-18",
+    "name": "Fête de Yule - solstice d'hiver",
+    "city": "Anzême",
+    "start": "2026-12-18",
+    "end": "2026-12-19",
+    "source": "https://data.datatourisme.fr/23/a858cf14-7bc3-38af-bd5b-758f7307c988",
+    "reason": "moegliches-fest-bestaetigen"
+  },
+  {
     "id": "datatourisme-504b3b06-4958-3033-9376-5c14e8eb02e8-2027-03-28",
     "name": "Brancion fête Pâques",
     "city": "Martailly-lès-Brancion",
@@ -7,5 +16,68 @@
     "end": "2027-03-29",
     "source": "https://data.datatourisme.fr/6/67955e5d-5fdf-3ef4-a4c1-62d3ab8dfd3b",
     "reason": "moegliches-fest-bestaetigen"
+  },
+  {
+    "id": "datatourisme-73deabdf-2d51-31b1-89ed-f11ca8b15e45-2026-12-23",
+    "name": "Marché de Noël",
+    "city": "Saint-Léonard-de-Noblat",
+    "start": "2026-12-23",
+    "end": "2026-12-23",
+    "source": "https://data.datatourisme.fr/23/633fb021-05a6-33fd-932b-c41cc43c1273",
+    "reason": "moegliches-fest-bestaetigen"
+  },
+  {
+    "id": "datatourisme-7b0fbfb7-c95e-3afa-849e-54a5a367f7b1-2026-12-19",
+    "name": "Marché de Noël",
+    "city": "Noyers",
+    "start": "2026-12-19",
+    "end": "2026-12-20",
+    "source": "https://data.datatourisme.fr/6/3a9d8274-e9f5-3450-8272-d94509954590",
+    "reason": "moegliches-fest-bestaetigen"
+  },
+  {
+    "id": "datatourisme-8bcb0415-e403-356d-be90-91fede06d812-2026-01-01",
+    "name": "Marché de la cité médiévale",
+    "city": "Montluçon",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "source": "https://data.datatourisme.fr/13/9bbd06b5-025a-3a00-a81a-4f1e034d2cd8",
+    "reason": "moegliches-fest-bestaetigen"
+  },
+  {
+    "id": "datatourisme-94448c31-d24a-38b3-8916-92b0a63a0255-2026-12-19",
+    "name": "Marché de Noël Médiéval - Husk'in Creuse",
+    "city": "Anzême",
+    "start": "2026-12-19",
+    "end": "2026-12-20",
+    "source": "https://data.datatourisme.fr/23/57637a25-80f8-3822-9989-30f4ec1a4bf8",
+    "reason": "moegliches-fest-bestaetigen"
+  },
+  {
+    "id": "datatourisme-accd238b-3b53-33b0-b9fb-83311cc89c94-2026-12-20",
+    "name": "1er Marché de Noël Médiéval",
+    "city": "Castelnau-Tursan",
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "source": "https://data.datatourisme.fr/23/2c9bba46-2ba9-3e65-a05c-5b604bc41ec3",
+    "reason": "moegliches-fest-bestaetigen"
+  },
+  {
+    "id": "datatourisme-c15783fc-0e55-3efd-a90e-c61f3fcb8b40-2026-12-19",
+    "name": "Fête de Yule au Valhalla !",
+    "city": "Ifs",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "source": "https://data.datatourisme.fr/30/efcc0f0a-359c-3894-ad84-caf3dcc1dac3",
+    "reason": "moegliches-fest-bestaetigen"
+  },
+  {
+    "id": "datatourisme-fc8a96bf-3054-356a-a5aa-f2db5c453fb9-2026-04-04",
+    "name": "Balad'Expo : 10 ans de reconstitution historique au Manoir de La Cour",
+    "city": "Asnières-sur-Vègre",
+    "start": "2026-04-04",
+    "end": "2026-12-31",
+    "source": "https://data.datatourisme.fr/49/e300f9cc-df62-336f-a344-39cc810a4770",
+    "reason": "historischen-rahmen-pruefen"
   }
 ]
