@@ -267,9 +267,9 @@
     "source_creator": "BERRY",
     "source_updated_at": "2026-12-04",
     "source_attribution": "Datenquelle: DATAtourisme; Datenanbieter: BERRY; Datenstand: 2026-12-04",
-    "website": "https://www.instagram.com/chateaudesagonne/",
+    "website": "https://www.facebook.com/chateau.de.sagonne.officiel?locale=fr_FR",
     "websites": [
-      "https://www.instagram.com/chateaudesagonne/"
+      "https://www.facebook.com/chateau.de.sagonne.officiel?locale=fr_FR"
     ],
     "info": "Le Château de Sagonne organise la 29ème édition de ses Médiévales du samedi 17 au dimanche 18 juillet !\nDatenquelle: DATAtourisme; Datenanbieter: BERRY; Datenstand: 2026-12-04",
     "lat": 46.8499782,
@@ -503,6 +503,34 @@
     "info": "Au programme tout le week-end : - Campement médiéval - Marché artisanal médiéval - Démonstration de combat de chevaliers en armures - Démonstration de forge - Cabinet de curiosité et Spectacle de magie - Jeux en bois - Initiation de combat pour les enfants (épées en mousse et encadrement par les chevaliers) - Initiation Tir à l'arc Samedi soir : - Repas musical (réservation conseillée) - Spectacle de feu à la tombée de la nuit Dimanche fin de matinée : - Baptême médiéval Château de Neuvic. Entrée gratuite. Fondation de l'Isle / Clocca Aureum 07 49 57 52 84\nDatenquelle: DATAtourisme; Datenanbieter: Vallée de l'Isle en Périgord; Datenstand: 2026-12-07",
     "lat": 45.1030244,
     "lng": 0.47499
+  },
+  {
+    "id": "bi-buhurt-db9e565204710d63",
+    "name": "Dame d'Acier 2027",
+    "type": "Buhurt",
+    "date": "2027-01-09",
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "country": "Frankreich",
+    "city": "Saint-Michel-sur-Orge",
+    "postcode": "91240",
+    "lat": 48.6272069,
+    "lng": 2.3271593,
+    "source": "https://www.buhurtinternational.com/tournament/dame-dacier-2027"
+  },
+  {
+    "id": "bi-buhurt-02f89c7073ba12be",
+    "name": "King Kazimierz Cup VI 2027",
+    "type": "Buhurt",
+    "date": "2027-08-14",
+    "start": "2027-08-14",
+    "end": "2027-08-14",
+    "country": "Polen",
+    "city": "Niepołomice",
+    "postcode": "",
+    "lat": 50.0406662,
+    "lng": 20.222532599999997,
+    "source": "https://www.buhurtinternational.com/tournament/king-kazimierz-cup-vi"
   },
   {
     "id": "eu-source-22c8979909dca943",
