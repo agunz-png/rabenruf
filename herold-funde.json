@@ -550,6 +550,23 @@
     "source_provider": "Mirimor"
   },
   {
+    "id": "eu-source-86f141630eeb8d0b",
+    "name": "Mittelalterspektakel",
+    "type": "Markt",
+    "date": "2027-06-04 bis 2027-06-06",
+    "start": "2027-06-04",
+    "end": "2027-06-06",
+    "country": "Schweiz",
+    "city": "Schaffhausen",
+    "postcode": "",
+    "source": "https://www.mirimor.ch/kalender/",
+    "websites": [
+      "http://www.turnei.ch"
+    ],
+    "website": "http://www.turnei.ch",
+    "source_provider": "Mirimor"
+  },
+  {
     "id": "eu-source-4d02d4b9b005f304",
     "name": "Häxumärt - 1.Hexen Mittelaltermarkt Blatten bei Naters (Wallis)",
     "type": "Markt",
