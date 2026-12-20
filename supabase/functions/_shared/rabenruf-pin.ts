@@ -27,12 +27,17 @@ function lookupInput(event:Data) {
   const address=clean(event.address);
   const cc=countries[canon(country)]||"";
   const explicit=clean(event.postcode);
-  const postcode=explicit || (cc==="fr" ? address.match(/\b\d{5}\b/)?.[0] || "" : "");
+  // In the app the postcode often lives inside the address field, not in a separate field.
+  const postalPatterns:Record<string,RegExp>={ fr:/\b\d{5}\b/, it:/\b\d{5}\b/,
+    de:/\b\d{5}\b/, ch:/\b\d{4}\b/, at:/\b\d{4}\b/ };
+  const pattern=postalPatterns[cc];
+  const postcode=explicit || (pattern ? address.match(pattern)?.[0] || "" : "");
   const components=address.split(",").map(x=>x.trim()).filter(Boolean);
   const street=components.find(x=>canon(x)!==canon(city)&&!canon(x).startsWith(canon(city)+" ")&&canon(x)!==canon(country)&&canon(x)!==cc&&
       !(postcode&&canon(x).startsWith(canon(postcode)+" "))&&canon(x)!==canon(postcode))||"";
-  const term=street||venue;
-  return {city,country,venue,street,term,postcode,cc};
+  const venueTerm=part(venue)===part(city)?"":venue;
+  const term=street||venueTerm;
+  return {city,country,venue:venueTerm,street,term,postcode,cc};
 }
 function exactLabel(actual:unknown, expected:string, city:string) {
   const wanted=part(expected), place=part(city);
@@ -45,7 +50,7 @@ export async function resolvePin(event:Data, options:{previous?:Data; source?:Da
     const p=readPin(options.previous);
     if(p)return verified(p,clean(options.previous.pin_source)||"preserved");
   }
-  const {city,term,postcode,cc}=lookupInput(event);
+  const {city,venue,street,term,postcode,cc}=lookupInput(event);
   if(!city||!cc)return needsReview;
   const trusted=options.source;
   const inFrance=(p:Pin)=>p.lat>=41&&p.lat<=52&&p.lng>=-6&&p.lng<=10;
@@ -86,23 +91,45 @@ export async function resolvePin(event:Data, options:{previous?:Data; source?:Da
     }catch{/* No exact match: try configured fallback. */}
   }
   if(options.key){
-    try {
-      const params=new URLSearchParams({text,filter:"countrycode:"+cc,limit:"8",format:"json",apiKey:options.key});
-      const response=await request("https://api.geoapify.com/v1/geocode/search?"+params,{signal:AbortSignal.timeout(4500),redirect:"error"});
-      if(response.ok){
+    // Prefer the entrance/venue POI to the midpoint of a street. A street-only
+    // result must not be mistaken for a known venue such as Fortezza Nuova.
+    const civic=street.match(/(?:^\s*(\d+[a-z]?)\s+|[,\s](\d+[a-z]?)\s*$)/i);
+    const houseNumber=civic?.[1]||civic?.[2]||"";
+    const streetName=houseNumber
+      ? street.replace(new RegExp("^"+houseNumber+"\\s+|[,\\s]"+houseNumber+"$","i"),"").trim() : "";
+    const lookup = async (kind:"venue"|"building", label:string) => {
+      const query=[label,postcode,city].filter(Boolean).join(" ");
+      const params=new URLSearchParams({text:query,filter:"countrycode:"+cc,limit:"8",format:"json",apiKey:options.key!});
+      try{
+        const response=await request("https://api.geoapify.com/v1/geocode/search?"+params,{signal:AbortSignal.timeout(4500),redirect:"error"});
+        if(!response.ok)return {state:"none"} as const;
         const data=await response.json();
         const found:Pin[]=[];
         for(const f of Array.isArray(data?.results)?data.results:[]){
-          if(f?.country_code!==cc || !areaMatches([f.city,f.town,f.village],city))continue;
+          if(f?.country_code!==cc||!areaMatches([f.city,f.town,f.village,f.municipality],city))continue;
           if(postcode&&canon(f.postcode)!==canon(postcode))continue;
-          if(!(Number(f.rank?.confidence)>=0.8)||!["building","street","amenity"].includes(f.result_type))continue;
-          if(!exactLabel([f.name,f.address_line1,f.street],term,city))continue;
+          if(!(Number(f.rank?.confidence)>=0.8))continue;
+          const matches=kind==="venue"
+            ? ["amenity","building"].includes(f.result_type)&&exactLabel([f.name,f.address_line1],label,city)
+            : ["building","amenity"].includes(f.result_type)&&canon(f.housenumber)===canon(houseNumber)&&exactLabel(f.street,streetName,city);
+          if(!matches)continue;
           const pin=readPin(f);
           if(pin)found.push(pin);
         }
-        if(found.length&&found.every(p=>nearby(p,found[0])))return verified(found[0],"geoapify");
-      }
-    }catch{/* An unavailable provider must not block publishing the calendar entry. */}
+        if(!found.length)return {state:"none"} as const;
+        if(!found.every(p=>nearby(p,found[0])))return {state:"ambiguous"} as const;
+        return {state:"match",pin:found[0]} as const;
+      }catch{return {state:"none"} as const;}
+    };
+    if(venue&&part(venue).length>=4){
+      const match=await lookup("venue",venue);
+      if(match.state==="match")return verified(match.pin,"geoapify");
+      if(match.state==="ambiguous")return needsReview;
+    }
+    if(houseNumber&&streetName){
+      const match=await lookup("building",street);
+      if(match.state==="match")return verified(match.pin,"geoapify");
+    }
   }
   return needsReview;
 }

@@ -243,7 +243,9 @@ Deno.serve(async (req: Request) => {
         const max = key === "info" ? 2000 : key === "source" || key === "website" ? 1000 : 500;
         proposed[key] = cleanText(patch[key], max);
       }
-      if(locationChanged(request.proposed_event,proposed)) Object.assign(proposed,await checkPin(proposed));
+      if(locationChanged(request.proposed_event,proposed)||!readPin(proposed)) {
+        Object.assign(proposed,await checkPin(proposed,request.proposed_event));
+      }
       const { error: updateError } = await admin.from("herold_update_requests")
         .update({ proposed_event: proposed, updated_at: new Date().toISOString() })
         .eq("id", requestId).eq("status", "pending");
@@ -276,6 +278,12 @@ Deno.serve(async (req: Request) => {
           Object.assign(event,await checkPin(event,existing.event));
         }else if(!readPin(event) || !["ign","geoapify","preserved"].includes(String(event.pin_source))){
           Object.assign(event,await checkPin(event));
+        }
+        // An address-only edit must not discard already confirmed day-by-day hours.
+        const prior = existing?.event;
+        if (Array.isArray(prior?.dailyHours) && prior.start === event.start &&
+            prior.end === event.end && cleanText(prior.hours,240) === event.hours) {
+          event.dailyHours = prior.dailyHours;
         }
         warning=pinWarning(event);
         event.id = canonicalId;
