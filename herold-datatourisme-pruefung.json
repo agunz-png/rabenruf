@@ -1,14 +1,5 @@
 [
   {
-    "id": "datatourisme-2a390d25-9565-3ed8-b145-f061a704cfb1-2026-12-18",
-    "name": "Fête de Yule - solstice d'hiver",
-    "city": "Anzême",
-    "start": "2026-12-18",
-    "end": "2026-12-19",
-    "source": "https://data.datatourisme.fr/23/a858cf14-7bc3-38af-bd5b-758f7307c988",
-    "reason": "moegliches-fest-bestaetigen"
-  },
-  {
     "id": "datatourisme-504b3b06-4958-3033-9376-5c14e8eb02e8-2027-03-28",
     "name": "Brancion fête Pâques",
     "city": "Martailly-lès-Brancion",
@@ -60,15 +51,6 @@
     "start": "2026-12-20",
     "end": "2026-12-20",
     "source": "https://data.datatourisme.fr/23/2c9bba46-2ba9-3e65-a05c-5b604bc41ec3",
-    "reason": "moegliches-fest-bestaetigen"
-  },
-  {
-    "id": "datatourisme-c15783fc-0e55-3efd-a90e-c61f3fcb8b40-2026-12-19",
-    "name": "Fête de Yule au Valhalla !",
-    "city": "Ifs",
-    "start": "2026-12-19",
-    "end": "2026-12-19",
-    "source": "https://data.datatourisme.fr/30/efcc0f0a-359c-3894-ad84-caf3dcc1dac3",
     "reason": "moegliches-fest-bestaetigen"
   },
   {

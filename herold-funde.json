@@ -1,37 +1,5 @@
 [
   {
-    "id": "manual-it-montecchio-la-faida-2027",
-    "name": "Montecchio Medievale – La Faida",
-    "type": "Spezialevent",
-    "tags": [
-      "Spezialevent"
-    ],
-    "country": "Italien",
-    "city": "Montecchio Maggiore",
-    "start": "2027-04-30",
-    "end": "2027-05-01",
-    "date": "2027-04-30 bis 2027-05-01",
-    "source": "https://www.comune.montecchio-maggiore.vi.it/s3/4305/allegati/avviso-manifestazione-interesse-sponsor-progetti-culturali-2027.pdf#page=1",
-    "source_provider": "manual",
-    "venue": "Castelli di Giulietta e Romeo"
-  },
-  {
-    "id": "manual-it-livorno-2027",
-    "name": "Tuscany Medieval Festival",
-    "type": "Spezialevent",
-    "tags": [
-      "Spezialevent"
-    ],
-    "country": "Italien",
-    "city": "Livorno",
-    "start": "2027-05-07",
-    "end": "2027-05-09",
-    "date": "2027-05-07 bis 2027-05-09",
-    "source": "https://www.regione.toscana.it/documents/d/guest/allegato-a-calendario-regionale-delle-manifestazioni-di-rievocazione-storica-anno-2027",
-    "source_provider": "manual",
-    "info": "Datum gemäss offiziellem Regionalkalender der Toskana. Vor Freigabe beim Veranstalter gegenprüfen."
-  },
-  {
     "id": "manual-it-cortona-archidado-2027",
     "name": "Giostra dell’Archidado",
     "type": "Spezialevent",
@@ -1679,18 +1647,6 @@
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
-    "id": "mittelalterkalender-660f988e755487a5",
-    "name": "8. Gauklerfest auf der Zitadelle Spandau",
-    "type": "Markt",
-    "date": "2027-10-02 bis 2027-10-03",
-    "start": "2027-10-02",
-    "end": "2027-10-03",
-    "country": "Deutschland",
-    "city": "Berlin Spandau",
-    "postcode": "13599",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
     "id": "mittelalterkalender-d0ac509746fc6ee3",
     "name": "11. Historische Weihnacht auf der RAW-Gelände",
     "type": "Markt",
@@ -1703,18 +1659,6 @@
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
-    "id": "mittelalterkalender-cd2ccfa3723536df",
-    "name": "29. Osterspectaculum auf der Burg Storkow",
-    "type": "Markt",
-    "date": "2027-03-27 bis 2027-03-29",
-    "start": "2027-03-27",
-    "end": "2027-03-29",
-    "country": "Deutschland",
-    "city": "Storkow",
-    "postcode": "15859",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
     "id": "mittelalterkalender-f2ee73d5cdbb88f8",
     "name": "10. Ritterfest Schloss Diedersdorf",
     "type": "Markt",
@@ -1724,30 +1668,6 @@
     "country": "Deutschland",
     "city": "Großbeeren/Diedersdorf",
     "postcode": "14979",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
-    "id": "mittelalterkalender-7fde71c0a45b554d",
-    "name": "2. Ritterfest auf Schloss Ampfurth",
-    "type": "Markt",
-    "date": "2027-05-01 bis 2027-05-02",
-    "start": "2027-05-01",
-    "end": "2027-05-02",
-    "country": "Deutschland",
-    "city": "Oschersleben/Ampfurth",
-    "postcode": "39387",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
-    "id": "mittelalterkalender-07b570aab8dd2821",
-    "name": "5. Ritterfest & Himmelfahrt auf dem Schlossgut Altlandsberg",
-    "type": "Markt",
-    "date": "2027-05-06 bis 2027-05-09",
-    "start": "2027-05-06",
-    "end": "2027-05-09",
-    "country": "Deutschland",
-    "city": "Altlandsberg",
-    "postcode": "15345",
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
@@ -1772,30 +1692,6 @@
     "country": "Deutschland",
     "city": "Großbeeren/Diedersdorf",
     "postcode": "14979",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
-    "id": "mittelalterkalender-bd70c07f3af7d116",
-    "name": "6. Ritterfest am Kloster Jerichow",
-    "type": "Markt",
-    "date": "2027-09-18 bis 2027-09-19",
-    "start": "2027-09-18",
-    "end": "2027-09-19",
-    "country": "Deutschland",
-    "city": "Jerichow",
-    "postcode": "39319",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
-    "id": "mittelalterkalender-e80859a0fab309a5",
-    "name": "3. Ritterfest im Kurpark Thale",
-    "type": "Markt",
-    "date": "2027-10-02 bis 2027-10-03",
-    "start": "2027-10-02",
-    "end": "2027-10-03",
-    "country": "Deutschland",
-    "city": "Thale",
-    "postcode": "06502",
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
