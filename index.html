@@ -5691,12 +5691,55 @@ function eventHoursHTML(event){
   return event.hours ? '<p>'+escapeHTML(event.hours)+'</p>' : '<p class="muted">Noch keine Öffnungszeiten bekannt</p>';
 }
 
+function readCalendarPin(event){
+  const number=value=>{
+    if(typeof value==="number")return value;
+    if(typeof value!=="string"||!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value.trim()))return NaN;
+    return Number(value);
+  };
+  const lat=number(event?.lat),lng=number(event?.lng);
+  return Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180&&
+    (lat!==0||lng!==0)&&event?.pin_status!=="needs_review"?{lat,lng}:null;
+}
+
+function calendarRouteMarkup(event){
+  const pin=readCalendarPin(event);
+  const maps=(action,key,value)=>{
+    const url=new URL("https://www.google.com/maps/"+action+"/");
+    url.searchParams.set("api","1");
+    url.searchParams.set(key,value);
+    return escapeHTML(url.href);
+  };
+  if(pin){
+    return '<a class="btn primary btnLink" target="_blank" rel="noopener noreferrer" href="'+
+      maps("dir","destination",pin.lat+","+pin.lng)+'">🧭 Route mit Google Maps</a>';
+  }
+  const notice='<p class="notice">Kartenpin noch nicht geprüft.</p>';
+  const clean=value=>typeof value==="string"?value.trim().slice(0,240):"";
+  const norm=value=>clean(value).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const city=clean(event.city), country=clean(event.country);
+  const venue=clean(event.venue), address=clean(event.address);
+  const known=new Set([norm(city),norm(country),norm(city+" "+country),norm(country+" "+city)]);
+  const preciseVenue=norm(venue).length>=4&&!known.has(norm(venue))&&
+    !/^(?:\d{4,5} )?(?:stadtzentrum|innenstadt|altstadt|zentrum|ortsmitte|city centre|centro storico|burg|schloss|festung|marktplatz|markt|park|downtown)$/.test(norm(venue));
+  const street=address.split(",").find(part=>{
+    const normalized=norm(part);
+    if(!normalized||known.has(normalized)||known.has(normalized.replace(/^\d{4,5} | \d{4,5}$/g,"")))return false;
+    return /(?:^|\s)\d{1,4}[a-z]?(?:$|\s)/i.test(normalized)&&/\p{L}/u.test(part);
+  });
+  if(!city||!country||(!preciseVenue&&!street))return notice;
+  const query=[preciseVenue?venue:"",address||street,city,country].filter(Boolean);
+  return notice+'<a class="btn btnLink" target="_blank" rel="noopener noreferrer" href="'+
+    maps("search","query",Array.from(new Set(query)).join(", "))+'">Adresse in Google Maps suchen</a>';
+}
+
 function eventCard(event){
 
   let distanceHTML = "";
 
-  const eventLat=Number(event.lat), eventLng=Number(event.lng);
-  if(userLocation && Number.isFinite(eventLat) && Number.isFinite(eventLng)){
+  const strictPin=isHeroldPinTest()?readCalendarPin(event):null;
+  const eventLat=strictPin?.lat??Number(event.lat), eventLng=strictPin?.lng??Number(event.lng);
+  if(userLocation && (isHeroldPinTest()?!!strictPin:Number.isFinite(eventLat)&&Number.isFinite(eventLng))){
 
     const distance = distanceKm(userLocation.lat,userLocation.lng,eventLat,eventLng);
 
@@ -5989,9 +6032,10 @@ function applyFilters(){
   if(userLocation){
 
   list.sort((a,b) => {
-    const aLat=Number(a.lat),aLng=Number(a.lng),bLat=Number(b.lat),bLng=Number(b.lng);
-    const aHas=Number.isFinite(aLat)&&Number.isFinite(aLng);
-    const bHas=Number.isFinite(bLat)&&Number.isFinite(bLng);
+    const strict=isHeroldPinTest(),aPin=strict?readCalendarPin(a):null,bPin=strict?readCalendarPin(b):null;
+    const aLat=aPin?.lat??Number(a.lat),aLng=aPin?.lng??Number(a.lng),bLat=bPin?.lat??Number(b.lat),bLng=bPin?.lng??Number(b.lng);
+    const aHas=strict?!!aPin:Number.isFinite(aLat)&&Number.isFinite(aLng);
+    const bHas=strict?!!bPin:Number.isFinite(bLat)&&Number.isFinite(bLng);
     if(aHas!==bHas) return aHas?-1:1;
     if(!aHas) return dateObject(a.start)-dateObject(b.start);
     return distanceKm(userLocation.lat,userLocation.lng,aLat,aLng)-
@@ -6304,7 +6348,7 @@ function openEvent(id){
 
     </div>
 
-    <button
+    ${isHeroldPinTest()?calendarRouteMarkup(event):`<button
 
       class="btn primary"
 
@@ -6322,7 +6366,7 @@ function openEvent(id){
 
       🧭 Route mit Google Maps
 
-    </button>
+    </button>`}
 
     ${organizerUrl
       ? `<a class="btn green btnLink" href="${escapeHTML(organizerUrl)}">🌐 Veranstalterseite öffnen</a>`
@@ -6675,6 +6719,7 @@ function renderMapMarkers(){
     if(e.status === "cancelled") return false;
     if(countrySelect.value !== "Alle" && e.country !== countrySelect.value) return false;
     if(selectedType !== "Alle" && e.type !== selectedType && !(Array.isArray(e.tags) && e.tags.includes(selectedType))) return false;
+    if(isHeroldPinTest())return !!readCalendarPin(e);
     const lat = Number(e.lat), lng = Number(e.lng);
     return Number.isFinite(lat) && Number.isFinite(lng) && !(lat === 0 && lng === 0);
   });
@@ -6707,7 +6752,9 @@ function renderMapMarkers(){
     const categories = [event.type,...(Array.isArray(event.tags)?event.tags:[])];
     const category = ["Buhurt","MPS","Markt","Lager","Reenactment"].find(t=>categories.includes(t)) || "Markt";
     const [color,symbol] = palette[category];
-    const marker = L.marker([Number(event.lat),Number(event.lng)],{
+    const pin=isHeroldPinTest()?readCalendarPin(event):{lat:Number(event.lat),lng:Number(event.lng)};
+    if(!pin)return;
+    const marker = L.marker([pin.lat,pin.lng],{
       icon:L.divIcon({
         className:"",
         html:'<div class="mapPin" style="background:'+color+'">'+symbol+'</div>',
