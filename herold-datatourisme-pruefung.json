@@ -18,39 +18,12 @@
     "reason": "moegliches-fest-bestaetigen"
   },
   {
-    "id": "datatourisme-7b0fbfb7-c95e-3afa-849e-54a5a367f7b1-2026-12-19",
-    "name": "Marché de Noël",
-    "city": "Noyers",
-    "start": "2026-12-19",
-    "end": "2026-12-20",
-    "source": "https://data.datatourisme.fr/6/3a9d8274-e9f5-3450-8272-d94509954590",
-    "reason": "moegliches-fest-bestaetigen"
-  },
-  {
     "id": "datatourisme-8bcb0415-e403-356d-be90-91fede06d812-2026-01-01",
     "name": "Marché de la cité médiévale",
     "city": "Montluçon",
     "start": "2026-01-01",
     "end": "2026-12-31",
     "source": "https://data.datatourisme.fr/13/9bbd06b5-025a-3a00-a81a-4f1e034d2cd8",
-    "reason": "moegliches-fest-bestaetigen"
-  },
-  {
-    "id": "datatourisme-94448c31-d24a-38b3-8916-92b0a63a0255-2026-12-19",
-    "name": "Marché de Noël Médiéval - Husk'in Creuse",
-    "city": "Anzême",
-    "start": "2026-12-19",
-    "end": "2026-12-20",
-    "source": "https://data.datatourisme.fr/23/57637a25-80f8-3822-9989-30f4ec1a4bf8",
-    "reason": "moegliches-fest-bestaetigen"
-  },
-  {
-    "id": "datatourisme-accd238b-3b53-33b0-b9fb-83311cc89c94-2026-12-20",
-    "name": "1er Marché de Noël Médiéval",
-    "city": "Castelnau-Tursan",
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "source": "https://data.datatourisme.fr/23/2c9bba46-2ba9-3e65-a05c-5b604bc41ec3",
     "reason": "moegliches-fest-bestaetigen"
   },
   {
