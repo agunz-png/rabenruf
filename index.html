@@ -7403,25 +7403,45 @@ async function ladeHeroldZeitFunde(){
   renderHeroldDashboard();
  }catch(error){box.textContent="Zeitvorschläge konnten nicht geladen werden: "+error.message;}
 }
+// A municipality and its hyphenated district can name the same event.
+// Require entire dates, country and a distinctive matching title.
+function heroldZeitOrtsteilMatch(fund,event){
+ const country=heroldNorm(fund.country||"");
+ if(!country||country!==heroldNorm(event.country||""))return false;
+ const a=heroldDateRange(fund),b=heroldDateRange(event);
+ if(!a||!b||a.start!==b.start||a.end!==b.end)return false;
+ const cityA=heroldCityNorm(fund.city||""),cityB=heroldCityNorm(event.city||"");
+ if(!cityA||!cityB||cityA===cityB)return false;
+ const district=(longEvent,shortCity)=>{
+  const parts=String(longEvent.city||"").split(/[-–—]/).map(heroldCityNorm).filter(Boolean);
+  return parts.length===2&&parts[0]===shortCity&&parts[1].length>=4?parts[1]:"";
+ };
+ const suffix=district(fund,cityB)||district(event,cityA);
+ if(!suffix)return false;
+ const titleKey=name=>heroldNorm(name).replace(/\bschlossfest\b/g,"schloss fest").split(" ").filter(Boolean).sort().join(" ");
+ const first=titleKey(fund.name),second=titleKey(event.name);
+ return first.length>=16&&first===second&&(" "+first+" ").includes(" "+suffix+" ");
+}
 function heroldZeitZiele(fund){
  const country=heroldNorm(fund.country||"");
  const days=fund.hoursReview?.dailyHours||[];
  const seen=new Set();
  return heroldApprovedDuplicateTargets.filter(item=>{
   const event=item.event||{};
-  const sameCity=heroldSameCity(event.city||"",fund.city||"");
+  // Only a confirmed database row can be updated by herold-hours-review.
+  if(!item.linkable||!item.id||event.status==="cancelled")return false;
+  const sameCity=Boolean(heroldCityNorm(event.city)&&heroldCityNorm(fund.city))&&heroldSameCity(event.city,fund.city);
   const fundPostcode=String(fund.postcode||"").replace(/\D/g,"");
   const eventPostcode=String(event.postcode||"").replace(/\D/g,"");
   const samePostcode=fundPostcode.length>=4 && fundPostcode===eventPostcode;
   const targetCountry=heroldNorm(event.country||"");
   const start=String(event.start||""),end=String(event.end||start);
-  const matches=(sameCity||samePostcode) && (!country||!targetCountry||country===targetCountry) &&
+  const matches=(sameCity||samePostcode||heroldZeitOrtsteilMatch(fund,event)) && (!country||!targetCountry||country===targetCountry) &&
    days.length>0 && days.every(day=>day.date>=start && day.date<=end);
   if(!matches)return false;
-  const identity=String(item.id||event.id||"").trim();
-  const key=identity || [heroldNorm(event.name||""),heroldCityNorm(event.city||""),start,end].join("|");
-  if(seen.has(key))return false;
-  seen.add(key);
+  const identity=String(item.id).trim();
+  if(seen.has(identity))return false;
+  seen.add(identity);
   return true;
  });
 }
@@ -7486,7 +7506,7 @@ async function heroldZeitFreigeben(index){
   heroldZeitDecisions.add(heroldZeitKey(fund));
   heroldZeitFunde.splice(index,1);
   await ladeFreigegebeneEvents();
-  renderHeroldZeitFunde();
+  renderHeroldZeitFunde();renderHeroldDashboard();
   alert("Öffnungszeiten gespeichert.");
  }catch(error){alert(error.message||"Speichern fehlgeschlagen");}
  finally{if(button && button.isConnected){button.disabled=false;button.textContent="✅ Geprüfte Zeiten übernehmen";}}
