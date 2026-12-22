@@ -1428,7 +1428,7 @@ h2{font-size:clamp(21px,5.5vw,25px);line-height:1.3;overflow-wrap:break-word;}
       </select>
       <button class="btn" type="button" onclick="usageLoad()">Aktualisieren</button>
       <div id="usageReport" role="status" aria-live="polite"></div>
-      <p class="muted">Eine Öffnung nach mindestens 30 Minuten Pause zählt neu. Die Gerätezahl ist eine Schätzung pro Tag.</p>
+      <p class="muted">Ein neuer Tab zählt als Öffnung. Kehrst du nach mindestens 30 Minuten im Hintergrund in denselben Tab zurück, zählt eine weitere Öffnung. Die Gerätezahl ist eine Schätzung pro Tag.</p>
     </section>
     <div id="heroldDashboard" class="card">
       <h2>🐦‍⬛ Herold-Verwaltung</h2>
@@ -8360,7 +8360,7 @@ async function sendContactMessage(event){
 /* Usage statistics. Identifiers rotate daily and stay in local browser storage. */
 const usagePages={home:"Start",calendar:"Kalender",mapPage:"Karte",favorites:"Favoriten",contact:"Kontakt",herold:"Herold"};
 const usageEnvironment=()=>/^rabenruf-test(?:[-.].*)?\.vercel\.app$/i.test(location.hostname)?"test":
-  (["rabenruf.ch","www.rabenruf.ch"].includes(location.hostname)||window.Capacitor?.isNativePlatform?.()||window.webkit?.messageHandlers?.bridge?"live":null);
+  (["rabenruf.ch","www.rabenruf.ch"].includes(location.hostname)||(location.hostname==="agunz-png.github.io"&&/^\/rabenruf(?:\/|$)/.test(location.pathname))||window.Capacitor?.isNativePlatform?.()||window.webkit?.messageHandlers?.bridge?"live":null);
 function usageDisabled(){
   try{return localStorage.getItem("rabenrufUsageDisabled")==="1";}catch{return true;}
 }
@@ -8394,16 +8394,27 @@ function usageRecord(kind,target=""){
 function usageStart(){
   if(!usageEnvironment()||usageDisabled()||document.hidden)return;
   try{
+    const previous=sessionStorage.getItem("rabenrufUsageSession");
     const now=Date.now();
-    const previous=Number(sessionStorage.getItem("rabenrufUsageSession")||0);
-    if(!previous||now-previous>30*60*1000)usageRecord("open");
-    sessionStorage.setItem("rabenrufUsageSession",String(now));
+    const pausedSince=previous?.startsWith("hidden:")?Number(previous.slice(7)):NaN;
+    // A new tab starts a session. An existing one starts a new opening only
+    // after being in the background at least 30 minutes.
+    if(!previous||(Number.isFinite(pausedSince)&&now-pausedSince>=30*60*1000))usageRecord("open");
+    sessionStorage.setItem("rabenrufUsageSession","visible");
   }catch{}
 }
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)usageStart();});
-window.addEventListener("pagehide",()=>{
-  try{if(!usageDisabled()&&sessionStorage.getItem("rabenrufUsageSession"))sessionStorage.setItem("rabenrufUsageSession",String(Date.now()));}catch{}
-});
+function usagePause(){
+  if(!usageEnvironment()||usageDisabled())return;
+  try{
+    const previous=sessionStorage.getItem("rabenrufUsageSession");
+    // visibilitychange and pagehide can both fire; keep the first timestamp.
+    if(previous&&!previous.startsWith("hidden:"))
+      sessionStorage.setItem("rabenrufUsageSession","hidden:"+Date.now());
+  }catch{}
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)usagePause();else usageStart();});
+window.addEventListener("pagehide",usagePause);
+window.addEventListener("pageshow",usageStart);
 let usageReportRequest=0;
 function usageReset(){
   usageReportRequest++;
