@@ -238,6 +238,13 @@
     "end": "2027-04-04"
   },
   {
+    "candidate_id": "mittelalterkalender-6820fc2a778c462b",
+    "approved_event_id": "mittelalterkalender-eae77b1970a194e9",
+    "name": "8. Ritterfest Schloss Diedersdorf",
+    "start": "2027-09-04",
+    "end": "2027-09-05"
+  },
+  {
     "candidate_id": "mittelalterkalender-7f002956b87a60b1",
     "approved_event_id": "eu-source-6eca72985f65b533",
     "name": "Bal Renaissance - Danse Medievale",
@@ -257,5 +264,12 @@
     "name": "6. Mittelalter-Markttage",
     "start": "2027-10-16",
     "end": "2027-10-17"
+  },
+  {
+    "candidate_id": "mittelalterkalender-fcf2065e1371f4ff",
+    "approved_event_id": "mittelalterkalender-f2ee73d5cdbb88f8",
+    "name": "10. Ritterfest Schloss Diedersdorf",
+    "start": "2027-04-10",
+    "end": "2027-04-11"
   }
 ]
