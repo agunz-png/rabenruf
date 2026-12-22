@@ -5714,12 +5714,131 @@ function eventHoursHTML(event){
   return event.hours ? '<p>'+escapeHTML(event.hours)+'</p>' : '<p class="muted">Noch keine Öffnungszeiten bekannt</p>';
 }
 
+/* Display-only fallback. Never save a town centre as a verified event pin. */
+function strictPoint(lat,lng){
+  const number=v=>typeof v==="number"?v:typeof v==="string"&&/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v.trim())?Number(v):NaN;
+  lat=number(lat);lng=number(lng);
+  return Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180&&(lat!==0||lng!==0)?{lat,lng}:null;
+}
+function storedCalendarPin(event){
+  if(event?.pin_status==="needs_review")return null;
+  const point=strictPoint(event?.lat,event?.lng);
+  return point?{...point,approximate:event.pin_status==="approximate"||event.pin_status==="locality"}:null;
+}
+const cityPinCache=new Map(), cityPinPending=new Map(), cityPinQueue=[], cityPinMapWatch=new Set();
+let cityPinActive=0,cityPinRefreshTimer;
+const cityPinNorm=v=>String(v||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/ß/g,"ss").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+// 22 unique town matches checked against Open-Meteo/GeoNames on 2026-12-22. Display only.
+const cityPinSeedRows=[["Bad Langensalza","DE",51.10771,10.646],["Bonn","DE",50.73438,7.09549],["Burglengenfeld","DE",49.20379,12.04452],["Cuxhaven","DE",53.86828,8.69902],["Dresden","DE",51.05089,13.73832],["Falkenstein/Harz","DE",51.73325,11.33549],["Gelsenkirchen","DE",51.50508,7.09654],["Jerichow","DE",52.49982,12.02967],["Nossen","DE",51.05798,13.29652],["Oldenburg in Holstein","DE",54.29498,10.89043],["Pommersfelden","DE",49.76667,10.81667],["Kemptthal","CH",47.4472,8.70443],["Wattwil","CH",47.29955,9.08657],["Winterthur","CH",47.50564,8.72413],["Zürich","CH",47.36667,8.55],["Bevagna","IT",42.93748,12.61488],["Calenzano","IT",43.85447,11.16608],["Cortona","IT",43.27467,11.98533],["Fosdinovo","IT",44.1332,10.01778],["Fucecchio","IT",43.73292,10.79749],["Montecchio Maggiore","IT",45.50369,11.412],["Neussargues-Moissac","FR",45.13406,2.98122]];
+const cityPinSeed=new Map(cityPinSeedRows.map(([city,cc,lat,lng])=>[JSON.stringify([cityPinNorm(city),cc,""]),{lat,lng,approximate:true,cityFallback:true}]));
+function cityPinQuery(event){
+  const city=String(event?.city||"").trim(),country=weatherCountryCode(event?.country);
+  const postcode=String(event?.postcode||"").trim();
+  if(!country||city.length<2||city.length>150)return null;
+  return {city,country,postcode,key:JSON.stringify([cityPinNorm(city),country,postcode])};
+}
+function selectCityPin(results,q){
+  const candidates=(Array.isArray(results)?results:[]).filter(p=>
+    String(p.country_code||"").toUpperCase()===q.country&&/^PPL/.test(String(p.feature_code||""))&&
+    cityPinNorm(p.name)===cityPinNorm(q.city)&&
+    (!q.postcode||(Array.isArray(p.postcodes)&&p.postcodes.map(String).includes(q.postcode)))&&strictPoint(p.latitude,p.longitude));
+  if(!candidates.length)return null;
+  const point=strictPoint(candidates[0].latitude,candidates[0].longitude);
+  // Homonyms in one country must not silently point to the wrong municipality.
+  if(candidates.some(p=>Math.hypot(p.latitude-point.lat,(p.longitude-point.lng)*Math.cos(point.lat*Math.PI/180))>0.025))return null;
+  return {...point,approximate:true,cityFallback:true};
+}
+function readCityPin(q){
+  if(!q)return null;
+  if(cityPinSeed.has(q.key))return cityPinSeed.get(q.key);
+  const now=Date.now(),stored=cityPinCache.get(q.key);
+  if(stored&&stored.until>now)return stored.pin;
+  try{
+    const c=JSON.parse(localStorage.getItem("rabenruf-city-pin-v1:"+q.key)||"null");
+    if(c&&c.until>now&&strictPoint(c.pin?.lat,c.pin?.lng)){
+      const pin={...strictPoint(c.pin.lat,c.pin.lng),approximate:true,cityFallback:true};
+      cityPinCache.set(q.key,{pin,until:c.until});return pin;
+    }
+  }catch{}
+  return null;
+}
+function readCalendarPin(event){return storedCalendarPin(event)||readCityPin(cityPinQuery(event));}
+function pumpCityPins(){
+  while(cityPinActive<3&&cityPinQueue.length){
+    const {q,done}=cityPinQueue.shift();cityPinActive++;
+    (async()=>{
+      let pin=null;
+      try{
+        const params=new URLSearchParams({name:q.city,countryCode:q.country,count:"100",language:"de",format:"json"});
+        const response=await fetch("https://geocoding-api.open-meteo.com/v1/search?"+params,{signal:AbortSignal.timeout(8000)});
+        if(response.ok)pin=selectCityPin((await response.json()).results,q);
+      }catch{}
+      const until=Date.now()+(pin?30*86400000:5*60000);
+      cityPinCache.set(q.key,{pin,until});
+      if(pin)try{localStorage.setItem("rabenruf-city-pin-v1:"+q.key,JSON.stringify({pin,until}));}catch{}
+      return pin;
+    })().then(done).finally(()=>{cityPinPending.delete(q.key);cityPinActive--;pumpCityPins();});
+  }
+}
+function resolveCityPin(event){
+  const stored=storedCalendarPin(event);
+  if(stored)return Promise.resolve(stored);
+  const q=cityPinQuery(event);
+  if(!q)return Promise.resolve(null);
+  const cached=readCityPin(q);
+  if(cached||cityPinCache.get(q.key)?.until>Date.now())return Promise.resolve(cached);
+  if(cityPinPending.has(q.key))return cityPinPending.get(q.key);
+  const promise=new Promise(done=>cityPinQueue.push({q,done}));
+  cityPinPending.set(q.key,promise);pumpCityPins();return promise;
+}
+const cityPinCredit='<small>Ortsdaten: <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener noreferrer">Open-Meteo</a> / <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</small>';
+function calendarRouteMarkup(event){
+  const pin=readCalendarPin(event);
+  const maps=(action,key,value)=>{
+    const url=new URL("https://www.google.com/maps/"+action+"/");
+    url.searchParams.set("api","1");url.searchParams.set(key,value);
+    return escapeHTML(url.href);
+  };
+  const city=String(event.city||"").trim(),country=String(event.country||"").trim();
+  const venue=String(event.venue||"").trim(),address=String(event.address||"").trim();
+  const known=new Set([cityPinNorm(city),cityPinNorm(country),cityPinNorm(city+" "+country),cityPinNorm(country+" "+city),"innenstadt","stadtzentrum","ortsmitte","altstadt","zentrum"]);
+  const specific=[venue,address].some(v=>v&&!known.has(cityPinNorm(v)));
+  const query=Array.from(new Set([venue,address,city,country].filter(Boolean))).join(", ");
+  const search=city&&country?'<a class="btn btnLink" target="_blank" rel="noopener noreferrer" href="'+maps("search","query",query)+'">'+(specific?'Veranstaltungsort in Google Maps suchen':'Ort in Google Maps suchen')+'</a>':"";
+  if(pin)return (pin.approximate?'<p class="notice">Ungefährer Standort – '+(pin.cityFallback?'Ortszentrum, nicht der genaue Veranstaltungsort.':'genauer Veranstaltungsort noch nicht bestätigt.')+'</p>':'')+
+    '<a class="btn primary btnLink" target="_blank" rel="noopener noreferrer" href="'+maps("dir","destination",pin.lat+","+pin.lng)+'">🧭 '+(pin.approximate?(pin.cityFallback?'Route zum Ortszentrum':'Route zum ungefähren Standort'):'Route mit Google Maps')+'</a>'+
+    (pin.approximate&&!storedCalendarPin(event)?cityPinCredit:'')+(pin.approximate&&specific?search:"");
+  return '<p class="notice">Kartenpin noch nicht geprüft.</p>'+search;
+}
+function refreshDetailCityPin(event){
+  const slot=document.getElementById("eventRoute");
+  if(!slot||storedCalendarPin(event))return;
+  resolveCityPin(event).then(pin=>{
+    if(pin&&slot.isConnected)slot.innerHTML=calendarRouteMarkup(event);
+  });
+}
+function requestMapCityPins(events){
+  events.forEach(event=>{
+    if(readCalendarPin(event))return;
+    const q=cityPinQuery(event);
+    if(!q||cityPinMapWatch.has(q.key)||cityPinCache.get(q.key)?.until>Date.now())return;
+    cityPinMapWatch.add(q.key);
+    resolveCityPin(event).then(pin=>{
+      cityPinMapWatch.delete(q.key);
+      if(!pin)return;
+      clearTimeout(cityPinRefreshTimer);
+      cityPinRefreshTimer=setTimeout(()=>{if(map)renderMapMarkers();},120);
+    });
+  });
+}
+
 function eventCard(event){
 
   let distanceHTML = "";
 
-  const eventLat=Number(event.lat), eventLng=Number(event.lng);
-  if(userLocation && Number.isFinite(eventLat) && Number.isFinite(eventLng)){
+  const pin=readCalendarPin(event);
+  const eventLat=pin?.lat,eventLng=pin?.lng;
+  if(userLocation && pin){
 
     const distance = distanceKm(userLocation.lat,userLocation.lng,eventLat,eventLng);
 
@@ -6012,9 +6131,9 @@ function applyFilters(){
   if(userLocation){
 
   list.sort((a,b) => {
-    const aLat=Number(a.lat),aLng=Number(a.lng),bLat=Number(b.lat),bLng=Number(b.lng);
-    const aHas=Number.isFinite(aLat)&&Number.isFinite(aLng);
-    const bHas=Number.isFinite(bLat)&&Number.isFinite(bLng);
+    const aPin=readCalendarPin(a),bPin=readCalendarPin(b);
+    const aLat=aPin?.lat,aLng=aPin?.lng,bLat=bPin?.lat,bLng=bPin?.lng;
+    const aHas=!!aPin,bHas=!!bPin;
     if(aHas!==bHas) return aHas?-1:1;
     if(!aHas) return dateObject(a.start)-dateObject(b.start);
     return distanceKm(userLocation.lat,userLocation.lng,aLat,aLng)-
@@ -6133,25 +6252,8 @@ function weatherEventRange(event){
 }
 
 async function resolveWeatherCoordinates(event){
-  const lat=Number(event.lat),lng=Number(event.lng);
-  if(Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)>0.01&&Math.abs(lng)>0.01&&Math.abs(lat)<=90&&Math.abs(lng)<=180)return{lat,lng,approximate:false};
-  const city=String(event.city||"").trim();
-  if(!city)throw new Error("Für diesen Termin ist kein Ort hinterlegt.");
-  const cacheKey="rabenruf-weather-geocode:"+city.toLowerCase()+":"+String(event.country||"").toLowerCase();
-  try{const c=JSON.parse(localStorage.getItem(cacheKey)||"null");if(c&&Date.now()-c.savedAt<2592000000&&Number.isFinite(c.lat)&&Number.isFinite(c.lng))return{lat:c.lat,lng:c.lng,approximate:true};}catch{}
-  const queries=[city.replace(/\b\d{4,6}\b/g," ").replace(/\s+/g," ").trim(),city.split(",")[0].trim(),city.split("/")[0].trim()].filter((v,i,a)=>v&&a.indexOf(v)===i);
-  const code=weatherCountryCode(event.country);
-  for(const q of queries){
-    const response=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=10&language=de&format=json");
-    if(!response.ok)continue;
-    const payload=await response.json(),results=Array.isArray(payload.results)?payload.results:[];
-    if(!results.length)continue;
-    const place=results.find(x=>code&&String(x.country_code||"").toUpperCase()===code)||(results.length===1?results[0]:null);
-    if(!place||!Number.isFinite(Number(place.latitude))||!Number.isFinite(Number(place.longitude)))continue;
-    const coords={lat:Number(place.latitude),lng:Number(place.longitude)};
-    try{localStorage.setItem(cacheKey,JSON.stringify({...coords,savedAt:Date.now()}));}catch{}
-    return{...coords,approximate:true};
-  }
+  const point=readCalendarPin(event)||await resolveCityPin(event);
+  if(point)return point;
   throw new Error("Der Veranstaltungsort konnte nicht eindeutig gefunden werden.");
 }
 
@@ -6329,25 +6431,7 @@ function openEvent(id){
 
     </div>
 
-    <button
-
-      class="btn primary"
-
-      onclick="
-
-        openRoute(
-
-          ${event.lat},
-
-          ${event.lng}
-
-        )
-
-      ">
-
-      🧭 Route mit Google Maps
-
-    </button>
+    <div id="eventRoute">${calendarRouteMarkup(event)}</div>
 
     ${organizerUrl
       ? `<a class="btn green btnLink" href="${escapeHTML(organizerUrl)}">🌐 Veranstalterseite öffnen</a>`
@@ -6399,6 +6483,7 @@ function openEvent(id){
   show("detail");
 
   loadEventWeather(event);
+  refreshDetailCityPin(event);
 
 }
 
@@ -6484,7 +6569,7 @@ function bearbeiteTermin(id){
     field("country","Land",event.country,"text",true,100) +
     field("venue","Veranstaltungsort",event.venue,"text",false,180) +
     field("address","Adresse",event.address,"text",false,240) +
-    (isHeroldPinTest()?field("postcode","Postleitzahl",event.postcode,"text",false,20):"") +
+    field("postcode","Postleitzahl",event.postcode,"text",false,20) +
     field("organizer","Veranstalter",event.organizer,"text",false,160) +
     field("website","Veranstalter-Webseite",event.website,"url",false,500) +
     field("flyer","Flyer-Bildadresse (optional)",event.flyer || event.flyerUrl || event.image || event.image_url || event.imageUrl || event.poster || event.bild,"url",false,1000) +
@@ -6550,7 +6635,7 @@ async function sendeTerminAenderung(){
     id:eventEditId,
     name:value("name"),type:categories[0],tags:[...categories,...JSON.parse(categoryField.dataset.extraTags||"[]")],start:value("start"),end:value("end"),
     city:value("city"),country:value("country"),venue:value("venue"),
-    address:value("address"),...(isHeroldPinTest()?{postcode:value("postcode")}:{}),organizer:value("organizer"),website:value("website"),
+    address:value("address"),postcode:value("postcode"),organizer:value("organizer"),website:value("website"),
     flyer:value("flyer"),
     info:value("info"),hours:value("hours")
   };
@@ -6696,13 +6781,14 @@ function renderMapMarkers(){
   });
   countrySelect.value = countries.includes(previousCountry) ? previousCountry : "Alle";
   const selectedType = typeSelect.value;
-  const visible = current.filter(e => {
+  const candidates = current.filter(e => {
     if(e.status === "cancelled") return false;
     if(countrySelect.value !== "Alle" && e.country !== countrySelect.value) return false;
     if(selectedType !== "Alle" && e.type !== selectedType && !(Array.isArray(e.tags) && e.tags.includes(selectedType))) return false;
-    const lat = Number(e.lat), lng = Number(e.lng);
-    return Number.isFinite(lat) && Number.isFinite(lng) && !(lat === 0 && lng === 0);
+    return true;
   });
+  requestMapCityPins(candidates);
+  const visible=candidates.filter(e=>!!readCalendarPin(e));
   const unique = new Set();
   const deduped = visible.filter(e => {
     const key = String(e.id || [e.name,e.start,e.city].join("|"));
@@ -6732,10 +6818,12 @@ function renderMapMarkers(){
     const categories = [event.type,...(Array.isArray(event.tags)?event.tags:[])];
     const category = ["Buhurt","MPS","Markt","Lager","Reenactment"].find(t=>categories.includes(t)) || "Markt";
     const [color,symbol] = palette[category];
-    const marker = L.marker([Number(event.lat),Number(event.lng)],{
+    const pin=readCalendarPin(event);
+    if(!pin)return;
+    const marker = L.marker([pin.lat,pin.lng],{
       icon:L.divIcon({
         className:"",
-        html:'<div class="mapPin" style="background:'+color+'">'+symbol+'</div>',
+        html:'<div class="mapPin" style="background:'+color+';'+(pin.approximate?'outline:2px dashed white;opacity:.85;':'')+'">'+symbol+(pin.approximate?'<sup>~</sup>':'')+'</div>',
         iconSize:[34,34],iconAnchor:[17,17]
       })
     });
@@ -6744,6 +6832,7 @@ function renderMapMarkers(){
       '<div style="min-width:190px;line-height:1.5"><strong>'+symbol+' '+escapeHTML(event.name)+'</strong><br>'+
       escapeHTML(prettyEventDate(event))+'<br>'+
       escapeHTML((event.flag || flaggeFuerLand(event.country) || "")+" "+(event.city || ""))+
+      (pin.approximate?'<br><em>Ungefährer Standort'+(pin.cityFallback?' (Ortszentrum)':'')+'</em>'+(pin.cityFallback?'<br>'+cityPinCredit:''):'')+
       '<br><button class="popupButton" onclick=\'openEvent('+detailId+')\'>Details öffnen</button></div>'
     );
     mapClusterLayer.addLayer(marker);
@@ -7730,7 +7819,7 @@ async function sendeManuellenTermin(event){
     tags:[...categories,...(categories.includes("Buhurt")?["Turnier"]:[]),"Herold"],
     start,end,date:start===end?start:start+" bis "+end,
     city,country,address:String(data.get("address")||"").trim()||city+", "+country,
-    ...(isHeroldPinTest()?{postcode:String(data.get("postcode")||"").trim()}:{}),
+    postcode:String(data.get("postcode")||"").trim(),
     venue:String(data.get("venue")||"").trim(),
     organizer:String(data.get("organizer")||"").trim(),
     website:String(data.get("website")||"").trim(),
@@ -7835,11 +7924,11 @@ function renderHeroldDashboard(){
  dashboard.style.display=heroldIsAdmin()?"":"none";
  if(!heroldIsAdmin())return;
  const pinTest=isHeroldPinTest();
- byId("heroldManualPinFields").hidden=!pinTest;
+ byId("heroldManualPinFields").hidden=false;
  const pinReview=byId("heroldPinReview");
- const pendingPins=pinTest?getCurrentEvents().filter(e=>e.pin_status==="needs_review"&&e.status!=="cancelled"):[];
+ const pendingPins=getCurrentEvents().filter(e=>e.status!=="cancelled"&&!storedCalendarPin(e));
  pinReview.hidden=pendingPins.length===0;
- byId("heroldPinReviewTitle").textContent="📍 Pin prüfen ("+pendingPins.length+")";
+ byId("heroldPinReviewTitle").textContent="📍 Genauer Pin fehlt – Orts-Pin automatisch ("+pendingPins.length+")";
  const pinList=byId("heroldPinReviewList");
  pinList.replaceChildren();
  for(const e of pendingPins){
@@ -8020,7 +8109,7 @@ function renderHerold(){
       field(index,"end","Ende",""+(fund.end||fund.start||""),"date")+
       field(index,"city","Ort / Stadt",fund.city)+field(index,"country","Land",fund.country)+
       field(index,"venue","Veranstaltungsort",fund.venue)+field(index,"address","Adresse",fund.address)+
-      (isHeroldPinTest()?field(index,"postcode","Postleitzahl",fund.postcode):"")+
+      field(index,"postcode","Postleitzahl",fund.postcode)+
       field(index,"organizer","Veranstalter",fund.organizer)+field(index,"website","Veranstalter-Webseite",fund.website||fund.organizer_url)+
       field(index,"flyer","Flyer-Adresse",fund.flyer)+
       '<label>Beschreibung<textarea class="eventEditField" id="herold-edit-'+index+'-info">'+escapeHTML(fund.info||"")+'</textarea></label>'+
@@ -8123,7 +8212,7 @@ function heroldKorrekturen(index){
   return {
     name:read("name"),type:tags[0]||"Markt",tags,
     start:read("start"),end:read("end"),city:read("city"),country:read("country"),
-    venue:read("venue"),address:read("address"),...(isHeroldPinTest()?{postcode:read("postcode")}:{}),organizer:read("organizer"),
+    venue:read("venue"),address:read("address"),postcode:read("postcode"),organizer:read("organizer"),
     website:read("website"),flyer:read("flyer"),info:read("info"),hours:read("hours")
   };
 }

@@ -43,8 +43,8 @@ test("provenance is required for raw coords, and edits invalidate them",async()=
  assert.equal(notTrusted.lat,null);
 });
 test("Geoapify provider verifies country, exact address and requested postal code",async()=>{
- const german={city:"Berlin",country:"Deutschland",postcode:"10117",address:"Unter den Linden",venue:""};
- const features=[{lat:52.516,lng:13.38,result_type:"street",street:"Unter den Linden",postcode:"10117",city:"Berlin",country_code:"de",rank:{confidence:.95}}];
+ const german={city:"Berlin",country:"Deutschland",postcode:"10117",address:"Unter den Linden 1",venue:""};
+ const features=[{lat:52.516,lng:13.38,result_type:"building",street:"Unter den Linden",housenumber:"1",postcode:"10117",city:"Berlin",country_code:"de",rank:{confidence:.95}}];
  const result=await resolvePin(german,{key:"test-only",request(url){assert.equal(new URL(url).searchParams.get("filter"),"countrycode:de");return Response.json({results:[{...features[0],country_code:"at"},...features]})}});
  assert.equal(result.pin_source,"geoapify");
 });
@@ -52,4 +52,55 @@ if(process.env.RUN_LIVE_FIXTURE==="1")test("recorded live IGN response yields a 
  const data=JSON.parse(readFileSync("domfront.json","utf-8"));
  const result=await resolvePin(place,{request:req(data.features)});
  assert.equal(result.pin_status,"verified");assert.ok(Math.abs(result.lat-48.59419)<.002&&Math.abs(result.lng+.65249)<.002);
+});
+const livorno={city:"Livorno",country:"Italien",venue:"Fortezza Nuova",address:"Scali della Fortezza Nuova, 57123 Livorno"};
+const livornoPoi={lat:43.55407,lng:10.31161,result_type:"amenity",name:"Fortezza Nuova",
+ postcode:"57123",city:"Livorno",country_code:"it",rank:{confidence:.97}};
+test("same-city address edit resolves an exact Italian venue with embedded postcode",async()=>{
+ const previous={...livorno,address:"",venue:"",lat:0,lng:0};
+ const result=await resolvePin(livorno,{previous,key:"fixture",request(url){
+  const q=new URL(url).searchParams;
+  assert.equal(q.get("text"),"Fortezza Nuova 57123 Livorno");
+  assert.equal(q.get("filter"),"countrycode:it");
+  return Response.json({results:[{...livornoPoi,postcode:"57122",lat:42}, {...livornoPoi,result_type:"street",lat:42},livornoPoi]});
+ }});
+ assert.deepEqual(result,{lat:43.55407,lng:10.31161,pin_status:"verified",pin_source:"geoapify"});
+});
+test("a missing pin retries even if the address is unchanged",async()=>{
+ const previous={...livorno,lat:0,lng:0};
+ let calls=0;
+ const result=await resolvePin(livorno,{previous,key:"fixture",request(){calls++;return Response.json({results:[livornoPoi]})}});
+ assert.equal(calls,1);
+ assert.equal(result.pin_status,"verified");
+});
+test("ambiguous, wrong country and missing providers leave Italian pins unresolved",async()=>{
+ const alone=await resolvePin(livorno);
+ assert.deepEqual(alone,{lat:null,lng:null,pin_status:"needs_review",pin_source:""});
+ for(const results of [[livornoPoi,{...livornoPoi,lat:43.58}],[{...livornoPoi,country_code:"fr"}],[{...livornoPoi,result_type:"street"}],[{...livornoPoi,postcode:undefined}]]){
+  const out=await resolvePin(livorno,{key:"fixture",request(){return Response.json({results})}});
+  assert.deepEqual(out,alone);
+ }
+});
+test("town placeholders and unnumbered street matches do not become precise pins",async()=>{
+ for(const event of [{...livorno,address:"Livorno, Italien",venue:"Livorno"},{...livorno,venue:""}]){
+  const out=await resolvePin(event,{key:"fixture",request(){assert.fail("lookup must not guess the pin")}});
+  assert.equal(out.pin_status,"needs_review");
+ }
+});
+test("Zero coordinates and a provider failure never overwrite an unchanged verified pin",async()=>{
+ const result=await resolvePin(livorno,{previous:{...livorno,lat:43.55407,lng:10.31161},key:"fixture",request(){assert.fail("lookup must not touch existing pin")}});
+ assert.equal(result.lat,43.55407);
+ assert.equal(readPin({lat:0,lng:0}),null);
+});
+test("DATAtourisme locality-only coordinates are not marked as verified",async()=>{
+ const raw={city:"Domfront",country:"Frankreich",venue:"",address:"",lat:48.594,lng:-.652,source_provider:"DATAtourisme"};
+ const out=await resolvePin(raw,{source:raw,request(){assert.fail("no venue query")}});
+ assert.equal(out.pin_status,"approximate");
+});
+test("equivalent blank/city-only address and venue do not invalidate existing exact pins",async()=>{
+ const raw={city:"Livorno",country:"Italien",lat:43.55407,lng:10.31161,venue:"",address:""};
+ const event={...raw,venue:"Livorno",address:"Livorno, Italien"};
+ assert.equal(locationChanged(raw,event),false);
+ const out=await resolvePin(event,{previous:raw,request(){assert.fail("no lookup needed")}});
+ assert.equal(out.lat,raw.lat);
 });

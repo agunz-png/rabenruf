@@ -1,5 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { resolvePin } from "../_shared/rabenruf-pin.ts";
+
 
 const allowedOrigin = (origin: string | null) => Boolean(origin && (
   origin === "https://agunz-png.github.io" ||
@@ -206,8 +208,12 @@ Deno.serve(async (req: Request) => {
     }
     if (action === "approve") {
       const { data: priorDecision, error: priorDecisionError } = await adminClient.from("herold_decisions")
-        .select("status").eq("event_id", eventId).maybeSingle();
+        .select("status,event").eq("event_id", eventId).maybeSingle();
       if (priorDecisionError) throw priorDecisionError;
+      if (priorDecision?.status === "approved" && priorDecision.event) {
+        return reply({ok:true,action,event_id:eventId,event:priorDecision.event,
+          warning:priorDecision.event.pin_status==="needs_review"?"Pin prüfen: Kein eindeutiger Kartenpunkt gespeichert.":undefined});
+      }
       if (priorDecision?.status === "rejected") {
         return reply({ error: "Dieser Fund wurde dauerhaft gelöscht und kann nicht mehr freigegeben werden." }, 409);
       }
@@ -244,62 +250,18 @@ Deno.serve(async (req: Request) => {
       if (!allowedTypes.has(type) || !tags.length) return reply({ error: "Bitte wähle mindestens eine gültige Veranstaltungskategorie." }, 422);
       if (!name || !city || !country) return reply({ error: "Name, Ort oder Land fehlt." }, 422);
       const { start, end } = parseDates(dateText, { start: startOverride, end: endOverride });
-      const suppliedLat = Number(fund.lat);
-      const suppliedLng = Number(fund.lng);
-      let coordinates: { lat: number; lng: number } | null =
-        Number.isFinite(suppliedLat) && Number.isFinite(suppliedLng) &&
-        Math.abs(suppliedLat) <= 90 && Math.abs(suppliedLng) <= 180 &&
-        !(suppliedLat === 0 && suppliedLng === 0)
-          ? { lat: suppliedLat, lng: suppliedLng }
-          : null;
-      let nominatimStatus = 0;
-      try {
-        const query = new URLSearchParams({ city, country, format: "jsonv2", limit: "1" });
-        const geoResponse = await fetch("https://nominatim.openstreetmap.org/search?" + query, {
-          headers: { "User-Agent": "Rabenruf/1.0 (https://github.com/agunz-png/rabenruf)" },
-          signal: AbortSignal.timeout(12000),
-        });
-        nominatimStatus = geoResponse.status;
-        if (geoResponse.ok) {
-          const locations = await geoResponse.json();
-          if (Array.isArray(locations) && locations.length) {
-            const lat = Number(locations[0].lat);
-            const lng = Number(locations[0].lon);
-            if (Number.isFinite(lat) && Number.isFinite(lng)) coordinates = { lat, lng };
-          }
-        } else {
-          console.warn("Nominatim returned HTTP", geoResponse.status);
-        }
-      } catch (geoError) {
-        console.warn("Nominatim request failed:", geoError);
-      }
-
-      if (!coordinates) {
-        try {
-          const photonQuery = new URLSearchParams({ q: city + ", " + country, limit: "1" });
-          const photonResponse = await fetch("https://photon.komoot.io/api/?" + photonQuery, {
-            headers: { "User-Agent": "Rabenruf/1.0 (https://github.com/agunz-png/rabenruf)" },
-            signal: AbortSignal.timeout(12000),
-          });
-          if (!photonResponse.ok) {
-            console.error("Photon returned HTTP", photonResponse.status);
-            console.error("Photon returned HTTP", photonResponse.status);
-          }
-          const photonData = await photonResponse.json();
-          const point = photonData?.features?.[0]?.geometry?.coordinates;
-          if (Array.isArray(point) && point.length >= 2) {
-            const lng = Number(point[0]);
-            const lat = Number(point[1]);
-            if (Number.isFinite(lat) && Number.isFinite(lng)) coordinates = { lat, lng };
-          }
-        } catch (photonError) {
-          console.error("Photon geocoding failed:", photonError, "Nominatim status:", nominatimStatus);
-          console.error("Photon geocoding failed:", photonError, "Nominatim status:", nominatimStatus);
-        }
-      }
-      if (!coordinates) {
-        locationWarning = "Übernommen, aber die Kartendienste sind derzeit nicht erreichbar. Der Termin erscheint im Kalender; der Kartenpunkt wird ergänzt, sobald Koordinaten verfügbar sind.";
-        console.warn("Approving event without coordinates because geocoding providers are unavailable.");
+      const location = {
+        city, country,
+        venue: readOverride("venue", fund.venue, 180),
+        address: readOverride("address", fund.address, 240),
+        postcode: readOverride("postcode", fund.postcode, 20),
+      };
+      const coordinates = await resolvePin(location, {
+        source: { ...fund, venue:fund.venue || "", address:fund.address || "", postcode:fund.postcode || "" },
+        key: Deno.env.get("GEOAPIFY_API_KEY"),
+      });
+      if (coordinates.pin_status==="needs_review") {
+        locationWarning = "Veranstaltung übernommen. Pin prüfen: Kein eindeutiger Kartenpunkt gefunden.";
       }
       event = {
         id: "herold-" + eventId,
@@ -309,13 +271,10 @@ Deno.serve(async (req: Request) => {
         start,
         end,
         date: dateText || (start === end ? start : start + " bis " + end),
-        country,
         flag: flags[country] || "🏰",
-        city,
-        venue: readOverride("venue", fund.venue, 180),
-        address: readOverride("address", fund.address || (city + ", " + country), 240),
-        lat: coordinates?.lat ?? null,
-        lng: coordinates?.lng ?? null,
+        ...location,
+        address: location.address || (city + ", " + country),
+        ...coordinates,
         website: readOverride("website", fund.website || fund.organizer_url || fund.organizerUrl, 500),
         source: String(fund.source || "").trim(),
         organizer: readOverride("organizer", fund.organizer, 180),

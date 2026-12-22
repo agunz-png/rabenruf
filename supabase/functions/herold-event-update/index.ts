@@ -1,5 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { locationChanged, readPin, resolvePin } from "../_shared/rabenruf-pin.ts";
+
 
 const ALLOWED_ORIGINS = new Set([
   "https://agunz-png.github.io",
@@ -71,12 +73,9 @@ function validEvent(value: unknown, eventId: string): Record<string, unknown> | 
   const country = cleanText(raw.country, 100);
   const start = raw.start;
   const end = raw.end;
-  const lat = Number(raw.lat);
-  const lng = Number(raw.lng);
+  const pin=readPin(raw);
   if (raw.id !== eventId || !name || !types.has(type) || !city || !country ||
-      !validIsoDate(start) || !validIsoDate(end) || end < start ||
-      !Number.isFinite(lat) || lat < -90 || lat > 90 ||
-      !Number.isFinite(lng) || lng < -180 || lng > 180) return null;
+      !validIsoDate(start) || !validIsoDate(end) || end < start) return null;
   const tags = Array.isArray(raw.tags)
     ? raw.tags.filter((tag): tag is string => typeof tag === "string").slice(0, 8).map(tag => cleanText(tag, 40))
     : [];
@@ -87,7 +86,10 @@ function validEvent(value: unknown, eventId: string): Record<string, unknown> | 
     country, flag: flags[country] || "🏰", city,
     venue: cleanText(raw.venue, 180),
     address: cleanText(raw.address, 240) || city + ", " + country,
-    lat, lng,
+    postcode: cleanText(raw.postcode, 20),
+    lat: pin?.lat ?? null, lng: pin?.lng ?? null,
+    pin_status: pin && raw.pin_status!=="needs_review" ? (raw.pin_status==="approximate"||raw.pin_status==="locality"?"approximate":"verified") : "needs_review",
+    pin_source: pin ? cleanText(raw.pin_source,40) : "",
     website: safeUrl(raw.website),
     flyer: safeUrl(raw.flyer, 1000),
     source: safeUrl(raw.source),
@@ -100,37 +102,10 @@ function validEvent(value: unknown, eventId: string): Record<string, unknown> | 
     cancellation_detected_at: cleanText(raw.cancellation_detected_at, 50),
   };
 }
-async function coordinatesFor(city: string, country: string): Promise<{lat:number;lng:number}|null> {
-  const query = new URLSearchParams({ city, country, format: "jsonv2", limit: "1" });
-  try {
-    const response = await fetch("https://nominatim.openstreetmap.org/search?" + query, {
-      headers: { "User-Agent": "Rabenruf/1.0 (https://github.com/agunz-png/rabenruf)" },
-      signal: AbortSignal.timeout(12000),
-    });
-    if (response.ok) {
-      const data = await response.json();
-      if (Array.isArray(data) && data[0]) {
-        const lat = Number(data[0].lat), lng = Number(data[0].lon);
-        if (Number.isFinite(lat) && Number.isFinite(lng)) return { lat, lng };
-      }
-    }
-  } catch (error) { console.warn("Nominatim failed", error); }
-  try {
-    const photonQuery = new URLSearchParams({ q: city + ", " + country, limit: "1" });
-    const response = await fetch("https://photon.komoot.io/api/?" + photonQuery, {
-      headers: { "User-Agent": "Rabenruf/1.0 (https://github.com/agunz-png/rabenruf)" },
-      signal: AbortSignal.timeout(12000),
-    });
-    if (!response.ok) return null;
-    const data = await response.json();
-    const point = data?.features?.[0]?.geometry?.coordinates;
-    if (Array.isArray(point) && point.length >= 2) {
-      const lng = Number(point[0]), lat = Number(point[1]);
-      if (Number.isFinite(lat) && Number.isFinite(lng)) return { lat, lng };
-    }
-  } catch (error) { console.warn("Photon failed", error); }
-  return null;
-}
+const checkPin = (proposed:Record<string,unknown>, previous?:Record<string,unknown>) =>
+  resolvePin(proposed,{previous,key:Deno.env.get("GEOAPIFY_API_KEY")});
+const pinWarning = (event:Record<string,unknown>) => event.pin_status==="needs_review"
+  ? "Pin prüfen: Kein eindeutiger Kartenpunkt gefunden." : undefined;
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -191,15 +166,9 @@ Deno.serve(async (req: Request) => {
           !validIsoDate(start) || !validIsoDate(end) || end < start) {
         return reply({ error: "Bitte prüfe Titel, Art, Zeitraum, Ort und Land." }, 422);
       }
-      const coordinates = await coordinatesFor(city, country);
-      if (!coordinates) return reply({ error: "Für diesen Ort konnten keine Kartenkoordinaten gefunden werden. Prüfe Ort und Land." }, 422);
-      const proposed = validEvent({
-        ...raw,
-        id: eventId,
-        lat: coordinates.lat,
-        lng: coordinates.lng,
-      }, eventId);
+      const proposed = validEvent({...raw,id:eventId},eventId);
       if (!proposed) return reply({ error: "Die Termindaten sind ungültig. Bitte prüfe deine Eingaben." }, 422);
+      Object.assign(proposed,await checkPin(proposed));
       const { data, error } = await admin.from("herold_update_requests")
         .insert({ event_id: eventId, old_event: {}, proposed_event: proposed, status: "pending" })
         .select("id").single();
@@ -207,7 +176,7 @@ Deno.serve(async (req: Request) => {
         if (error.code === "23505") return reply({ error: "Dieser Vorschlag ist bereits zur Prüfung eingereicht." }, 409);
         throw error;
       }
-      return reply({ ok: true, request_id: data.id });
+      return reply({ ok: true, request_id: data.id, warning:pinWarning(proposed) });
     }
 
     if (payload.action === "submit") {
@@ -224,12 +193,11 @@ Deno.serve(async (req: Request) => {
       const oldEvent = validEvent(payload.old_event, eventId);
       const proposed = validEvent(payload.proposed_event, eventId);
       if (!oldEvent || !proposed) return reply({ error: "Bitte prüfe die Pflichtfelder: Titel, Zeitraum, Ort und Land." }, 422);
-      if (proposed.city !== oldEvent.city || proposed.country !== oldEvent.country) {
-        const coordinates = await coordinatesFor(String(proposed.city), String(proposed.country));
-        if (!coordinates) return reply({ error: "Für den geänderten Ort konnten keine Kartenkoordinaten gefunden werden." }, 422);
-        proposed.lat = coordinates.lat;
-        proposed.lng = coordinates.lng;
-      }
+      // Use the persisted record to preserve a pin, not browser-supplied coordinates.
+      const {data:approvedRow,error:approvedError}=await admin.from("herold_decisions")
+        .select("event").in("event_id",[...eventIds]).eq("status","approved").limit(1).maybeSingle();
+      if(approvedError) throw approvedError;
+      Object.assign(proposed,await checkPin(proposed,approvedRow?.event||oldEvent));
       const { data, error } = await admin.from("herold_update_requests")
         .insert({ event_id: eventId, old_event: oldEvent, proposed_event: proposed, status: "pending" })
         .select("id").single();
@@ -237,7 +205,7 @@ Deno.serve(async (req: Request) => {
         if (error.code === "23505") return reply({ error: "Für diesen Termin gibt es bereits eine Änderung zur Prüfung." }, 409);
         throw error;
       }
-      return reply({ ok: true, request_id: data.id });
+      return reply({ ok: true, request_id: data.id, warning:pinWarning(proposed) });
     }
 
     if (payload.action === "delete") {
@@ -267,7 +235,7 @@ Deno.serve(async (req: Request) => {
       if (!patchValue || typeof patchValue !== "object" || Array.isArray(patchValue)) {
         return reply({ error: "Die Korrekturdaten fehlen." }, 400);
       }
-      const allowed = new Set(["name", "venue", "organizer", "website", "hours", "info", "source"]);
+      const allowed = new Set(["name","city","country","venue","address","postcode","organizer","website","hours","info","source"]);
       const patch = patchValue as Record<string, unknown>;
       const keys = Object.keys(patch).filter(key => allowed.has(key));
       if (!keys.length) return reply({ error: "Dieses Feld kann nicht korrigiert werden." }, 400);
@@ -280,11 +248,14 @@ Deno.serve(async (req: Request) => {
         const max = key === "info" ? 2000 : key === "source" || key === "website" ? 1000 : 500;
         proposed[key] = cleanText(patch[key], max);
       }
+      if(locationChanged(request.proposed_event,proposed)||!readPin(proposed)) {
+        Object.assign(proposed,await checkPin(proposed,request.proposed_event));
+      }
       const { error: updateError } = await admin.from("herold_update_requests")
         .update({ proposed_event: proposed, updated_at: new Date().toISOString() })
         .eq("id", requestId).eq("status", "pending");
       if (updateError) throw updateError;
-      return reply({ ok: true, action: "revise", request_id: requestId });
+      return reply({ ok: true, action: "revise", request_id: requestId, warning:pinWarning(proposed) });
     }
 
     if (payload.action === "approve" || payload.action === "reject") {
@@ -295,6 +266,7 @@ Deno.serve(async (req: Request) => {
       if (readError) throw readError;
       if (!request || request.status !== "pending") return reply({ error: "Dieser Vorschlag ist nicht mehr offen." }, 404);
 
+      let warning: string | undefined;
       if (payload.action === "approve") {
         // Update submissions can carry a "herold-" display prefix while the approved
         // calendar row is stored under the original ID. Reuse that canonical row so
@@ -302,11 +274,23 @@ Deno.serve(async (req: Request) => {
         const eventIds = new Set([request.event_id]);
         if (request.event_id.startsWith("herold-")) eventIds.add(request.event_id.slice("herold-".length));
         const { data: existing, error: existingError } = await admin.from("herold_decisions")
-          .select("event_id,status").in("event_id", [...eventIds]).eq("status", "approved").limit(1).maybeSingle();
+          .select("event_id,status,event").in("event_id", [...eventIds]).eq("status", "approved").limit(1).maybeSingle();
         if (existingError) throw existingError;
         const canonicalId = existing?.event_id || request.event_id;
         const event = validEvent(request.proposed_event, request.event_id);
         if (!event) return reply({ error: "Der gespeicherte Änderungsvorschlag ist ungültig." }, 422);
+        if(existing?.event && !locationChanged(existing.event,event) && readPin(existing.event) && existing.event.pin_status!=="needs_review"){
+          Object.assign(event,await checkPin(event,existing.event));
+        }else if(!readPin(event) || !["ign","geoapify","preserved","datatourisme","source"].includes(String(event.pin_source))){
+          Object.assign(event,await checkPin(event));
+        }
+        // An address-only edit must not discard already confirmed day-by-day hours.
+        const prior = existing?.event;
+        if (Array.isArray(prior?.dailyHours) && prior.start === event.start &&
+            prior.end === event.end && cleanText(prior.hours,240) === event.hours) {
+          event.dailyHours = prior.dailyHours;
+        }
+        warning=pinWarning(event);
         event.id = canonicalId;
         const { error } = await admin.from("herold_decisions").upsert({
           event_id: canonicalId, status: "approved", event, updated_at: new Date().toISOString(),
@@ -318,7 +302,7 @@ Deno.serve(async (req: Request) => {
         .update({ status, updated_at: new Date().toISOString() })
         .eq("id", requestId).eq("status", "pending");
       if (updateError) throw updateError;
-      return reply({ ok: true, action: payload.action, event_id: request.event_id });
+      return reply({ ok: true, action: payload.action, event_id: request.event_id, warning });
     }
     return reply({ error: "Unbekannte Aktion." }, 400);
   } catch (error) {

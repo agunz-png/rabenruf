@@ -83,7 +83,7 @@ function validEvent(value: unknown, eventId: string): Record<string, unknown> | 
     address: cleanText(raw.address, 240) || city + ", " + country,
     postcode: cleanText(raw.postcode, 20),
     lat: pin?.lat ?? null, lng: pin?.lng ?? null,
-    pin_status: pin ? "verified" : "needs_review",
+    pin_status: pin && raw.pin_status!=="needs_review" ? (raw.pin_status==="approximate"||raw.pin_status==="locality"?"approximate":"verified") : "needs_review",
     pin_source: pin ? cleanText(raw.pin_source,40) : "",
     website: safeUrl(raw.website),
     flyer: safeUrl(raw.flyer, 1000),
@@ -192,7 +192,7 @@ Deno.serve(async (req: Request) => {
       const {data:approvedRow,error:approvedError}=await admin.from("herold_decisions")
         .select("event").in("event_id",[...eventIds]).eq("status","approved").limit(1).maybeSingle();
       if(approvedError) throw approvedError;
-      Object.assign(proposed,await checkPin(proposed,approvedRow?.event));
+      Object.assign(proposed,await checkPin(proposed,approvedRow?.event||oldEvent));
       const { data, error } = await admin.from("herold_update_requests")
         .insert({ event_id: eventId, old_event: oldEvent, proposed_event: proposed, status: "pending" })
         .select("id").single();
@@ -243,7 +243,9 @@ Deno.serve(async (req: Request) => {
         const max = key === "info" ? 2000 : key === "source" || key === "website" ? 1000 : 500;
         proposed[key] = cleanText(patch[key], max);
       }
-      if(locationChanged(request.proposed_event,proposed)) Object.assign(proposed,await checkPin(proposed));
+      if(locationChanged(request.proposed_event,proposed)||!readPin(proposed)) {
+        Object.assign(proposed,await checkPin(proposed,request.proposed_event));
+      }
       const { error: updateError } = await admin.from("herold_update_requests")
         .update({ proposed_event: proposed, updated_at: new Date().toISOString() })
         .eq("id", requestId).eq("status", "pending");
@@ -272,10 +274,16 @@ Deno.serve(async (req: Request) => {
         const canonicalId = existing?.event_id || request.event_id;
         const event = validEvent(request.proposed_event, request.event_id);
         if (!event) return reply({ error: "Der gespeicherte Änderungsvorschlag ist ungültig." }, 422);
-        if(existing?.event && !locationChanged(existing.event,event) && readPin(existing.event)){
+        if(existing?.event && !locationChanged(existing.event,event) && readPin(existing.event) && existing.event.pin_status!=="needs_review"){
           Object.assign(event,await checkPin(event,existing.event));
-        }else if(!readPin(event) || !["ign","geoapify","preserved"].includes(String(event.pin_source))){
+        }else if(!readPin(event) || !["ign","geoapify","preserved","datatourisme","source"].includes(String(event.pin_source))){
           Object.assign(event,await checkPin(event));
+        }
+        // An address-only edit must not discard already confirmed day-by-day hours.
+        const prior = existing?.event;
+        if (Array.isArray(prior?.dailyHours) && prior.start === event.start &&
+            prior.end === event.end && cleanText(prior.hours,240) === event.hours) {
+          event.dailyHours = prior.dailyHours;
         }
         warning=pinWarning(event);
         event.id = canonicalId;
