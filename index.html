@@ -826,6 +826,10 @@ textarea.contactField{min-height:150px;resize:vertical;}
 .weatherValues strong{color:var(--gold2);}
 .weatherAttribution{font-size:11px;color:#a99e92;margin-top:10px;}
 .weatherAttribution a{color:var(--gold2);}
+.cityPinCredit{display:block;margin:6px 0 10px;font-size:11px;line-height:1.45;font-weight:400;color:var(--muted);overflow-wrap:anywhere;}
+.cityPinCredit a,.cityPinCredit a:visited{color:var(--gold);text-decoration:underline;text-underline-offset:2px;}
+.leaflet-popup-content .cityPinCredit{color:#655746;margin:3px 0 6px;}
+.leaflet-popup-content .cityPinCredit a,.leaflet-popup-content .cityPinCredit a:visited{color:#795522;}
 .weatherMessage{font-size:13px;color:var(--muted);line-height:1.5;}
 
 .honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;}
@@ -5791,7 +5795,7 @@ function resolveCityPin(event){
   const promise=new Promise(done=>cityPinQueue.push({q,done}));
   cityPinPending.set(q.key,promise);pumpCityPins();return promise;
 }
-const cityPinCredit='<small>Ortsdaten: <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener noreferrer">Open-Meteo</a> / <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</small>';
+const cityPinCredit='<small class="cityPinCredit">Ortsdaten: <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener noreferrer">Open-Meteo</a> / <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</small>';
 function calendarRouteMarkup(event){
   const pin=readCalendarPin(event);
   const maps=(action,key,value)=>{
