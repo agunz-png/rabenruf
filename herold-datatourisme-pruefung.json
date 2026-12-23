@@ -1,5 +1,14 @@
 [
   {
+    "id": "datatourisme-19e56284-e2d9-39b4-af71-fa5f2e4866f2-2027-08-01",
+    "name": "Les tournois de chevalerie",
+    "city": "Mézidon Vallée d'Auge",
+    "start": "2027-08-01",
+    "end": "2027-08-02",
+    "source": "https://data.datatourisme.fr/30/351934c3-2a92-3050-a1d7-4056cb835d76",
+    "reason": "historischen-rahmen-pruefen"
+  },
+  {
     "id": "datatourisme-504b3b06-4958-3033-9376-5c14e8eb02e8-2027-03-28",
     "name": "Brancion fête Pâques",
     "city": "Martailly-lès-Brancion",
@@ -18,12 +27,66 @@
     "reason": "moegliches-fest-bestaetigen"
   },
   {
+    "id": "datatourisme-77e5e343-467e-3c06-9ea9-236a806a0ac7-2027-10-30",
+    "name": "Brancion fête Halloween",
+    "city": "Martailly-lès-Brancion",
+    "start": "2027-10-30",
+    "end": "2027-10-31",
+    "source": "https://data.datatourisme.fr/6/8695d413-c9bc-32c4-a9da-70e1e9814380",
+    "reason": "moegliches-fest-bestaetigen"
+  },
+  {
     "id": "datatourisme-8bcb0415-e403-356d-be90-91fede06d812-2026-01-01",
     "name": "Marché de la cité médiévale",
     "city": "Montluçon",
     "start": "2026-01-01",
     "end": "2026-12-31",
     "source": "https://data.datatourisme.fr/13/9bbd06b5-025a-3a00-a81a-4f1e034d2cd8",
+    "reason": "moegliches-fest-bestaetigen"
+  },
+  {
+    "id": "datatourisme-ca457fdb-12dd-38ef-a867-f246e0722cd1-2027-04-24",
+    "name": "Artisanat médiéval au Château de Bourdeilles - Châteaux en fête",
+    "city": "Bourdeilles",
+    "start": "2027-04-24",
+    "end": "2027-04-25",
+    "source": "https://data.datatourisme.fr/23/5e9d5b53-90d5-300e-9d36-0fb057c06c2e",
+    "reason": "moegliches-fest-bestaetigen"
+  },
+  {
+    "id": "datatourisme-eba60924-ce78-3c7e-b75a-9161be9dd9a8-2027-02-17",
+    "name": "93ème Fête du Citron® - Visite de Roquebrune village au crépuscule",
+    "city": "Roquebrune-Cap-Martin",
+    "start": "2027-02-17",
+    "end": "2027-02-17",
+    "source": "https://data.datatourisme.fr/13/467b6d33-8c60-3dd9-b594-2c1c2cb70930",
+    "reason": "moegliches-fest-bestaetigen"
+  },
+  {
+    "id": "datatourisme-eba60924-ce78-3c7e-b75a-9161be9dd9a8-2027-02-19",
+    "name": "93ème Fête du Citron® - Visite de Roquebrune village au crépuscule",
+    "city": "Roquebrune-Cap-Martin",
+    "start": "2027-02-19",
+    "end": "2027-02-19",
+    "source": "https://data.datatourisme.fr/13/467b6d33-8c60-3dd9-b594-2c1c2cb70930",
+    "reason": "moegliches-fest-bestaetigen"
+  },
+  {
+    "id": "datatourisme-eba60924-ce78-3c7e-b75a-9161be9dd9a8-2027-02-24",
+    "name": "93ème Fête du Citron® - Visite de Roquebrune village au crépuscule",
+    "city": "Roquebrune-Cap-Martin",
+    "start": "2027-02-24",
+    "end": "2027-02-24",
+    "source": "https://data.datatourisme.fr/13/467b6d33-8c60-3dd9-b594-2c1c2cb70930",
+    "reason": "moegliches-fest-bestaetigen"
+  },
+  {
+    "id": "datatourisme-eba60924-ce78-3c7e-b75a-9161be9dd9a8-2027-02-26",
+    "name": "93ème Fête du Citron® - Visite de Roquebrune village au crépuscule",
+    "city": "Roquebrune-Cap-Martin",
+    "start": "2027-02-26",
+    "end": "2027-02-26",
+    "source": "https://data.datatourisme.fr/13/467b6d33-8c60-3dd9-b594-2c1c2cb70930",
     "reason": "moegliches-fest-bestaetigen"
   },
   {
