@@ -5259,6 +5259,19 @@ async function ladeFreigegebeneEvents(){
         eventIndexNachId.set(id, events.length - 1);
       }
     }
+    // Public calendar access cannot see rejected decisions. Remove a known merged
+    // source alias from the old local event cache once its surviving record is loaded.
+    const mergedAlias="herold-mittelalterkalender-aeb53f38c4f76dea";
+    const mergedTarget="herold-eu-source-49964629f1dba2e1";
+    if(freigegebeneEvents.some(event=>event.id===mergedTarget)){
+      events.splice(0,events.length,...events.filter(event=>event.id!==mergedAlias));
+      try{
+        const cached=JSON.parse(localStorage.getItem("rabenrufHeroldEvents")||"[]");
+        if(Array.isArray(cached)&&cached.some(event=>event.id===mergedAlias)){
+          localStorage.setItem("rabenrufHeroldEvents",JSON.stringify(cached.filter(event=>event.id!==mergedAlias)));
+        }
+      }catch{}
+    }
     // Do not delete underlying records: keep IDs stable for favorites and Herold decisions.
     // Deduplicate only the public views through getCurrentEvents().
     applyFilters();
