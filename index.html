@@ -5548,26 +5548,35 @@ function goBack(){
 
    ========================================= */
 
+// Confirmed duplicate of the same Greifenstein edition. Keep existing local favorites.
+function canonicalFavoriteId(id){
+  const alias="herold-mittelalterkalender-aeb53f38c4f76dea";
+  const target="herold-eu-source-49964629f1dba2e1";
+  return id===alias&&events.some(e=>e.id===target)&&!events.some(e=>e.id===alias)?target:id;
+}
 function getFavorites(){
-
-  try{
-
-    return JSON.parse(
-
-      localStorage.getItem("rabenrufFavorites")
-
-      || "[]"
-
-    );
-
+  let ids;
+  try { ids=JSON.parse(localStorage.getItem("rabenrufFavorites")||"[]"); } catch { return []; }
+  if(!Array.isArray(ids))return [];
+  const migrated=[...new Set(ids.map(canonicalFavoriteId))];
+  if(ids.some((id,i)=>canonicalFavoriteId(id)!==id)){
+    // A different source record is not a meaningful event change. Keep an existing
+    // canonical snapshot and outstanding notice; otherwise establish a fresh baseline.
+    const alias="herold-mittelalterkalender-aeb53f38c4f76dea",target="herold-eu-source-49964629f1dba2e1";
+    try{
+      const snapshots=readCalendarEventStorage(EVENT_SNAPSHOT_KEY,{});
+      delete snapshots[alias];
+      localStorage.setItem(EVENT_SNAPSHOT_KEY,JSON.stringify(snapshots));
+      const notices=readCalendarEventStorage(EVENT_NOTICE_KEY,[]);
+      if(Array.isArray(notices)){
+        const hasTarget=notices.some(n=>n?.id===target);
+        const kept=notices.filter(n=>n?.id!==alias||!hasTarget).map(n=>n?.id===alias?{...n,id:target,name:events.find(e=>e.id===target)?.name||n.name}:n);
+        localStorage.setItem(EVENT_NOTICE_KEY,JSON.stringify(kept));
+      }
+      localStorage.setItem("rabenrufFavorites",JSON.stringify(migrated));
+    }catch{}
   }
-
-  catch{
-
-    return [];
-
-  }
-
+  return migrated;
 }
 
 function isFavorite(id){
@@ -5734,8 +5743,8 @@ const cityPinCache=new Map(), cityPinPending=new Map(), cityPinQueue=[], cityPin
 let cityPinActive=0,cityPinRefreshTimer;
 const cityPinNorm=v=>String(v||"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/ß/g,"ss").replace(/[^\p{L}\p{N}]+/gu," ").trim();
 // 22 unique town matches checked against Open-Meteo/GeoNames on 2026-12-22. Display only.
-const cityPinSeedRows=[["Bad Langensalza","DE",51.10771,10.646],["Bonn","DE",50.73438,7.09549],["Burglengenfeld","DE",49.20379,12.04452],["Cuxhaven","DE",53.86828,8.69902],["Dresden","DE",51.05089,13.73832],["Falkenstein/Harz","DE",51.73325,11.33549],["Gelsenkirchen","DE",51.50508,7.09654],["Jerichow","DE",52.49982,12.02967],["Nossen","DE",51.05798,13.29652],["Oldenburg in Holstein","DE",54.29498,10.89043],["Pommersfelden","DE",49.76667,10.81667],["Kemptthal","CH",47.4472,8.70443],["Wattwil","CH",47.29955,9.08657],["Winterthur","CH",47.50564,8.72413],["Zürich","CH",47.36667,8.55],["Bevagna","IT",42.93748,12.61488],["Calenzano","IT",43.85447,11.16608],["Cortona","IT",43.27467,11.98533],["Fosdinovo","IT",44.1332,10.01778],["Fucecchio","IT",43.73292,10.79749],["Montecchio Maggiore","IT",45.50369,11.412],["Neussargues-Moissac","FR",45.13406,2.98122]];
-const cityPinSeed=new Map(cityPinSeedRows.map(([city,cc,lat,lng])=>[JSON.stringify([cityPinNorm(city),cc,""]),{lat,lng,approximate:true,cityFallback:true}]));
+const cityPinSeedRows=[["Bad Langensalza","DE",51.10771,10.646],["Bonn","DE",50.73438,7.09549],["Burglengenfeld","DE",49.20379,12.04452],["Cuxhaven","DE",53.86828,8.69902],["Dresden","DE",51.05089,13.73832],["Falkenstein/Harz","DE",51.73325,11.33549],["Gelsenkirchen","DE",51.50508,7.09654],["Jerichow","DE",52.49982,12.02967],["Nossen","DE",51.05798,13.29652],["Oldenburg in Holstein","DE",54.29498,10.89043],["Pommersfelden","DE",49.76667,10.81667],["Kemptthal","CH",47.4472,8.70443],["Wattwil","CH",47.29955,9.08657],["Winterthur","CH",47.50564,8.72413],["Zürich","CH",47.36667,8.55],["Bevagna","IT",42.93748,12.61488],["Calenzano","IT",43.85447,11.16608],["Cortona","IT",43.27467,11.98533],["Fosdinovo","IT",44.1332,10.01778],["Fucecchio","IT",43.73292,10.79749],["Montecchio Maggiore","IT",45.50369,11.412],["Neussargues-Moissac","FR",45.13406,2.98122],["Helmbrechts","DE",50.23557,11.71589,"95233"],["Blatten bei Naters","CH",46.35884,7.98474,"3914"],["Wertheim","DE",49.759,9.50852,"97877"]];
+const cityPinSeed=new Map(cityPinSeedRows.map(([city,cc,lat,lng,postcode=""])=>[JSON.stringify([cityPinNorm(city),cc,postcode]),{lat,lng,approximate:true,cityFallback:true}]));
 function cityPinQuery(event){
   const city=String(event?.city||"").trim(),country=weatherCountryCode(event?.country);
   const postcode=String(event?.postcode||"").trim();
@@ -5810,10 +5819,11 @@ function calendarRouteMarkup(event){
   const specific=[venue,address].some(v=>v&&!known.has(cityPinNorm(v)));
   const query=Array.from(new Set([venue,address,city,country].filter(Boolean))).join(", ");
   const search=city&&country?'<a class="btn btnLink" target="_blank" rel="noopener noreferrer" href="'+maps("search","query",query)+'">'+(specific?'Veranstaltungsort in Google Maps suchen':'Ort in Google Maps suchen')+'</a>':"";
-  if(pin)return (pin.approximate?'<p class="notice">Ungefährer Standort – '+(pin.cityFallback?'Ortszentrum, nicht der genaue Veranstaltungsort.':'genauer Veranstaltungsort noch nicht bestätigt.')+'</p>':'')+
+  const approach=event.id==="herold-mittelalterkalender-ba6b2662b397ebc1"?'<p class="notice">Keine Zufahrt mit dem Auto zur Burg. Ab den Parkplätzen in Wertheim geht es zu Fuss weiter.</p><a class="btn btnLink" target="_blank" rel="noopener noreferrer" href="https://www.burgwertheim.de/service/anfahrt/">Anfahrt und Parkplätze der Burg Wertheim</a>':"";
+  if(pin)return approach+(pin.approximate?'<p class="notice">Ungefährer Standort – '+(pin.cityFallback?'Ortszentrum, nicht der genaue Veranstaltungsort.':'genauer Veranstaltungsort noch nicht bestätigt.')+'</p>':'')+
     '<a class="btn primary btnLink" target="_blank" rel="noopener noreferrer" href="'+maps("dir","destination",pin.lat+","+pin.lng)+'">🧭 '+(pin.approximate?(pin.cityFallback?'Route zum Ortszentrum':'Route zum ungefähren Standort'):'Route mit Google Maps')+'</a>'+
     (pin.approximate&&!storedCalendarPin(event)?cityPinCredit:'')+(pin.approximate&&specific?search:"");
-  return '<p class="notice">Kartenpin noch nicht geprüft.</p>'+search;
+  return approach+'<p class="notice">Kartenpin noch nicht geprüft.</p>'+search;
 }
 function refreshDetailCityPin(event){
   const slot=document.getElementById("eventRoute");
@@ -6298,6 +6308,7 @@ async function loadEventWeather(event){
 }
 
 function openEvent(id){
+  id=canonicalFavoriteId(id);
 
   const event =
 
