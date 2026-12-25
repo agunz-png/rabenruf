@@ -1987,5 +1987,31 @@
     "city": "Laupen BE Neues OK",
     "postcode": "",
     "source": "https://fyndling.de/e/8ee9268213454553"
+  },
+  {
+    "id": "manual-de-dill-ritterturnier-2027",
+    "name": "3. Historisches Ritterturnier zu Dill",
+    "type": "Markt",
+    "tags": [
+      "Markt",
+      "Lager"
+    ],
+    "country": "Deutschland",
+    "city": "Dill",
+    "start": "2027-06-25",
+    "end": "2027-06-27",
+    "date": "2027-06-25 bis 2027-06-27",
+    "source": "https://historisches-treiben.dill-hunsrueck.de/",
+    "source_provider": "manual",
+    "website": "https://historisches-treiben.dill-hunsrueck.de/",
+    "organizer": "Freundeskreis Burg Dill/Hunsrück e. V.",
+    "venue": "Burgruine Dill und Dorfkern",
+    "address": "Zur Burg 4+5",
+    "postcode": "55487",
+    "info": "Historischer Markt, Heerlager und Ritterturnier in Dill im Hunsrück. Die Veranstaltung findet im Dorf und rund um die Burg statt. Der Kartenpin markiert die Burgruine, nicht einen bestimmten Eingang. Das Programm für 2027 wird noch bekannt gegeben.",
+    "lat": 49.915905,
+    "lng": 7.345445,
+    "geo_verified": true,
+    "pin_coordinate_evidence": "https://www.hunsruecknahe.de/pois/burgruine-dill-argo-bd8d"
   }
 ]
