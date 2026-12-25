@@ -9,21 +9,21 @@
     "reason": "historischen-rahmen-pruefen"
   },
   {
+    "id": "datatourisme-1b9d40a1-8f5d-328b-96a2-5498f1ae0f6b-2027-04-17",
+    "name": "Les Voix d'Aliénor, voyage musical au cœur du Moyen Âge - Châteaux en fête",
+    "city": "Châlus",
+    "start": "2027-04-17",
+    "end": "2027-04-18",
+    "source": "https://data.datatourisme.fr/23/8f02fe11-8c47-3065-946b-50bc810506e1",
+    "reason": "moegliches-fest-bestaetigen"
+  },
+  {
     "id": "datatourisme-504b3b06-4958-3033-9376-5c14e8eb02e8-2027-03-28",
     "name": "Brancion fête Pâques",
     "city": "Martailly-lès-Brancion",
     "start": "2027-03-28",
     "end": "2027-03-29",
     "source": "https://data.datatourisme.fr/6/67955e5d-5fdf-3ef4-a4c1-62d3ab8dfd3b",
-    "reason": "moegliches-fest-bestaetigen"
-  },
-  {
-    "id": "datatourisme-73deabdf-2d51-31b1-89ed-f11ca8b15e45-2026-12-23",
-    "name": "Marché de Noël",
-    "city": "Saint-Léonard-de-Noblat",
-    "start": "2026-12-23",
-    "end": "2026-12-23",
-    "source": "https://data.datatourisme.fr/23/633fb021-05a6-33fd-932b-c41cc43c1273",
     "reason": "moegliches-fest-bestaetigen"
   },
   {
