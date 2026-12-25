@@ -19,6 +19,8 @@ on:
       - herold_zeiten.py
       - herold_zeiten_bestaetigt.py
       - herold_absagen.py
+      - herold_http.py
+      - test_herold_http.py
       - test_herold_absagen.py
       - test_herold_zeiten_bestaetigt.py
       - .github/workflows/herold.yml
@@ -461,11 +463,15 @@ jobs:
         run: |
           python3 herold_zeiten.py
 
-      - name: Bestätigte Veranstaltungen auf neue Öffnungszeiten prüfen
+      - name: Schutztests für Öffnungszeiten und Absagen
         run: |
-          python3 -m py_compile herold_zeiten.py herold_zeiten_bestaetigt.py test_herold_zeiten_bestaetigt.py
-          python3 -m unittest -v test_herold_zeiten_bestaetigt.py
-          python3 herold_zeiten_bestaetigt.py
+          python3 -m py_compile herold_zeiten.py herold_zeiten_bestaetigt.py herold_absagen.py herold_http.py
+          python3 -m unittest -v test_herold_http.py test_herold_zeiten_bestaetigt.py test_herold_absagen.py
+
+      - name: Bestätigte Veranstaltungen auf neue Öffnungszeiten prüfen
+        id: opening_hours_review
+        continue-on-error: true
+        run: python3 herold_zeiten_bestaetigt.py
 
       - name: Funddatei prüfen
 
@@ -555,9 +561,15 @@ jobs:
           print("Verbleibende Funde:", len(kept))
           PY
       - name: Bestätigte Veranstaltungen auf Absagen prüfen
+        id: cancellation_review
+        continue-on-error: true
+        run: python3 herold_absagen.py
+
+      - name: Warnung bei fehlgeschlagener Nachprüfung
+        if: steps.opening_hours_review.outcome == 'failure' || steps.cancellation_review.outcome == 'failure'
         run: |
-          python3 -m unittest -v test_herold_absagen.py
-          python3 herold_absagen.py
+          echo "::warning::Eine optionale Nachprüfung ist fehlgeschlagen; die geprüften Herold-Funde werden trotzdem gespeichert."
+          echo "Optionale Nachprüfung fehlgeschlagen. Siehe betreffende Schritte; keine Aussage über ausgefallene Prüfungen." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Änderungen speichern
         run: |

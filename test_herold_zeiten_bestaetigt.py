@@ -1,5 +1,7 @@
 """Offline regression tests for approved-event opening-hour monitoring."""
 import unittest
+import tempfile
+from pathlib import Path
 from datetime import date
 from unittest.mock import patch
 import herold_zeiten_bestaetigt as monitor
@@ -38,6 +40,16 @@ class RecheckTests(unittest.TestCase):
     def test_existing_proposal_survives_later_search(self):
         proposal={"event_id":"approved-1","status":"pending","start":"2027-10-22","end":"2027-10-24","dailyHours":[{"date":"2027-10-24","open":"10:00","close":"17:00"}]}
         self.assertEqual(monitor.scan([self.row],[proposal],self.day,lambda url:""),[proposal])
+
+    def test_failed_approved_feed_preserves_existing_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "hours.json"
+            baseline = '[{"event_id":"approved-1","status":"pending"}]\n'
+            path.write_text(baseline, encoding="utf-8")
+            with patch.object(monitor, "OUT", path), patch.object(monitor, "approved_events", side_effect=monitor.TransientReadError("fixture")), patch.object(monitor, "scan") as scan:
+                monitor.main()
+                scan.assert_not_called()
+            self.assertEqual(path.read_text(encoding="utf-8"), baseline)
 
 if __name__=="__main__":
     unittest.main()

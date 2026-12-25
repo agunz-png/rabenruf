@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Find explicit cancellation notices on approved event pages and submit review candidates."""
 import concurrent.futures
+import http.client
 import json
 import os
 import re
@@ -11,6 +12,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timezone
+from herold_http import read_json_retry, TransientReadError
 
 SUPABASE_URL = "https://xsrcdvtavnftwkndcfsr.supabase.co"
 PUBLISHABLE_KEY = "sb_publishable_YeEqizrxcYL2mRZQai9HUw__Z8GlkPD"
@@ -31,8 +33,7 @@ def normalized(value):
 
 def read_json(url, headers):
     request = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(request, timeout=25) as response:
-        return json.loads(response.read().decode("utf-8"))
+    return read_json_retry(request, label="Herold cancellation API")
 
 def html_text(html):
     try:
@@ -41,7 +42,7 @@ def html_text(html):
     except ImportError:
         return re.sub(r"<[^>]+>", " ", html)
 
-def scan_event(row):
+def scan_event(row, failures=None):
     event = row.get("event") or {}
     if not isinstance(event, dict) or event.get("status") == "cancelled":
         return None
@@ -77,7 +78,9 @@ def scan_event(row):
                 return None
             body = response.read(1_500_000).decode("utf-8", errors="replace")
         text = html_text(body)
-    except (urllib.error.URLError, TimeoutError, ValueError):
+    except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException, ValueError) as error:
+        if failures is not None:
+            failures.append((str(row.get("event_id") or ""), type(error).__name__))
         return None
     title_tokens = [token for token in normalized(event.get("name")).split() if len(token) > 2]
     city_tokens = [token for token in normalized(event.get("city")).split() if len(token) > 2]
@@ -102,6 +105,13 @@ def scan_event(row):
         "detected_at": datetime.now(timezone.utc).isoformat(),
     }
 
+def scan_rows(rows):
+    failures = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        detections = [result for result in pool.map(lambda row: scan_event(row, failures), rows) if result]
+    return detections, failures
+
+
 def main():
     headers = {"apikey": PUBLISHABLE_KEY, "Authorization": "Bearer " + PUBLISHABLE_KEY}
     query = urllib.parse.urlencode({
@@ -111,12 +121,22 @@ def main():
     rows = []
     for offset in range(0, 5000, 1000):
         page_query = query + "&offset=" + str(offset)
-        page = read_json(SUPABASE_URL + "/rest/v1/herold_decisions?" + page_query, headers)
+        try:
+            page = read_json(SUPABASE_URL + "/rest/v1/herold_decisions?" + page_query, headers)
+        except TransientReadError as error:
+            print(f"::warning::{error}; cancellation review skipped, no proposals submitted.")
+            return
+        if not isinstance(page, list):
+            raise ValueError("Approved-event response is not a list.")
         rows.extend(page)
         if len(page) < 1000:
             break
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        detections = [result for result in pool.map(scan_event, rows) if result]
+    detections, failures = scan_rows(rows)
+    print("Cancellation source fetch failures:", len(failures))
+    if failures:
+        print("::warning::Some cancellation sources were unreachable; no conclusion for those events.")
+        for event_id, reason in sorted(failures):
+            print("Source skipped:", event_id, reason)
     print("Explicit cancellation candidates:", len(detections))
     if not detections:
         return

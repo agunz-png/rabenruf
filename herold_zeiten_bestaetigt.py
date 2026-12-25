@@ -8,6 +8,7 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 from herold_zeiten import extract, extract_text_hours
+from herold_http import read_json_retry, TransientReadError
 
 OUT = Path("herold-zeiten-pruefung.json")
 URL = "https://xsrcdvtavnftwkndcfsr.supabase.co"
@@ -17,8 +18,10 @@ def approved_events():
     query = urllib.parse.urlencode({"select": "event_id,status,event", "status": "eq.approved", "limit": "2000"})
     req = urllib.request.Request(URL + "/rest/v1/herold_decisions?" + query,
         headers={"apikey": KEY, "Authorization": "Bearer " + KEY})
-    with urllib.request.urlopen(req, timeout=25) as response:
-        return json.load(response)
+    rows = read_json_retry(req, label="Supabase approved hours")
+    if not isinstance(rows, list):
+        raise ValueError("Approved-event response is not a list.")
+    return rows
 
 def get_html(url):
     parsed = urllib.parse.urlsplit(url)
@@ -76,8 +79,15 @@ def scan(rows, previous, today=None, fetch=get_html):
 
 def main():
     previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []
-    proposals = scan(approved_events(), previous)
-    OUT.write_text(json.dumps(proposals, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    try:
+        rows = approved_events()
+    except TransientReadError as error:
+        print(f"::warning::{error}; opening-hour review skipped; previous proposals preserved.")
+        return
+    proposals = scan(rows, previous)
+    temporary = OUT.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(proposals, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(OUT)
     print("Pending approved-event hours reviews:", len(proposals))
 
 if __name__ == "__main__":
