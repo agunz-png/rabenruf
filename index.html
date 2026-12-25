@@ -20,7 +20,7 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
+<style data-rabenruf-shell>
 
 *{
 
@@ -966,7 +966,7 @@ h2{font-size:clamp(21px,5.5vw,25px);line-height:1.3;overflow-wrap:break-word;}
 <meta name="apple-mobile-web-app-title" content="Rabenruf">
 
 <!-- Desktop browser theme; installed and small-screen layouts use the original app styles. -->
-<style id="rabenruf-desktop-theme">
+<style id="rabenruf-desktop-theme" data-rabenruf-shell>
 .webNav,.webHero,.webFooter{display:none}
 .webHeaderInner,.webHeaderInner>div{display:contents}
 .no-web-favorites [data-web-page="favorites"],
@@ -1022,7 +1022,7 @@ h2{font-size:clamp(21px,5.5vw,25px);line-height:1.3;overflow-wrap:break-word;}
   .rabenruf-website .webHeaderInner{gap:16px}
 }
 </style>
-<script>
+<script data-rabenruf-shell>
   if (!window.navigator.standalone && !window.Capacitor?.isNativePlatform?.() && !window.webkit?.messageHandlers?.bridge &&
       /^https?:$/.test(window.location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
     document.documentElement.classList.add("rabenruf-website");
@@ -1536,7 +1536,7 @@ h2{font-size:clamp(21px,5.5vw,25px);line-height:1.3;overflow-wrap:break-word;}
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
 
-<script>
+<script data-rabenruf-shell>
 
 /* =========================================
 
@@ -8376,11 +8376,12 @@ async function sendContactMessage(event){
 }
 
 
-/* Installed web-app updates: compare the loaded app shell with a fresh, uncached server copy.
+/* Installed web-app updates: compare only explicitly marked Rabenruf shell blocks with a fresh server copy.
+   Browser-injected scripts and styles must not trigger a version notice.
    Do not replace data or localStorage; only reload after explicit confirmation. */
 (function(){
-  const loadedScripts=[...document.querySelectorAll("script:not([src])")].map(s=>s.textContent||"").join("\n");
-  const loadedStyles=[...document.querySelectorAll("style")].map(s=>s.textContent||"").join("\n");
+  const loadedScripts=[...document.querySelectorAll("script[data-rabenruf-shell]")].map(s=>s.textContent||"").join("\n");
+  const loadedStyles=[...document.querySelectorAll("style[data-rabenruf-shell]")].map(s=>s.textContent||"").join("\n");
   const loadedShell=loadedScripts+"\n"+loadedStyles;
   let checking=false,updateAvailable=false,lastCheck=0;
   function showUpdate(){
@@ -8408,8 +8409,8 @@ async function sendContactMessage(event){
       const html=await response.text();
       if(!/^\s*<!doctype html/i.test(html))return;
       const remote=new DOMParser().parseFromString(html,"text/html");
-      const remoteScripts=[...remote.querySelectorAll("script:not([src])")].map(s=>s.textContent||"").join("\n");
-      const remoteStyles=[...remote.querySelectorAll("style")].map(s=>s.textContent||"").join("\n");
+      const remoteScripts=[...remote.querySelectorAll("script[data-rabenruf-shell]")].map(s=>s.textContent||"").join("\n");
+      const remoteStyles=[...remote.querySelectorAll("style[data-rabenruf-shell]")].map(s=>s.textContent||"").join("\n");
       if(remoteScripts && remoteStyles && remoteScripts+"\n"+remoteStyles!==loadedShell){
         updateAvailable=true;
         showUpdate();
