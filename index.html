@@ -5594,41 +5594,36 @@ function getFavorites(){
 
 function isFavorite(id){
 
-  return getFavorites().includes(id);
+  return getFavorites().includes(canonicalFavoriteId(id));
 
 }
 
+function syncFavoriteButtons(){
+  const favorites=new Set(getFavorites());
+  document.querySelectorAll("[data-favorite-id]").forEach(button=>{
+    const active=favorites.has(canonicalFavoriteId(button.dataset.favoriteId));
+    button.setAttribute("aria-pressed",String(active));
+    button.setAttribute("aria-label",active?"Favorit entfernen":"Als Favorit speichern");
+    button.textContent=button.classList.contains("eventFavoriteAction")
+      ? (active?"❤️ Favorit entfernen":"🤍 Als Favorit speichern")
+      : (active?"❤️":"🤍");
+  });
+}
+
 function toggleFavorite(id){
-
-  let favorites = getFavorites();
-
-  if(favorites.includes(id)){
-
-    favorites =
-
-      favorites.filter(
-
-        item => item !== id
-
-      );
-
+  id=canonicalFavoriteId(id);
+  if(!events.some(event=>event.id===id))return;
+  const favorites=getFavorites();
+  const next=favorites.includes(id)?favorites.filter(item=>item!==id):[...favorites,id];
+  try{
+    localStorage.setItem("rabenrufFavorites",JSON.stringify(next));
+  }catch(error){
+    alert("Der Favorit konnte nicht gespeichert werden. Bitte erlaube den Browser-Speicher.");
+    return;
   }
-
-  else{
-
-    favorites.push(id);
-
-  }
-
-  localStorage.setItem(
-    "rabenrufFavorites",
-
-    JSON.stringify(favorites)
-
-  );
-
-  applyFilters();
-
+  // Update existing cards in place so calendar filters, scroll position and detail stay intact.
+  syncFavoriteButtons();
+  renderFavoriteList();
 }
 
 /* =========================================
@@ -5906,17 +5901,12 @@ function eventCard(event){
 
     <button
 
+      type="button"
       class="heart"
-
-      aria-label="Favorit"
-
-      onclick="
-
-        event.stopPropagation();
-
-        toggleFavorite('${event.id}');
-
-      ">
+      data-favorite-id="${escapeHTML(event.id)}"
+      aria-pressed="${isFavorite(event.id)}"
+      aria-label="${isFavorite(event.id) ? "Favorit entfernen" : "Als Favorit speichern"}"
+      onclick="event.stopPropagation(); toggleFavorite(this.dataset.favoriteId);">
 
       ${isFavorite(event.id) ? "❤️" : "🤍"}
 
@@ -6475,15 +6465,12 @@ function openEvent(id){
 
     <button
 
+      type="button"
       class="btn eventFavoriteAction"
-
-      onclick="
-
-        toggleFavorite('${event.id}');
-
-        openEvent('${event.id}');
-
-      ">
+      data-favorite-id="${escapeHTML(event.id)}"
+      aria-pressed="${isFavorite(event.id)}"
+      aria-label="${isFavorite(event.id) ? "Favorit entfernen" : "Als Favorit speichern"}"
+      onclick="toggleFavorite(this.dataset.favoriteId);">
 
       ${favoriteText}
 
@@ -7226,7 +7213,11 @@ function applyCalendarFilters(){
 function showFavorites(){
   if (document.documentElement.classList.contains("no-web-favorites")) return;
   show("favorites");
+  renderFavoriteList();
+}
 
+function renderFavoriteList(){
+  if (document.documentElement.classList.contains("no-web-favorites")) return;
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
