@@ -63,23 +63,6 @@
     "source_provider": "Mirimor"
   },
   {
-    "id": "eu-source-2feaaa5e8a33df32",
-    "name": "Mittelalter Tage Schloss Lenzburg - Comthurey Alpinum auf der Lenzburg",
-    "type": "Markt",
-    "date": "2027-04-30 bis 2027-05-02",
-    "start": "2027-04-30",
-    "end": "2027-05-02",
-    "country": "Schweiz",
-    "city": "Lenzburg",
-    "postcode": "",
-    "source": "https://www.mirimor.ch/kalender/",
-    "websites": [
-      "https://www.museumaargau.ch/schloss-lenzburg"
-    ],
-    "website": "https://www.museumaargau.ch/schloss-lenzburg",
-    "source_provider": "Mirimor"
-  },
-  {
     "id": "eu-source-22c8979909dca943",
     "name": "Mittelaltermarkt Allmendingen",
     "type": "Markt",
@@ -97,23 +80,6 @@
     "source_provider": "Mirimor"
   },
   {
-    "id": "eu-source-48f116012754233b",
-    "name": "Heerlager Vindonissa",
-    "type": "Markt",
-    "date": "2027-06-05 bis 2027-06-06",
-    "start": "2027-06-05",
-    "end": "2027-06-06",
-    "country": "Schweiz",
-    "city": "Augst",
-    "postcode": "",
-    "source": "https://www.mirimor.ch/kalender/",
-    "websites": [
-      "http://www.museumaargau.ch/legionaerspfad"
-    ],
-    "website": "http://www.museumaargau.ch/legionaerspfad",
-    "source_provider": "Mirimor"
-  },
-  {
     "id": "eu-source-80b44ed8d1470d6d",
     "name": "Fantasy Spektakulum mit Mittelaltermarkt",
     "type": "Markt",
@@ -128,23 +94,6 @@
       "http://www.turnei.ch"
     ],
     "website": "http://www.turnei.ch",
-    "source_provider": "Mirimor"
-  },
-  {
-    "id": "eu-source-78f0546eaad52a1e",
-    "name": "28. Römerfest Augusta Raurica",
-    "type": "Markt",
-    "date": "2027-08-28 bis 2027-08-29",
-    "start": "2027-08-28",
-    "end": "2027-08-29",
-    "country": "Schweiz",
-    "city": "Augst",
-    "postcode": "",
-    "source": "https://www.mirimor.ch/kalender/",
-    "websites": [
-      "http://www.roemerfest.ch"
-    ],
-    "website": "http://www.roemerfest.ch",
     "source_provider": "Mirimor"
   },
   {
@@ -193,23 +142,6 @@
       "source": "https://mittelalter-bremgarten.ch",
       "method": "event-jsonld-or-labelled-day-text"
     }
-  },
-  {
-    "id": "eu-source-b92c0f52c6ff5179",
-    "name": "Habsburger und Römerfest",
-    "type": "Markt",
-    "date": "2027-10-24 bis 2027-10-24",
-    "start": "2027-10-24",
-    "end": "2027-10-24",
-    "country": "Schweiz",
-    "city": "Augst",
-    "postcode": "",
-    "source": "https://www.mirimor.ch/kalender/",
-    "websites": [
-      "http://www.museumaargau.ch/legionaerspfad"
-    ],
-    "website": "http://www.museumaargau.ch/legionaerspfad",
-    "source_provider": "Mirimor"
   },
   {
     "id": "eu-source-2d1eb0f6739c443d",
@@ -477,7 +409,24 @@
       "https://historisches-handwerk.ch"
     ],
     "website": "https://historisches-handwerk.ch",
-    "source_provider": "Mirimor"
+    "source_provider": "Mirimor",
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2028-10-28",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "date": "2028-10-29",
+          "open": "10:00",
+          "close": "17:00"
+        }
+      ],
+      "source": "https://historisches-handwerk.ch",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
   },
   {
     "id": "eu-source-dc38b0e8ceb2c192",
@@ -1872,6 +1821,18 @@
     "country": "Deutschland",
     "city": "Georgenthal",
     "postcode": "99887",
+    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
+  },
+  {
+    "id": "mittelalterkalender-6a7658c8febbe7bd",
+    "name": "Hexen Mittelaltermarkt Blatten bei Naters - Wallis - Schweiz",
+    "type": "Markt",
+    "date": "2027-08-21 bis 2027-08-22",
+    "start": "2027-08-21",
+    "end": "2027-08-22",
+    "country": "Deutschland",
+    "city": "Blatten bei Naters",
+    "postcode": "3914",
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
