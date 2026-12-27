@@ -5712,18 +5712,39 @@ function distanceKm(
 
 // Strukturierte Tageszeiten: [{date:"YYYY-MM-DD",open:"10:00",close:"18:00",source:"https://..."}].
 // Bestehendes Freitextfeld `hours` bleibt unverändert erhalten.
+// A closing time may be 24:00 (midnight) or explicitly on the following day.
+function normalizeDailyTimeRange(open,close,allowOvernight=false){
+  open=String(open||"");close=String(close||"");
+  const valid=t=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t);
+  if(!valid(open)||!(valid(close)||close==="24:00")||open===close)return null;
+  if(close==="00:00")close="24:00";
+  const next=close<open;
+  if(next&&!allowOvernight)return null;
+  return {open,close,...(next?{closeNextDay:true}:{})};
+}
+function parseDailyTimeRange(value){
+  const m=String(value||"").trim().match(/^(\d{2}:\d{2})\s*[–-]\s*(\d{2}:\d{2})$/);
+  return m?normalizeDailyTimeRange(m[1],m[2],true):null;
+}
+function sameDailyTime(a,b){
+  if(!a||!b||a.date!==b.date)return false;
+  const first=normalizeDailyTimeRange(a.open,a.close,a.closeNextDay===true);
+  const second=normalizeDailyTimeRange(b.open,b.close,b.closeNextDay===true);
+  return !!first&&!!second&&first.open===second.open&&first.close===second.close&&!!first.closeNextDay===!!second.closeNextDay;
+}
+function formatDailyClosing(day){return day.close+(day.closeNextDay?" (Folgetag)":"");}
 function eventDailyHours(event){
   if(!Array.isArray(event?.dailyHours)) return [];
   const start=String(event.start||""),end=String(event.end||start);
   const validDate=d=>/^20\d{2}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d+"T12:00:00Z"));
-  const validTime=t=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t);
   const byDate=new Map();
   for(const item of event.dailyHours){
     if(!item||typeof item!=="object") continue;
     const date=String(item.date||""),open=String(item.open||""),close=String(item.close||"");
-    if(!validDate(date)||!validTime(open)||!validTime(close)||close<=open) continue;
+    const range=normalizeDailyTimeRange(open,close,item.closeNextDay===true);
+    if(!validDate(date)||!range) continue;
     if(!validDate(start)||!validDate(end)||date<start||date>end) continue;
-    if(!byDate.has(date)) byDate.set(date,{date,open,close});
+    if(!byDate.has(date)) byDate.set(date,{date,...range});
   }
   return [...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date));
 }
@@ -5731,7 +5752,7 @@ function eventHoursHTML(event){
   const days=eventDailyHours(event);
   if(days.length){
     const format=date=>new Intl.DateTimeFormat("de-CH",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(date+"T12:00:00Z"));
-    return days.map(day=>'<p class="event-day-hours">'+escapeHTML(format(day.date))+': <strong>'+escapeHTML(day.open)+'–'+escapeHTML(day.close)+'</strong></p>').join("");
+    return days.map(day=>'<p class="event-day-hours">'+escapeHTML(format(day.date))+': <strong>'+escapeHTML(day.open)+'–'+escapeHTML(formatDailyClosing(day))+'</strong></p>').join("");
   }
   return event.hours ? '<p>'+escapeHTML(event.hours)+'</p>' : '<p class="muted">Noch keine Öffnungszeiten bekannt</p>';
 }
@@ -7382,10 +7403,11 @@ function heroldZeitSchonGespeichert(fund){
  const city=heroldCityNorm(fund.city||"").replace(/ aargau$/,"");
  return heroldApprovedDuplicateTargets.some(item=>{
   const event=item.event||{};
+  if(fund.event_id&&item.id!==fund.event_id)return false;
   if(heroldCityNorm(event.city||"").replace(/ aargau$/,"")!==city)return false;
   const saved=event.dailyHours;
   return Array.isArray(saved) && days.every(day=>
-   saved.some(entry=>entry.date===day.date && entry.open===day.open && entry.close===day.close)
+   saved.some(entry=>sameDailyTime(entry,day))
   );
  });
 }
@@ -7412,7 +7434,14 @@ async function ladeHeroldZeitFunde(){
   heroldZeitDecisions=new Set((saved?.decisions||[]).filter(row=>row.status==="rejected"||row.status==="approved").map(row=>row.proposal_key));
   heroldZeitFunde=[...approvedHours,...candidateHours.filter(candidate=>
    !approvedHours.some(p=>heroldSameEvent(p,candidate))
-  )].filter(fund=>!heroldZeitDecisions.has(heroldZeitKey(fund)) && !heroldZeitSchonGespeichert(fund));
+  )].map(fund=>{
+   // Remove only already saved identical days for an explicitly linked event.
+   const target=fund.event_id?heroldZeitZiele(fund).find(item=>item.id===fund.event_id):null;
+   const saved=target?.event?.dailyHours;
+   if(!Array.isArray(saved)||!saved.length)return fund;
+   const dailyHours=fund.hoursReview.dailyHours.filter(day=>!saved.some(entry=>sameDailyTime(entry,day)));
+   return {...fund,hoursReview:{...fund.hoursReview,dailyHours}};
+  }).filter(fund=>fund.hoursReview.dailyHours.length&&!heroldZeitDecisions.has(heroldZeitKey(fund)) && !heroldZeitSchonGespeichert(fund));
   heroldZeitFunde.forEach(fund=>{const saved=heroldZeitZuordnungen.get(heroldZeitKey(fund));if(saved)fund.event_id=saved;});
   renderHeroldZeitFunde();
   renderHeroldDashboard();
@@ -7492,7 +7521,7 @@ function renderHeroldZeitFunde(){
   const link=/^https:\/\//i.test(review.source||"")?'<a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(review.source)+'">Originalquelle</a>':"";
   return '<details id="herold-hour-card-'+index+'" data-review-key="'+escapeHTML(heroldZeitKey(fund))+'" class="card herold-compact-card"><summary><h3 class="herold-compact-title">'+escapeHTML(fund.name||"")+'</h3><p class="herold-compact-meta">📅 '+escapeHTML(fund.start||"")+' bis '+escapeHTML(fund.end||fund.start||"")+'<br>📍 '+escapeHTML(fund.city||"")+'</p></summary><div class="herold-compact-body">'+
    review.dailyHours.map((d,i)=>'<label>'+escapeHTML(d.date)+' <input id="hour-review-'+index+'-'+i+'" value="'+escapeHTML(d.open+"–"+d.close)+'"></label>').join("")+
-   '<p>'+link+'</p><p class="muted">Nur nach Prüfung des richtigen Veranstaltungsjahres freigeben.</p>'+
+   '<p>'+link+'</p><p class="muted">Nur nach Prüfung des richtigen Veranstaltungsjahres freigeben. 24:00 = Mitternacht; eine frühere Endzeit liegt am Folgetag.</p>'+
    (unique?'<p>Kalendereintrag: '+escapeHTML(unique.event.name||"")+'</p><button id="herold-hour-approve-'+index+'" onclick="heroldZeitFreigeben('+index+')">✅ Geprüfte Zeiten übernehmen</button>':
    '<p class="muted">Noch keine eindeutige Zuordnung zu einem bestätigten Datenbankeintrag.</p><button type="button" onclick="heroldZeitZielWaehlen('+index+')">🔗 Zuordnen & Bestätigung ermöglichen</button>')+
    '<div class="buttonRow"><button type="button" onclick="heroldZeitVerwerfen('+index+')">'+'❌ Vorschlag verwerfen'+'</button></div></div></details>';
@@ -7507,11 +7536,12 @@ async function heroldZeitFreigeben(index){
  for(let i=0;i<fund.hoursReview.dailyHours.length;i++){
   const day=fund.hoursReview.dailyHours[i];
   const value=byId("hour-review-"+index+"-"+i)?.value.trim()||"";
-  const match=value.match(/^([01]\d|2[0-3]):([0-5]\d)\s*[–-]\s*([01]\d|2[0-3]):([0-5]\d)$/);
-  if(!match)return alert("Ungültige Zeit: "+value);
-  dailyHours.push({date:day.date,open:match[1]+":"+match[2],close:match[3]+":"+match[4]});
+  const range=parseDailyTimeRange(value);
+  if(!range)return alert("Ungültige Zeit: "+value+" (24:00 nur als Endzeit, gleiche Zeiten nicht möglich).");
+  dailyHours.push({date:day.date,...range});
  }
- if(!confirm("Hast du Quelle, Veranstaltungsjahr und alle Tageszeiten überprüft?"))return;
+ const overnight=dailyHours.some(day=>day.closeNextDay||day.close==="24:00");
+ if(!confirm("Hast du Quelle, Veranstaltungsjahr und alle Tageszeiten überprüft?"+(overnight?" Endzeit 24:00 ist Mitternacht; eine frühere Endzeit liegt am Folgetag.":"")))return;
  const button=byId("herold-hour-approve-"+index);
  if(button){button.disabled=true;button.textContent="⏳ Wird gespeichert …";}
  try{
@@ -8262,11 +8292,9 @@ function heroldKorrekturen(index){
   const dailyHours=[];
   if(reviewed){
     for(const input of document.querySelectorAll(".herold-hours-"+index)){
-      const match=input.value.trim().match(/^([01]\d|2[0-3]):([0-5]\d)\s*[–-]\s*([01]\d|2[0-3]):([0-5]\d)$/);
-      if(!match) throw new Error("Ungültige Tageszeit: "+input.value+" (HH:MM–HH:MM)");
-      const open=match[1]+":"+match[2],close=match[3]+":"+match[4];
-      if(open>=close) throw new Error("Endzeit muss nach Beginn liegen.");
-      dailyHours.push({date:input.dataset.date,open,close});
+      const range=parseDailyTimeRange(input.value);
+      if(!range) throw new Error("Ungültige Tageszeit: "+input.value+" (HH:MM–HH:MM)");
+      dailyHours.push({date:input.dataset.date,...range});
     }
   }
 
@@ -8274,7 +8302,7 @@ function heroldKorrekturen(index){
     name:read("name"),type:tags[0]||"Markt",tags,
     start:read("start"),end:read("end"),city:read("city"),country:read("country"),
     venue:read("venue"),address:read("address"),postcode:read("postcode"),organizer:read("organizer"),
-    website:read("website"),flyer:read("flyer"),info:read("info"),hours:read("hours")
+    website:read("website"),flyer:read("flyer"),info:read("info"),hours:read("hours"),...(reviewed?{dailyHours}:{})
   };
 }
 function heroldUebernehmen(index, event){

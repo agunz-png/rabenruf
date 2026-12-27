@@ -13,6 +13,21 @@ from urllib.parse import urlsplit
 
 PATH = "herold-funde.json"
 TIME = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d$")
+
+
+def time_slot(day, opening, closing, allow_overnight=False):
+    """24:00 denotes midnight; an earlier explicitly labelled closing is next day."""
+    if not opening or not closing or not TIME.fullmatch(opening) or not (TIME.fullmatch(closing) or closing == "24:00") or opening == closing:
+        return None
+    if closing == "00:00":
+        closing = "24:00"
+    next_day = closing < opening
+    if next_day and not allow_overnight:
+        return None
+    slot = {"date": day, "open": opening, "close": closing}
+    if next_day:
+        slot["closeNextDay"] = True
+    return slot
 DATE = re.compile(r"^20\d{2}-\d{2}-\d{2}$")
 
 class JsonScripts(HTMLParser):
@@ -75,10 +90,13 @@ def extract(event, html, url):
             if not opening or not closing:
                 continue
             open_time, close_time = opening.group(1), closing.group(1)
-            if not TIME.fullmatch(open_time) or not TIME.fullmatch(close_time) or open_time >= close_time:
-                continue
             day = starts[:10]
-            slot = {"date": day, "open": open_time, "close": close_time}
+            # Same-date JSON-LD must not imply an overnight interval from reversed timestamps.
+            if close_time == "00:00" and open_time != "00:00":
+                continue
+            slot = time_slot(day, open_time, close_time)
+            if not slot:
+                continue
             if day in found and found[day] != slot:
                 conflicts.add(day)
             else:
@@ -96,16 +114,16 @@ DAY_LABEL = re.compile(
     re.IGNORECASE,
 )
 RANGE = re.compile(
-    r"(?<!\d)(?P<open>(?:[01]?\d|2[0-3])(?:[:.]\d{2})?)\s*(?:uhr)?\s*"
-    r"(?:-|–|—|bis)\s*(?P<close>(?:[01]?\d|2[0-3])(?:[:.]\d{2})?)\s*(?:uhr)?",
+    r"(?<![\d:.])(?P<open>(?:[01]?\d|2[0-3])(?:[:.]\d{2})?)(?![\d:.])\s*(?:uhr)?\s*"
+    r"(?:-|–|—|bis)\s*(?P<close>(?:[01]?\d|2[0-4])(?:[:.]\d{2})?)(?![\d:.])\s*(?:uhr)?",
     re.IGNORECASE,
 )
 
-def clock(raw):
+def clock(raw, closing=False):
     parts = re.split(r"[:.]", raw)
     hour = int(parts[0])
     minute = int(parts[1]) if len(parts) > 1 else 0
-    if hour > 23 or minute > 59:
+    if hour > 23 and not (closing and hour == 24 and minute == 0) or minute > 59:
         return None
     return f"{hour:02d}:{minute:02d}"
 
@@ -137,8 +155,8 @@ def extract_text_hours(event, html):
             time_match = RANGE.search(after[:65])
             if not time_match or time_match.start() > 24:
                 continue
-            opening, closing = clock(time_match.group("open")), clock(time_match.group("close"))
-            if not opening or not closing or opening >= closing:
+            opening, closing = clock(time_match.group("open")), clock(time_match.group("close"), closing=True)
+            if not opening or not closing:
                 continue
             explicit = day_match.group("date")
             day = None
@@ -158,7 +176,9 @@ def extract_text_hours(event, html):
                 day = possible[0]
             if not start <= day <= end:
                 continue
-            slot = {"date": day.isoformat(), "open": opening, "close": closing}
+            slot = time_slot(day.isoformat(), opening, closing, allow_overnight=True)
+            if not slot:
+                continue
             if day.isoformat() in matches and matches[day.isoformat()] != slot:
                 conflict.add(day.isoformat())
             else:

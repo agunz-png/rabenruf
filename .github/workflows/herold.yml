@@ -23,6 +23,7 @@ on:
       - test_herold_http.py
       - test_herold_absagen.py
       - test_herold_zeiten_bestaetigt.py
+      - test_herold_zeiten_midnight.py
       - .github/workflows/herold.yml
 
   schedule:
@@ -466,7 +467,7 @@ jobs:
       - name: Schutztests für Öffnungszeiten und Absagen
         run: |
           python3 -m py_compile herold_zeiten.py herold_zeiten_bestaetigt.py herold_absagen.py herold_http.py
-          python3 -m unittest -v test_herold_http.py test_herold_zeiten_bestaetigt.py test_herold_absagen.py
+          python3 -m unittest -v test_herold_http.py test_herold_zeiten_bestaetigt.py test_herold_absagen.py test_herold_zeiten_midnight.py
 
       - name: Bestätigte Veranstaltungen auf neue Öffnungszeiten prüfen
         id: opening_hours_review

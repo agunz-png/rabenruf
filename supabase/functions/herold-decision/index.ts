@@ -79,6 +79,16 @@ const flags: Record<string, string> = {
   Kroatien:"🇭🇷", Ukraine:"🇺🇦", Georgien:"🇬🇪", Zypern:"🇨🇾",
 };
 
+function normalizeDailyRange(open: string, close: string, nextDay: boolean) {
+  const valid = (t: string) => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t);
+  if (!valid(open) || !(valid(close) || close === "24:00") || open === close) return null;
+  if (close === "00:00") close = "24:00";
+  const overnight = close < open;
+  if (overnight && !nextDay) return null;
+  if (!overnight && nextDay) return null;
+  return { open, close, ...(overnight ? { closeNextDay: true } : {}) };
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return reply({ error: "Methode nicht erlaubt." }, 405);
@@ -289,14 +299,13 @@ Deno.serve(async (req: Request) => {
             const day = String(item?.date || "");
             const open = String(item?.open || "");
             const close = String(item?.close || "");
+            const range = normalizeDailyRange(open, close, item?.closeNextDay === true);
             if (!/^20\d{2}-\d{2}-\d{2}$/.test(day) ||
-                !/^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(open) ||
-                !/^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(close) ||
-                day < start || day > end || open >= close || seen.has(day)) {
+                !range || day < start || day > end || seen.has(day)) {
               throw new Error("Ungültige oder doppelte Tageszeit.");
             }
             seen.add(day);
-            return { date: day, open, close };
+            return { date: day, ...range };
           });
         })(),
         flyer: readOverride("flyer", fund.flyer, 1000),

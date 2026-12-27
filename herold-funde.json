@@ -921,13 +921,18 @@
       "status": "pending",
       "dailyHours": [
         {
+          "date": "2027-09-04",
+          "open": "11:00",
+          "close": "24:00"
+        },
+        {
           "date": "2027-09-05",
           "open": "11:00",
           "close": "19:00"
         }
       ],
       "source": "https://www.spectaculum.de/termine/luhmuehlen/",
-      "method": "event-jsonld-or-labelled-day-text"
+      "method": "verified-official-date-and-labelled-day-text"
     }
   },
   {
