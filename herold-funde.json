@@ -766,6 +766,25 @@
     "lng": 7.1005455
   },
   {
+    "id": "eu-source-2a2bfe6529e8aa0b",
+    "name": "Mittelaltermarkt Gartenschau Kaiserslautern",
+    "type": "Markt",
+    "date": "2027-05-01 bis 2027-05-02",
+    "start": "2027-05-01",
+    "end": "2027-05-02",
+    "country": "Deutschland",
+    "city": "Kaiserslautern",
+    "postcode": "67659",
+    "source": "https://fyndling.de/e/683c3f76f20618c8",
+    "venue": "Gartenschau, Lauterstraße 51",
+    "website": "https://historischefeste.de/",
+    "websites": [
+      "https://historischefeste.de/"
+    ],
+    "lat": 49.4471351,
+    "lng": 7.7514645
+  },
+  {
     "id": "eu-source-fcebbe5a873c7142",
     "name": "Mittelalter- LARP- und Reenactment Flohmarkt",
     "type": "Markt",
@@ -897,6 +916,7 @@
     ],
     "lat": 53.2189179,
     "lng": 10.191937,
+    "event_id": "mittelalterkalender-71ce79ad183792fa",
     "hoursReview": {
       "status": "pending",
       "dailyHours": [
@@ -907,9 +927,8 @@
         }
       ],
       "source": "https://www.spectaculum.de/termine/luhmuehlen/",
-      "method": "verified-official-date-and-labelled-day-text"
-    },
-    "event_id": "mittelalterkalender-71ce79ad183792fa"
+      "method": "event-jsonld-or-labelled-day-text"
+    }
   },
   {
     "id": "eu-source-b91a1c65f353e50a",
@@ -966,6 +985,22 @@
     ],
     "lat": 50.951389,
     "lng": -4.143106
+  },
+  {
+    "id": "eu-source-cc74906d220bbbc1",
+    "name": "Historisches Metfest an der Bettinger Mühle",
+    "type": "Markt",
+    "date": "2027-03-06 bis 2027-03-07",
+    "start": "2027-03-06",
+    "end": "2027-03-07",
+    "country": "Deutschland",
+    "city": "Schmelz",
+    "postcode": "66839",
+    "source": "https://fyndling.de/e/895700e4318815e5",
+    "venue": "Hüttersdorfer Straße 29",
+    "info": "Gaukelei und Feuershow mit TimeLena, dazu Musik, Tanz, Handwerk, Händler sowie Speis und Trank.",
+    "lat": 49.4469818,
+    "lng": 6.8387055
   },
   {
     "id": "eu-source-26894782c94492a2",
@@ -1112,6 +1147,22 @@
     "lng": 8.6802923
   },
   {
+    "id": "eu-source-39b6067b6e2f5bd7",
+    "name": "Mandelbachtaler Mittelaltermarkt",
+    "type": "Markt",
+    "date": "2027-07-09 bis 2027-07-11",
+    "start": "2027-07-09",
+    "end": "2027-07-11",
+    "country": "Deutschland",
+    "city": "Ommersheim",
+    "postcode": "66399",
+    "source": "https://fyndling.de/e/78de68ea1005597a",
+    "venue": "Ommersheimer Weiher",
+    "info": "Motto: **Im Schatten der schwarzen Segel** Musik mit Katerfahrt und Tortuga, dazu große Lagerstadt, Handwerk, Tanz, Gaukelei, Feuershow sowie Speis und Trank.",
+    "lat": 49.2196499,
+    "lng": 7.1585036
+  },
+  {
     "id": "eu-source-e7c67e77e6fe12d0",
     "name": "Les Médiévales de St-Ursanne - 30 Jahre Jubiläum",
     "type": "Markt",
@@ -1220,19 +1271,20 @@
     "lng": 11.3235477
   },
   {
-    "id": "eu-source-0028cfb4c1f208f8",
-    "name": "5. Metfest",
+    "id": "eu-source-4e2f51ed1f86ad7d",
+    "name": "Mittelaltermarkt Mosbach",
     "type": "Markt",
-    "date": "2027-03-06 bis 2027-03-07",
-    "start": "2027-03-06",
-    "end": "2027-03-07",
+    "date": "2027-11-06 bis 2027-11-07",
+    "start": "2027-11-06",
+    "end": "2027-11-07",
     "country": "Deutschland",
-    "city": "Schmelz",
-    "postcode": "66839",
-    "source": "https://fyndling.de/e/895700e4318815e5",
-    "venue": "Hüttersdorfer Straße 29",
-    "lat": 49.4469818,
-    "lng": 6.8387055
+    "city": "Mosbach",
+    "postcode": "74821",
+    "source": "https://fyndling.de/e/8b9c2baa498f8a70",
+    "venue": "Altstadt",
+    "info": "Mittelalterliche Musik und Tanz, Gaukelei, große Feuershow, Karussell, Handel und Handwerk sowie Speis und Trank.",
+    "lat": 49.3911379,
+    "lng": 9.1268929
   },
   {
     "id": "eu-source-09c3f69011000e43",
@@ -1248,21 +1300,6 @@
     "venue": "Campingplatz Falkensteinsee",
     "lat": 53.0487168,
     "lng": 8.53521
-  },
-  {
-    "id": "eu-source-c82e6301a7be2912",
-    "name": "Mittelaltermark",
-    "type": "Markt",
-    "date": "2027-07-09 bis 2027-07-11",
-    "start": "2027-07-09",
-    "end": "2027-07-11",
-    "country": "Deutschland",
-    "city": "Ommersheim",
-    "postcode": "66399",
-    "source": "https://fyndling.de/e/78de68ea1005597a",
-    "venue": "Ommersheimer Weiher",
-    "lat": 49.2196499,
-    "lng": 7.1585036
   },
   {
     "id": "eu-source-1cc54c004ef71e30",
