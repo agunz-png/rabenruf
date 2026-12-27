@@ -887,13 +887,13 @@
     "start": "2027-09-04",
     "end": "2027-09-05",
     "country": "Deutschland",
-    "city": "Luhmühlen",
+    "city": "Salzhausen-Luhmühlen",
     "postcode": "21376",
     "source": "https://fyndling.de/e/2d47c859614666ed",
     "venue": "Turnierplatz",
-    "website": "https://www.spectaculum.de/termine/rastede/",
+    "website": "https://www.spectaculum.de/termine/luhmuehlen/",
     "websites": [
-      "https://www.spectaculum.de/termine/rastede/"
+      "https://www.spectaculum.de/termine/luhmuehlen/"
     ],
     "lat": 53.2189179,
     "lng": 10.191937,
@@ -906,9 +906,10 @@
           "close": "19:00"
         }
       ],
-      "source": "https://www.spectaculum.de/termine/rastede/",
-      "method": "event-jsonld-or-labelled-day-text"
-    }
+      "source": "https://www.spectaculum.de/termine/luhmuehlen/",
+      "method": "verified-official-date-and-labelled-day-text"
+    },
+    "event_id": "mittelalterkalender-71ce79ad183792fa"
   },
   {
     "id": "eu-source-b91a1c65f353e50a",

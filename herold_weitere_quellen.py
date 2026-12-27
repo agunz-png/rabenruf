@@ -865,6 +865,25 @@ def deduplicate_events(events):
     return kept, removed
 
 
+# Verified source alias for the 2027 Luhmühlen MPS, not Rastede.
+# Scope to this stable source ID and edition; other places/dates are untouched.
+def correct_verified_luhmuehlen(item):
+    if (item.get("id") == "eu-source-93cdf1f5685d22e6"
+            and item.get("country") == "Deutschland"
+            and item.get("city") == "Luhmühlen"
+            and item.get("start") == "2027-09-04"
+            and item.get("end") == "2027-09-05"
+            and item.get("source") == "https://fyndling.de/e/2d47c859614666ed"):
+        item = dict(item)
+        url = "https://www.spectaculum.de/termine/luhmuehlen/"
+        item.update(city="Salzhausen-Luhmühlen", website=url, websites=[url],
+                    event_id="mittelalterkalender-71ce79ad183792fa")
+        # Never reuse opening times from the incorrect source.
+        if (item.get("hoursReview") or {}).get("source") != url:
+            item.pop("hoursReview", None)
+    return item
+
+
 def main():
     try:
         with open("herold-funde.json", "r", encoding="utf-8") as handle:
@@ -890,7 +909,8 @@ def main():
 
     # Mirimor is the preferred calendar for Swiss findings. Other sources
     # remain active for European events outside Mirimor's coverage.
-    scraped = scrape_mirimor() + scrape_vehi() + scrape_fyndling()
+    scraped = [correct_verified_luhmuehlen(item) for item in
+               scrape_mirimor() + scrape_vehi() + scrape_fyndling()]
     fresh = [
         candidate for candidate in scraped
         if (candidate.get("end") or candidate.get("start") or "9999-12-31")
