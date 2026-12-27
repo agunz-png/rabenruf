@@ -134,6 +134,16 @@
       "status": "pending",
       "dailyHours": [
         {
+          "date": "2027-10-22",
+          "open": "16:00",
+          "close": "20:00"
+        },
+        {
+          "date": "2027-10-23",
+          "open": "10:00",
+          "close": "20:00"
+        },
+        {
           "date": "2027-10-24",
           "open": "10:00",
           "close": "17:00"
@@ -385,6 +395,16 @@
       "status": "pending",
       "dailyHours": [
         {
+          "date": "2028-10-27",
+          "open": "16:00",
+          "close": "20:00"
+        },
+        {
+          "date": "2028-10-28",
+          "open": "10:00",
+          "close": "20:00"
+        },
+        {
           "date": "2028-10-29",
           "open": "10:00",
           "close": "17:00"
@@ -409,24 +429,7 @@
       "https://historisches-handwerk.ch"
     ],
     "website": "https://historisches-handwerk.ch",
-    "source_provider": "Mirimor",
-    "hoursReview": {
-      "status": "pending",
-      "dailyHours": [
-        {
-          "date": "2028-10-28",
-          "open": "10:00",
-          "close": "18:00"
-        },
-        {
-          "date": "2028-10-29",
-          "open": "10:00",
-          "close": "17:00"
-        }
-      ],
-      "source": "https://historisches-handwerk.ch",
-      "method": "event-jsonld-or-labelled-day-text"
-    }
+    "source_provider": "Mirimor"
   },
   {
     "id": "eu-source-dc38b0e8ceb2c192",
@@ -932,7 +935,7 @@
         }
       ],
       "source": "https://www.spectaculum.de/termine/luhmuehlen/",
-      "method": "verified-official-date-and-labelled-day-text"
+      "method": "event-jsonld-or-labelled-day-text"
     }
   },
   {
