@@ -995,22 +995,6 @@
     "lng": -4.143106
   },
   {
-    "id": "eu-source-cc74906d220bbbc1",
-    "name": "Historisches Metfest an der Bettinger Mühle",
-    "type": "Markt",
-    "date": "2027-03-06 bis 2027-03-07",
-    "start": "2027-03-06",
-    "end": "2027-03-07",
-    "country": "Deutschland",
-    "city": "Schmelz",
-    "postcode": "66839",
-    "source": "https://fyndling.de/e/895700e4318815e5",
-    "venue": "Hüttersdorfer Straße 29",
-    "info": "Gaukelei und Feuershow mit TimeLena, dazu Musik, Tanz, Handwerk, Händler sowie Speis und Trank.",
-    "lat": 49.4469818,
-    "lng": 6.8387055
-  },
-  {
     "id": "eu-source-26894782c94492a2",
     "name": "18. Leipziger Umschlag",
     "type": "Markt",
