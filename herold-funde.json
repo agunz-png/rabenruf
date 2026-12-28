@@ -63,6 +63,23 @@
     "source_provider": "Mirimor"
   },
   {
+    "id": "eu-source-d830b01a456a20a9",
+    "name": "Walpurgis Mittelalterspektakel",
+    "type": "Markt",
+    "date": "2027-04-23 bis 2027-04-25",
+    "start": "2027-04-23",
+    "end": "2027-04-25",
+    "country": "Schweiz",
+    "city": "Wattwil",
+    "postcode": "",
+    "source": "https://www.mirimor.ch/kalender/",
+    "websites": [
+      "http://www.turnei.ch"
+    ],
+    "website": "http://www.turnei.ch",
+    "source_provider": "Mirimor"
+  },
+  {
     "id": "eu-source-22c8979909dca943",
     "name": "Mittelaltermarkt Allmendingen",
     "type": "Markt",
