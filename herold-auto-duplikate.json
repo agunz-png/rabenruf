@@ -119,6 +119,13 @@
     "end": "2026-12-06"
   },
   {
+    "candidate_id": "eu-source-6efbe332b9d4b585",
+    "approved_event_id": "mittelalterkalender-7ca9f5cf53a7209c",
+    "name": "Mittelalter trifft Endzeit",
+    "start": "2027-10-15",
+    "end": "2027-10-17"
+  },
+  {
     "candidate_id": "eu-source-6fe28f10d8d98446",
     "approved_event_id": "mittelalterkalender-c7dc04016d61bc87",
     "name": "Mittelalterlicher Weihnachtsmarkt",
@@ -140,6 +147,13 @@
     "end": "2026-12-06"
   },
   {
+    "candidate_id": "eu-source-87c469d18849d881",
+    "approved_event_id": "mittelalterkalender-265e50c06125ad87",
+    "name": "Gaudium Schloss Horst",
+    "start": "2027-05-27",
+    "end": "2027-05-30"
+  },
+  {
     "candidate_id": "eu-source-884198d0aec20093",
     "approved_event_id": "mittelalterkalender-1fac8e0bada79893",
     "name": "Historischer Weihnachtsmarkt auf dem Naschmarkt",
@@ -152,6 +166,13 @@
     "name": "Gaudium Schloss Horst*",
     "start": "2027-05-27",
     "end": "2027-05-30"
+  },
+  {
+    "candidate_id": "eu-source-95be009dcdbc9ac0",
+    "approved_event_id": "mittelalterkalender-7be8854a1b813689",
+    "name": "5. Mittelalterfest in Ebeleben",
+    "start": "2027-07-10",
+    "end": "2027-07-11"
   },
   {
     "candidate_id": "eu-source-98b150ccccffb461",

@@ -691,6 +691,25 @@
     "lng": 9.0922768
   },
   {
+    "id": "eu-source-79834240539ad9cc",
+    "name": "Mittelaltermarkt",
+    "type": "Markt",
+    "date": "2027-03-27 bis 2027-03-29",
+    "start": "2027-03-27",
+    "end": "2027-03-29",
+    "country": "Deutschland",
+    "city": "Kaiserslautern",
+    "postcode": "67661",
+    "source": "https://fyndling.de/e/1d25fbffb1581d1a",
+    "venue": "Am Gelterswoog 5",
+    "website": "https://gelterswoog-kl.de/",
+    "websites": [
+      "https://gelterswoog-kl.de/"
+    ],
+    "lat": 49.4039411,
+    "lng": 7.7314732
+  },
+  {
     "id": "eu-source-f2621056e7eb91df",
     "name": "Landgrafentage",
     "type": "Markt",
@@ -1296,6 +1315,417 @@
     "lng": 9.1268929
   },
   {
+    "id": "eu-source-d6ac208bc16dfc3c",
+    "name": "Mittelalter-Spektakel zu Bietigheim",
+    "type": "Markt",
+    "date": "2027-02-26 bis 2027-02-28",
+    "start": "2027-02-26",
+    "end": "2027-02-28",
+    "country": "Deutschland",
+    "city": "Bietigheim",
+    "postcode": "",
+    "source": "https://fyndling.de/e/3fb16412226f2202",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 48.9126152,
+    "lng": 8.2539859
+  },
+  {
+    "id": "eu-source-b074450c07fe0f32",
+    "name": "LARPcon",
+    "type": "Markt",
+    "date": "2027-03-13 bis 2027-03-13",
+    "start": "2027-03-13",
+    "end": "2027-03-13",
+    "country": "Deutschland",
+    "city": "Kassel",
+    "postcode": "",
+    "source": "https://fyndling.de/e/002bbe8a69440c08",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.3157833,
+    "lng": 9.4978479
+  },
+  {
+    "id": "eu-source-bc56798b95aa6a7b",
+    "name": "Historischer Ostermarkt Burg",
+    "type": "Markt",
+    "date": "2027-03-13 bis 2027-03-14",
+    "start": "2027-03-13",
+    "end": "2027-03-14",
+    "country": "Deutschland",
+    "city": "Ronneburg",
+    "postcode": "",
+    "source": "https://fyndling.de/e/290fe06822616ae1",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 50.8630523,
+    "lng": 12.1809073
+  },
+  {
+    "id": "eu-source-588faf267b88498c",
+    "name": "Ritterturnier und Mittelaltermarkt Kloster Altzella",
+    "type": "Markt",
+    "date": "2027-03-20 bis 2027-03-21",
+    "start": "2027-03-20",
+    "end": "2027-03-21",
+    "country": "Deutschland",
+    "city": "Nossen",
+    "postcode": "",
+    "source": "https://fyndling.de/e/7e765a521935f65f",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.0995899,
+    "lng": 13.304265
+  },
+  {
+    "id": "eu-source-70f5ac29feb0c25a",
+    "name": "Historischer Martinsmarkt",
+    "type": "Markt",
+    "date": "2027-03-26 bis 2027-11-14",
+    "start": "2027-03-26",
+    "end": "2027-11-14",
+    "country": "Deutschland",
+    "city": "Saarlouis",
+    "postcode": "66740",
+    "source": "https://fyndling.de/e/9d27936ce1d558af",
+    "venue": "Ravelingelände",
+    "lat": 49.3112032,
+    "lng": 6.7475362
+  },
+  {
+    "id": "eu-source-2de0c35214da5e42",
+    "name": "Oster-Ritterfest Zitadelle Spandau",
+    "type": "Markt",
+    "date": "2027-03-27 bis 2027-03-29",
+    "start": "2027-03-27",
+    "end": "2027-03-29",
+    "country": "Deutschland",
+    "city": "Berlin",
+    "postcode": "",
+    "source": "https://fyndling.de/e/18f8ade504f47edf",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 52.5173885,
+    "lng": 13.3951309
+  },
+  {
+    "id": "eu-source-d84b3e411bd2c8c6",
+    "name": "Oster- Ritterturnier",
+    "type": "Markt",
+    "date": "2027-03-27 bis 2027-03-29",
+    "start": "2027-03-27",
+    "end": "2027-03-29",
+    "country": "Deutschland",
+    "city": "Schloss Lembeck",
+    "postcode": "",
+    "source": "https://fyndling.de/e/3886a23b4a31d3db",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.7432969,
+    "lng": 6.9994957
+  },
+  {
+    "id": "eu-source-a5db4a77acef15c5",
+    "name": "Mittelaltermarkt Schkopau",
+    "type": "Markt",
+    "date": "2027-04-03 bis 2027-04-04",
+    "start": "2027-04-03",
+    "end": "2027-04-04",
+    "country": "Deutschland",
+    "city": "schkopau",
+    "postcode": "",
+    "source": "https://fyndling.de/e/f62d3eb663330fed",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.3902906,
+    "lng": 11.9854347
+  },
+  {
+    "id": "eu-source-81032916dc526b0d",
+    "name": "Turnierspiele Schloss Weissenstein",
+    "type": "Markt",
+    "date": "2027-04-10 bis 2027-04-11",
+    "start": "2027-04-10",
+    "end": "2027-04-11",
+    "country": "Deutschland",
+    "city": "Pommersfelden",
+    "postcode": "",
+    "source": "https://fyndling.de/e/b652be4b26390681",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 49.7672835,
+    "lng": 10.8179673
+  },
+  {
+    "id": "eu-source-5e215f4355bedf93",
+    "name": "Mittelaltermarkt Giessen Kloster Schiffenberg",
+    "type": "Markt",
+    "date": "2027-04-10 bis 2027-04-11",
+    "start": "2027-04-10",
+    "end": "2027-04-11",
+    "country": "Deutschland",
+    "city": "Gießen",
+    "postcode": "",
+    "source": "https://fyndling.de/e/b7dc6af88333831b",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 50.5808795,
+    "lng": 8.6938161
+  },
+  {
+    "id": "eu-source-adbe6ab051c9c1c3",
+    "name": "Mittelalterfest Braunschweig",
+    "type": "Markt",
+    "date": "2027-04-10 bis 2027-04-11",
+    "start": "2027-04-10",
+    "end": "2027-04-11",
+    "country": "Deutschland",
+    "city": "Braunschweig",
+    "postcode": "",
+    "source": "https://fyndling.de/e/cb3367b856df4738",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 52.2646577,
+    "lng": 10.5236066
+  },
+  {
+    "id": "eu-source-bceb9d91a53d173e",
+    "name": "Phantastischer Maimarkt/Walpurgisnacht Burg",
+    "type": "Markt",
+    "date": "2027-04-30 bis 2027-05-02",
+    "start": "2027-04-30",
+    "end": "2027-05-02",
+    "country": "Deutschland",
+    "city": "Ronneburg",
+    "postcode": "",
+    "source": "https://fyndling.de/e/ad3314b74cbc24f8",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 50.8630523,
+    "lng": 12.1809073
+  },
+  {
+    "id": "eu-source-b72df5d2c8879cb8",
+    "name": "Mittelalterspektakel zu Schloss Guteneck",
+    "type": "Markt",
+    "date": "2027-04-30 bis 2027-05-02",
+    "start": "2027-04-30",
+    "end": "2027-05-02",
+    "country": "Deutschland",
+    "city": "Amberg",
+    "postcode": "",
+    "source": "https://fyndling.de/e/e7fbdd81291d6b10",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 49.4543662,
+    "lng": 11.8474021
+  },
+  {
+    "id": "eu-source-915d4f5a23aae6ed",
+    "name": "Elfia Vorden",
+    "type": "Markt",
+    "date": "2027-05-01 bis 2027-05-02",
+    "start": "2027-05-01",
+    "end": "2027-05-02",
+    "country": "Niederlande",
+    "city": "Utrecht",
+    "postcode": "",
+    "source": "https://fyndling.de/e/c21e4760de6d764f",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 52.0907006,
+    "lng": 5.1215634
+  },
+  {
+    "id": "eu-source-1bd4df067804ff0c",
+    "name": "Mittelalterspektakel Sandizell",
+    "type": "Markt",
+    "date": "2027-05-06 bis 2027-05-09",
+    "start": "2027-05-06",
+    "end": "2027-05-09",
+    "country": "Deutschland",
+    "city": "Sandizell",
+    "postcode": "",
+    "source": "https://fyndling.de/e/35d1551cb1a40fd4",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 48.5835737,
+    "lng": 11.1778139
+  },
+  {
+    "id": "eu-source-4cd630b72d47c68f",
+    "name": "Freienfelser Ritterspiele",
+    "type": "Markt",
+    "date": "2027-05-06 bis 2027-05-09",
+    "start": "2027-05-06",
+    "end": "2027-05-09",
+    "country": "Deutschland",
+    "city": "Weinbach-Freienfels",
+    "postcode": "",
+    "source": "https://fyndling.de/e/56e00cf0e20fb530",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 50.456071,
+    "lng": 8.2930903
+  },
+  {
+    "id": "eu-source-f0158f016448b985",
+    "name": "MPS Rastede",
+    "type": "Markt",
+    "date": "2027-05-06 bis 2027-05-09",
+    "start": "2027-05-06",
+    "end": "2027-05-09",
+    "country": "Deutschland",
+    "city": "Rastede",
+    "postcode": "",
+    "source": "https://fyndling.de/e/f6b0574c8db67bbb",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 53.2467081,
+    "lng": 8.201904
+  },
+  {
+    "id": "eu-source-3133e38bdfbed63d",
+    "name": "WGT im Heidnisches Dorf",
+    "type": "Markt",
+    "date": "2027-05-14 bis 2027-05-17",
+    "start": "2027-05-14",
+    "end": "2027-05-17",
+    "country": "Deutschland",
+    "city": "Leipzig",
+    "postcode": "",
+    "source": "https://fyndling.de/e/03642c475e8508a2",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.3406321,
+    "lng": 12.3747329
+  },
+  {
+    "id": "eu-source-b589725221152eeb",
+    "name": "Pfingst Ritter Spiele Trebsen ()",
+    "type": "Markt",
+    "date": "2027-05-15 bis 2027-05-17",
+    "start": "2027-05-15",
+    "end": "2027-05-17",
+    "country": "Deutschland",
+    "city": "Trebsen",
+    "postcode": "",
+    "source": "https://fyndling.de/e/0e034db4795e7728",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.2894732,
+    "lng": 12.7517578
+  },
+  {
+    "id": "eu-source-c974bf216ed28693",
+    "name": "Tolkien Tage",
+    "type": "Markt",
+    "date": "2027-05-20 bis 2027-05-23",
+    "start": "2027-05-20",
+    "end": "2027-05-23",
+    "country": "Deutschland",
+    "city": "Geldern",
+    "postcode": "",
+    "source": "https://fyndling.de/e/4b72411973e242a9",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.5169736,
+    "lng": 6.3228189
+  },
+  {
+    "id": "eu-source-b92147b3887dd5d1",
+    "name": "Anno 1280 Rittergut Kruse zu Gütersloh",
+    "type": "Markt",
+    "date": "2027-05-27 bis 2027-05-30",
+    "start": "2027-05-27",
+    "end": "2027-05-30",
+    "country": "Deutschland",
+    "city": "Gütersloh",
+    "postcode": "",
+    "source": "https://fyndling.de/e/c8dbe08ef998d2bb",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.9166621,
+    "lng": 8.4043282
+  },
+  {
+    "id": "eu-source-474281da8566b25c",
+    "name": "Ortenburger Ritterspiele",
+    "type": "Markt",
+    "date": "2027-05-27 bis 2027-05-30",
+    "start": "2027-05-27",
+    "end": "2027-05-30",
+    "country": "Deutschland",
+    "city": "Ortenburg",
+    "postcode": "",
+    "source": "https://fyndling.de/e/d2513a1af0ee17c4",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 48.5467319,
+    "lng": 13.2262574
+  },
+  {
+    "id": "eu-source-0aec895e3dffa604",
+    "name": "MAF",
+    "type": "Markt",
+    "date": "2027-05-28 bis 2027-05-30",
+    "start": "2027-05-28",
+    "end": "2027-05-30",
+    "country": "Deutschland",
+    "city": "Dresden",
+    "postcode": "",
+    "source": "https://fyndling.de/e/2ccb9449294001ed",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.0493286,
+    "lng": 13.7381437
+  },
+  {
     "id": "eu-source-09c3f69011000e43",
     "name": "Mittelalterdorf Falkensteinsee",
     "type": "Markt",
@@ -1311,6 +1741,497 @@
     "lng": 8.53521
   },
   {
+    "id": "eu-source-7b3e80481ee52ab6",
+    "name": "Burgfest Neustadt-Glewe",
+    "type": "Markt",
+    "date": "2027-06-04 bis 2027-06-06",
+    "start": "2027-06-04",
+    "end": "2027-06-06",
+    "country": "Deutschland",
+    "city": "Neustadt-Glewe",
+    "postcode": "",
+    "source": "https://fyndling.de/e/fd9c9f1bd5284a21",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 53.393252,
+    "lng": 11.5753248
+  },
+  {
+    "id": "eu-source-0825b7c2c79ac8ca",
+    "name": "Sternenklang Festival",
+    "type": "Markt",
+    "date": "2027-06-10 bis 2027-06-12",
+    "start": "2027-06-10",
+    "end": "2027-06-12",
+    "country": "Deutschland",
+    "city": "Kranichfeld",
+    "postcode": "",
+    "source": "https://fyndling.de/e/8a01e0faaf753af5",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 50.8526515,
+    "lng": 11.1998899
+  },
+  {
+    "id": "eu-source-2ddac7fb077e8b4f",
+    "name": "Luthers Hochzeit",
+    "type": "Markt",
+    "date": "2027-06-11 bis 2027-06-13",
+    "start": "2027-06-11",
+    "end": "2027-06-13",
+    "country": "Deutschland",
+    "city": "Wittenberg",
+    "postcode": "",
+    "source": "https://fyndling.de/e/65088bf8bba26507",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.8666527,
+    "lng": 12.646761
+  },
+  {
+    "id": "eu-source-a80e2b7523958132",
+    "name": "Horber Ritterspiele",
+    "type": "Markt",
+    "date": "2027-06-18 bis 2027-06-20",
+    "start": "2027-06-18",
+    "end": "2027-06-20",
+    "country": "Deutschland",
+    "city": "Horb",
+    "postcode": "",
+    "source": "https://fyndling.de/e/b34c87efe5fd95e7",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 48.4447943,
+    "lng": 8.6914794
+  },
+  {
+    "id": "eu-source-0acc9a83763fba73",
+    "name": "Plattenburgspektakel",
+    "type": "Markt",
+    "date": "2027-06-19 bis 2027-06-20",
+    "start": "2027-06-19",
+    "end": "2027-06-20",
+    "country": "Deutschland",
+    "city": "Perleberg",
+    "postcode": "",
+    "source": "https://fyndling.de/e/321e11eeb3c68635",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 53.075548,
+    "lng": 11.8212016
+  },
+  {
+    "id": "eu-source-90ff5c6c225b884b",
+    "name": "Peter-und-Paul Fest",
+    "type": "Markt",
+    "date": "2027-07-02 bis 2027-07-05",
+    "start": "2027-07-02",
+    "end": "2027-07-05",
+    "country": "Deutschland",
+    "city": "Bretten",
+    "postcode": "",
+    "source": "https://fyndling.de/e/17c8ce0512f3f32c",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 49.0366265,
+    "lng": 8.7068077
+  },
+  {
+    "id": "eu-source-0c2dd2604d2c6e2b",
+    "name": "Burgfest Burghausen",
+    "type": "Markt",
+    "date": "2027-07-09 bis 2027-07-11",
+    "start": "2027-07-09",
+    "end": "2027-07-11",
+    "country": "Deutschland",
+    "city": "Burghausen",
+    "postcode": "",
+    "source": "https://fyndling.de/e/9ce8cbd97fc6fde6",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 48.1588645,
+    "lng": 12.8329419
+  },
+  {
+    "id": "eu-source-0ac8ed2f4b3835c8",
+    "name": "Castlefest",
+    "type": "Markt",
+    "date": "2027-08-05 bis 2027-08-08",
+    "start": "2027-08-05",
+    "end": "2027-08-08",
+    "country": "Niederlande",
+    "city": "Leiden",
+    "postcode": "",
+    "source": "https://fyndling.de/e/241ee9abaac81dcd",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 52.1594747,
+    "lng": 4.4908843
+  },
+  {
+    "id": "eu-source-c64ae8f6bb2c799b",
+    "name": "Wikingertage",
+    "type": "Markt",
+    "date": "2027-08-06 bis 2027-08-08",
+    "start": "2027-08-06",
+    "end": "2027-08-08",
+    "country": "Deutschland",
+    "city": "Schleswig",
+    "postcode": "",
+    "source": "https://fyndling.de/e/01605e8cda6fa924",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 54.51851,
+    "lng": 9.5653284
+  },
+  {
+    "id": "eu-source-7cb84398eb22bb9f",
+    "name": "Cave Gladium",
+    "type": "Markt",
+    "date": "2027-08-13 bis 2027-08-15",
+    "start": "2027-08-13",
+    "end": "2027-08-15",
+    "country": "Deutschland",
+    "city": "Furth im Wald",
+    "postcode": "",
+    "source": "https://fyndling.de/e/da0f897369ae7508",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 49.3081639,
+    "lng": 12.8452826
+  },
+  {
+    "id": "eu-source-45a2f85ee563d709",
+    "name": "Retro MPS Weil am Rhein MPS",
+    "type": "Markt",
+    "date": "2027-08-14 bis 2027-08-15",
+    "start": "2027-08-14",
+    "end": "2027-08-15",
+    "country": "Deutschland",
+    "city": "Weil am Rhein",
+    "postcode": "",
+    "source": "https://fyndling.de/e/7d898621545690bd",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 47.6056484,
+    "lng": 7.6120793
+  },
+  {
+    "id": "eu-source-958d2f9cb9dd93f9",
+    "name": "Dager av Ulver",
+    "type": "Markt",
+    "date": "2027-08-26 bis 2027-08-29",
+    "start": "2027-08-26",
+    "end": "2027-08-29",
+    "country": "Deutschland",
+    "city": "Velden",
+    "postcode": "",
+    "source": "https://fyndling.de/e/8ff96b2c910631a3",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 49.6135225,
+    "lng": 11.5109171
+  },
+  {
+    "id": "eu-source-ae8219b6da479102",
+    "name": "Ritter-Spektakel auf Schloß Hermsdorf Ottendorf-Okrilla",
+    "type": "Markt",
+    "date": "2027-09-04 bis 2027-09-05",
+    "start": "2027-09-04",
+    "end": "2027-09-05",
+    "country": "Deutschland",
+    "city": "Dresden",
+    "postcode": "",
+    "source": "https://fyndling.de/e/19ec01a8b977c7e3",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.0493286,
+    "lng": 13.7381437
+  },
+  {
+    "id": "eu-source-8984f796296ba325",
+    "name": "NEXUS Nerdrock Festival ()",
+    "type": "Markt",
+    "date": "2027-09-17 bis 2027-09-19",
+    "start": "2027-09-17",
+    "end": "2027-09-19",
+    "country": "Deutschland",
+    "city": "Leipzig",
+    "postcode": "",
+    "source": "https://fyndling.de/e/25325a8b702d226f",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.3406321,
+    "lng": 12.3747329
+  },
+  {
+    "id": "eu-source-ae9d7048083dd885",
+    "name": "Talisker Highland Games",
+    "type": "Markt",
+    "date": "2027-09-17 bis 2027-09-19",
+    "start": "2027-09-17",
+    "end": "2027-09-19",
+    "country": "Deutschland",
+    "city": "Trebsen",
+    "postcode": "",
+    "source": "https://fyndling.de/e/7475fa1734e60428",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.2894732,
+    "lng": 12.7517578
+  },
+  {
+    "id": "eu-source-a6e8c9c67d4a76ad",
+    "name": "Ritterfest am Kloster",
+    "type": "Markt",
+    "date": "2027-09-18 bis 2027-09-19",
+    "start": "2027-09-18",
+    "end": "2027-09-19",
+    "country": "Deutschland",
+    "city": "Jericho",
+    "postcode": "",
+    "source": "https://fyndling.de/e/08606de8d9832228",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.9317937,
+    "lng": 8.5584026
+  },
+  {
+    "id": "eu-source-cf64494f03b8518c",
+    "name": "Burgfestspiele Burg",
+    "type": "Markt",
+    "date": "2027-09-25 bis 2027-09-26",
+    "start": "2027-09-25",
+    "end": "2027-09-26",
+    "country": "Deutschland",
+    "city": "Ronneburg",
+    "postcode": "",
+    "source": "https://fyndling.de/e/714bb28d66fbd244",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 50.8630523,
+    "lng": 12.1809073
+  },
+  {
+    "id": "eu-source-7ec6429f357d8220",
+    "name": "2. Mittelalterfest",
+    "type": "Markt",
+    "date": "2027-09-25 bis 2027-09-26",
+    "start": "2027-09-25",
+    "end": "2027-09-26",
+    "country": "Deutschland",
+    "city": "Stadtsteinach",
+    "postcode": "95346",
+    "source": "https://fyndling.de/e/ec7e46b53717bc24",
+    "venue": "Schneidmühle",
+    "lat": 50.1775113,
+    "lng": 11.5152301
+  },
+  {
+    "id": "eu-source-ab096d3b37d2a5e5",
+    "name": "Gauklerfest Zitadelle Spandau",
+    "type": "Markt",
+    "date": "2027-10-02 bis 2027-10-03",
+    "start": "2027-10-02",
+    "end": "2027-10-03",
+    "country": "Deutschland",
+    "city": "Berlin",
+    "postcode": "",
+    "source": "https://fyndling.de/e/4e9da80dd07cc5b8",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 52.5173885,
+    "lng": 13.3951309
+  },
+  {
+    "id": "eu-source-572a7b2a2735a794",
+    "name": "Historisches Stadtfest zu Meersburg",
+    "type": "Markt",
+    "date": "2027-10-08 bis 2027-10-10",
+    "start": "2027-10-08",
+    "end": "2027-10-10",
+    "country": "Deutschland",
+    "city": "Meersburg",
+    "postcode": "",
+    "source": "https://fyndling.de/e/a7ef33fccac890ea",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 47.6955538,
+    "lng": 9.2719656
+  },
+  {
+    "id": "eu-source-15d6e90491995ea6",
+    "name": "Mytholon Hoffest",
+    "type": "Markt",
+    "date": "2027-10-09 bis 2027-10-09",
+    "start": "2027-10-09",
+    "end": "2027-10-09",
+    "country": "Deutschland",
+    "city": "Leipzig",
+    "postcode": "",
+    "source": "https://fyndling.de/e/a1aac46e40285464",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.3406321,
+    "lng": 12.3747329
+  },
+  {
+    "id": "eu-source-89846c720bf4b387",
+    "name": "Slag om Grolle",
+    "type": "Markt",
+    "date": "2027-10-22 bis 2027-10-24",
+    "start": "2027-10-22",
+    "end": "2027-10-24",
+    "country": "Niederlande",
+    "city": "Groenlo",
+    "postcode": "",
+    "source": "https://fyndling.de/e/b0f22bb34a71af06",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 52.0425903,
+    "lng": 6.6170412
+  },
+  {
+    "id": "eu-source-0e5ecbd0fd7c79d2",
+    "name": "Historischer Weihnachtsmarkt",
+    "type": "Markt",
+    "date": "2027-11-27 bis 2027-11-28",
+    "start": "2027-11-27",
+    "end": "2027-11-28",
+    "country": "Deutschland",
+    "city": "Ronneburg",
+    "postcode": "",
+    "source": "https://fyndling.de/e/d88b39624d780c1f",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 50.8630523,
+    "lng": 12.1809073
+  },
+  {
+    "id": "eu-source-293cf7e55f909c2f",
+    "name": "Mystica Hamelon",
+    "type": "Markt",
+    "date": "2027-03-05 bis 2027-03-07",
+    "start": "2027-03-05",
+    "end": "2027-03-07",
+    "country": "Deutschland",
+    "city": "Hamelon",
+    "postcode": "",
+    "source": "https://fyndling.de/e/2f90732f2b0991e8",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ]
+  },
+  {
+    "id": "eu-source-0da01ba732860205",
+    "name": "Ritterturnier und Ostermarkt Loreley",
+    "type": "Markt",
+    "date": "2027-03-27 bis 2027-03-29",
+    "start": "2027-03-27",
+    "end": "2027-03-29",
+    "country": "Deutschland",
+    "city": "St. Gotarshausen",
+    "postcode": "",
+    "source": "https://fyndling.de/e/ac3341ba7e0ade97",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ]
+  },
+  {
+    "id": "eu-source-ab6ed2a93fc78806",
+    "name": "Mittelaltermarkt Gut Wolfgangshof",
+    "type": "Markt",
+    "date": "2027-04-24 bis 2027-04-25",
+    "start": "2027-04-24",
+    "end": "2027-04-25",
+    "country": "Deutschland",
+    "city": "Zirndorf bei Nürnberg",
+    "postcode": "",
+    "source": "https://fyndling.de/e/916a58cbbd7c2dfc",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ]
+  },
+  {
+    "id": "eu-source-ce82f5583a53cb10",
+    "name": "MPS Speyer",
+    "type": "Markt",
+    "date": "2027-08-21 bis 2027-08-22",
+    "start": "2027-08-21",
+    "end": "2027-08-22",
+    "country": "Deutschland",
+    "city": "MPS Speyer",
+    "postcode": "",
+    "source": "https://fyndling.de/e/f479a8d0617a64fc",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ]
+  },
+  {
+    "id": "eu-source-7fa5ad238dafe613",
+    "name": "Weckt die Toten!",
+    "type": "Markt",
+    "date": "2027-09-04 bis 2027-09-04",
+    "start": "2027-09-04",
+    "end": "2027-09-04",
+    "country": "Deutschland",
+    "city": "Peisnitzinsel",
+    "postcode": "",
+    "source": "https://fyndling.de/e/d5a87e1789158690",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ]
+  },
+  {
     "id": "eu-source-1cc54c004ef71e30",
     "name": "Mittelaltermarkt im Park Seleger Moor Geplant!",
     "type": "Markt",
@@ -1324,6 +2245,22 @@
     "website": "http://www.selegermoor.ch",
     "websites": [
       "http://www.selegermoor.ch"
+    ]
+  },
+  {
+    "id": "eu-source-c47c9c0c3d94ffbf",
+    "name": "Mittelalter & Fantasytage mit Drachen Loreley",
+    "type": "Markt",
+    "date": "2027-10-02 bis 2027-10-03",
+    "start": "2027-10-02",
+    "end": "2027-10-03",
+    "country": "Deutschland",
+    "city": "St. Gotarshausen",
+    "postcode": "",
+    "source": "https://fyndling.de/e/e6f8672be6e8059d",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
     ]
   },
   {
