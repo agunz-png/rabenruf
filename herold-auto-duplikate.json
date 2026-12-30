@@ -1,5 +1,12 @@
 [
   {
+    "candidate_id": "datatourisme-1aa7f3f6-fcee-397a-8f81-345be3fbfc3b-2027-07-03",
+    "approved_event_id": "manual-fr-le-vaudreuil-2027",
+    "name": "Fête médiévale dédiée aux Archers du Vaudreuil - Millénium 2027",
+    "start": "2027-07-03",
+    "end": "2027-07-04"
+  },
+  {
     "candidate_id": "datatourisme-6521af46-c787-3ba8-9816-0a993f17b6b9-2027-05-14",
     "approved_event_id": "eu-source-b2473d4b75d31e02",
     "name": "Festival Médieval au Domaine de Lahire",
@@ -7,11 +14,32 @@
     "end": "2027-05-17"
   },
   {
+    "candidate_id": "datatourisme-7909e4b5-2e4e-3e38-9885-d0fce927b9c3-2027-05-29",
+    "approved_event_id": "manual-fr-guerande-2027",
+    "name": "Fête Médiévale",
+    "start": "2027-05-29",
+    "end": "2027-05-30"
+  },
+  {
+    "candidate_id": "datatourisme-b018a2f8-ae00-3add-9b85-321fd1a74e05-2027-08-06",
+    "approved_event_id": "eu-source-51e5ecce62bc43ce",
+    "name": "Les Médiévales de Domfront",
+    "start": "2027-08-06",
+    "end": "2027-08-08"
+  },
+  {
     "candidate_id": "datatourisme-da903a28-cc0b-36bf-8e0b-4e8b6ec29f02-2027-05-29",
     "approved_event_id": "eu-source-999b7b1f1e121780",
     "name": "Les Médiévales de Provins",
     "start": "2027-05-29",
     "end": "2027-05-30"
+  },
+  {
+    "candidate_id": "datatourisme-dedd8ea0-964d-33a5-aec6-e7f82557b5b1-2027-08-28",
+    "approved_event_id": "manual-fr-auffay-2027",
+    "name": "Grande Fête Médiévale - Millénium Guillaume le Conquérant",
+    "start": "2027-08-28",
+    "end": "2027-08-29"
   },
   {
     "candidate_id": "eu-source-0318704383121bdc",
@@ -63,6 +91,13 @@
     "end": "2027-03-29"
   },
   {
+    "candidate_id": "eu-source-1055402fb1d3430e",
+    "approved_event_id": "eu-source-4d02d4b9b005f304",
+    "name": "1.Hexen Mittelaltermarkt Blatten bei Naters",
+    "start": "2027-08-21",
+    "end": "2027-08-22"
+  },
+  {
     "candidate_id": "eu-source-1bd4df067804ff0c",
     "approved_event_id": "eu-source-14ce530caf42590b",
     "name": "Mittelalterspektakel Sandizell",
@@ -110,6 +145,13 @@
     "name": "Retro MPS Weil am Rhein MPS",
     "start": "2027-08-14",
     "end": "2027-08-15"
+  },
+  {
+    "candidate_id": "eu-source-4626280546bca05c",
+    "approved_event_id": "eu-source-848d320d0be4584f",
+    "name": "Midgard am Hero Fest mit Mittelaltermarkt",
+    "start": "2027-10-08",
+    "end": "2027-10-10"
   },
   {
     "candidate_id": "eu-source-469fbace0b1469af",
@@ -182,6 +224,13 @@
     "end": "2026-12-06"
   },
   {
+    "candidate_id": "eu-source-6e0bf0df2db5fc54",
+    "approved_event_id": "eu-source-28b0644122c91c28",
+    "name": "Pfingst-Spectaculum (Konzertarena) im Schlosspark",
+    "start": "2027-05-15",
+    "end": "2027-05-17"
+  },
+  {
     "candidate_id": "eu-source-6efbe332b9d4b585",
     "approved_event_id": "mittelalterkalender-7ca9f5cf53a7209c",
     "name": "Mittelalter trifft Endzeit",
@@ -224,6 +273,13 @@
     "end": "2026-12-06"
   },
   {
+    "candidate_id": "eu-source-80b44ed8d1470d6d",
+    "approved_event_id": "eu-source-d6afb0062d782b32",
+    "name": "Fantasy Spektakulum mit Mittelaltermarkt",
+    "start": "2027-08-27",
+    "end": "2027-08-29"
+  },
+  {
     "candidate_id": "eu-source-87c469d18849d881",
     "approved_event_id": "mittelalterkalender-265e50c06125ad87",
     "name": "Gaudium Schloss Horst",
@@ -243,6 +299,13 @@
     "name": "Gaudium Schloss Horst*",
     "start": "2027-05-27",
     "end": "2027-05-30"
+  },
+  {
+    "candidate_id": "eu-source-8c6f253529e6b53b",
+    "approved_event_id": "mittelalterkalender-3faa850e716d71b0",
+    "name": "Retro-MPS",
+    "start": "2027-05-15",
+    "end": "2027-05-17"
   },
   {
     "candidate_id": "eu-source-915d4f5a23aae6ed",
@@ -404,6 +467,13 @@
     "name": "2. Mittelaltermarkt zu Hosena",
     "start": "2026-12-19",
     "end": "2026-12-20"
+  },
+  {
+    "candidate_id": "eu-source-e7c67e77e6fe12d0",
+    "approved_event_id": "eu-source-3e086bc625849061",
+    "name": "Les Médiévales de St-Ursanne - 30 Jahre Jubiläum",
+    "start": "2027-07-09",
+    "end": "2027-07-11"
   },
   {
     "candidate_id": "eu-source-f0158f016448b985",

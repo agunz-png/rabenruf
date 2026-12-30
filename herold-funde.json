@@ -46,6 +46,27 @@
     "lng": 1.159511
   },
   {
+    "id": "datatourisme-e9d48efc-6ac7-3cc9-acc5-5dc59850a9a8-2027-04-13",
+    "name": "Printemps du Patrimoine : Visite du village médiéval de Chalencon",
+    "type": "Markt",
+    "date": "2027-04-13 bis 2027-04-13",
+    "start": "2027-04-13",
+    "end": "2027-04-13",
+    "country": "Frankreich",
+    "city": "Saint-André-de-Chalencon",
+    "postcode": "43130",
+    "source": "https://data.datatourisme.fr/13/6f2952a9-3273-3ed8-9360-30dbf555dfc7",
+    "source_provider": "DATAtourisme",
+    "source_creator": "Office de Tourisme des Marches du Velay Rochebaron",
+    "source_updated_at": "2026-11-19",
+    "source_attribution": "Datenquelle: DATAtourisme; Datenanbieter: Office de Tourisme des Marches du Velay Rochebaron; Datenstand: 2026-11-19",
+    "website": "",
+    "websites": [],
+    "info": "Visite du village, de la chapelle et du château de Chalencon Situé sur un éperon rocheux dans un site inscrit, le hameau de Chalencon domine la vallée de l’Ance (affluent de la Loire) au cœur d’une nature sauvage. Réservation obligatoire : 04 71 66 03 14\nDatenquelle: DATAtourisme; Datenanbieter: Office de Tourisme des Marches du Velay Rochebaron; Datenstand: 2026-11-19",
+    "lat": 45.283268,
+    "lng": 3.981288
+  },
+  {
     "id": "eu-source-982d1c941a86abdf",
     "name": "Weltenzauber - Fantasy und Mittelalterspektakulum",
     "type": "Markt",
@@ -94,41 +115,6 @@
       "http://www.caligatus-feleus.ch"
     ],
     "website": "http://www.caligatus-feleus.ch",
-    "source_provider": "Mirimor"
-  },
-  {
-    "id": "eu-source-80b44ed8d1470d6d",
-    "name": "Fantasy Spektakulum mit Mittelaltermarkt",
-    "type": "Markt",
-    "date": "2027-08-27 bis 2027-08-29",
-    "start": "2027-08-27",
-    "end": "2027-08-29",
-    "country": "Schweiz",
-    "city": "Uster",
-    "postcode": "",
-    "source": "https://www.mirimor.ch/kalender/",
-    "websites": [
-      "http://www.turnei.ch"
-    ],
-    "website": "http://www.turnei.ch",
-    "source_provider": "Mirimor"
-  },
-  {
-    "id": "eu-source-4626280546bca05c",
-    "name": "Midgard am Hero Fest mit Mittelaltermarkt",
-    "type": "Markt",
-    "date": "2027-10-08 bis 2027-10-10",
-    "start": "2027-10-08",
-    "end": "2027-10-10",
-    "country": "Schweiz",
-    "city": "Bern",
-    "postcode": "",
-    "source": "https://www.mirimor.ch/kalender/",
-    "websites": [
-      "http://www.corvus-nidum.ch",
-      "http://www.herofest.ch"
-    ],
-    "website": "http://www.corvus-nidum.ch",
     "source_provider": "Mirimor"
   },
   {
@@ -555,23 +541,6 @@
     "source_provider": "Mirimor"
   },
   {
-    "id": "eu-source-1055402fb1d3430e",
-    "name": "1.Hexen Mittelaltermarkt Blatten bei Naters",
-    "type": "Markt",
-    "date": "2027-08-21 bis 2027-08-22",
-    "start": "2027-08-21",
-    "end": "2027-08-22",
-    "country": "Schweiz",
-    "city": "Blatten bei Naters",
-    "postcode": "",
-    "source": "https://www.mirimor.ch/kalender/",
-    "websites": [
-      "http://www.haexumaert.ch/haexumaert"
-    ],
-    "website": "http://www.haexumaert.ch/haexumaert",
-    "source_provider": "Mirimor"
-  },
-  {
     "id": "eu-source-7384ddfdca60c607",
     "name": "ANNO 1425 – Schwanenteich zu Laer",
     "type": "Markt",
@@ -862,44 +831,6 @@
     "lng": 9.1073152
   },
   {
-    "id": "eu-source-6e0bf0df2db5fc54",
-    "name": "Pfingst-Spectaculum (Konzertarena) im Schlosspark",
-    "type": "Markt",
-    "date": "2027-05-15 bis 2027-05-17",
-    "start": "2027-05-15",
-    "end": "2027-05-17",
-    "country": "Deutschland",
-    "city": "Oranienburg",
-    "postcode": "16515",
-    "source": "https://fyndling.de/e/47d47eed7dd751c1",
-    "venue": "Schlosspark Oranienburg",
-    "website": "https://www.carnica-spectaculi.de/veranstaltung/pfingstspectaculum/",
-    "websites": [
-      "https://www.carnica-spectaculi.de/veranstaltung/pfingstspectaculum/"
-    ],
-    "lat": 52.7711793,
-    "lng": 13.2878028
-  },
-  {
-    "id": "eu-source-8c6f253529e6b53b",
-    "name": "Retro-MPS",
-    "type": "Markt",
-    "date": "2027-05-15 bis 2027-05-17",
-    "start": "2027-05-15",
-    "end": "2027-05-17",
-    "country": "Deutschland",
-    "city": "Emkendorf",
-    "postcode": "24802",
-    "source": "https://fyndling.de/e/4a520f04c270135d",
-    "venue": "Gut Emkendorf",
-    "website": "https://www.spectaculum.de/termine/retro-mps/",
-    "websites": [
-      "https://www.spectaculum.de/termine/retro-mps/"
-    ],
-    "lat": 54.2432918,
-    "lng": 9.8284561
-  },
-  {
     "id": "eu-source-7a48a0d9db0f3692",
     "name": "Münzenberg",
     "type": "Markt",
@@ -1175,24 +1106,6 @@
     "lng": 8.6802923
   },
   {
-    "id": "eu-source-e7c67e77e6fe12d0",
-    "name": "Les Médiévales de St-Ursanne - 30 Jahre Jubiläum",
-    "type": "Markt",
-    "date": "2027-07-09 bis 2027-07-11",
-    "start": "2027-07-09",
-    "end": "2027-07-11",
-    "country": "Schweiz",
-    "city": "Saint Ursanne JU",
-    "postcode": "2882",
-    "source": "https://fyndling.de/e/d1d46133b0c92af3",
-    "website": "https://medievales.ch/",
-    "websites": [
-      "https://medievales.ch/"
-    ],
-    "lat": 47.3646034,
-    "lng": 7.1539488
-  },
-  {
     "id": "eu-source-c9dc01bed0e1620b",
     "name": "Mittelalterfestival",
     "type": "Markt",
@@ -1337,24 +1250,6 @@
     "lng": 11.9854347
   },
   {
-    "id": "eu-source-81032916dc526b0d",
-    "name": "Turnierspiele Schloss Weissenstein",
-    "type": "Markt",
-    "date": "2027-04-10 bis 2027-04-11",
-    "start": "2027-04-10",
-    "end": "2027-04-11",
-    "country": "Deutschland",
-    "city": "Pommersfelden",
-    "postcode": "",
-    "source": "https://fyndling.de/e/b652be4b26390681",
-    "website": "https://mytholon.com/5vents/index.php",
-    "websites": [
-      "https://mytholon.com/5vents/index.php"
-    ],
-    "lat": 49.7672835,
-    "lng": 10.8179673
-  },
-  {
     "id": "eu-source-5e215f4355bedf93",
     "name": "Mittelaltermarkt Giessen Kloster Schiffenberg",
     "type": "Markt",
@@ -1407,24 +1302,6 @@
     ],
     "lat": 50.8630523,
     "lng": 12.1809073
-  },
-  {
-    "id": "eu-source-4cd630b72d47c68f",
-    "name": "Freienfelser Ritterspiele",
-    "type": "Markt",
-    "date": "2027-05-06 bis 2027-05-09",
-    "start": "2027-05-06",
-    "end": "2027-05-09",
-    "country": "Deutschland",
-    "city": "Weinbach-Freienfels",
-    "postcode": "",
-    "source": "https://fyndling.de/e/56e00cf0e20fb530",
-    "website": "https://mytholon.com/5vents/index.php",
-    "websites": [
-      "https://mytholon.com/5vents/index.php"
-    ],
-    "lat": 50.456071,
-    "lng": 8.2930903
   },
   {
     "id": "eu-source-3133e38bdfbed63d",
@@ -1781,24 +1658,6 @@
     "lng": 12.3747329
   },
   {
-    "id": "eu-source-89846c720bf4b387",
-    "name": "Slag om Grolle",
-    "type": "Markt",
-    "date": "2027-10-22 bis 2027-10-24",
-    "start": "2027-10-22",
-    "end": "2027-10-24",
-    "country": "Niederlande",
-    "city": "Groenlo",
-    "postcode": "",
-    "source": "https://fyndling.de/e/b0f22bb34a71af06",
-    "website": "https://mytholon.com/5vents/index.php",
-    "websites": [
-      "https://mytholon.com/5vents/index.php"
-    ],
-    "lat": 52.0425903,
-    "lng": 6.6170412
-  },
-  {
     "id": "eu-source-0e5ecbd0fd7c79d2",
     "name": "Historischer Weihnachtsmarkt",
     "type": "Markt",
@@ -1831,6 +1690,20 @@
     "websites": [
       "https://mytholon.com/5vents/index.php"
     ]
+  },
+  {
+    "id": "eu-source-7bbaeb7706fd17df",
+    "name": "Viking Rock Festival mit Mittelaltermarkt",
+    "type": "Markt",
+    "date": "2027-05-21 bis 2027-05-23",
+    "start": "2027-05-21",
+    "end": "2027-05-23",
+    "country": "Schweiz",
+    "city": "Neues OK",
+    "postcode": "",
+    "source": "https://fyndling.de/e/bd4d0e5aca09a15c",
+    "lat": 47.5436323,
+    "lng": 8.5752465
   },
   {
     "id": "eu-source-7fa5ad238dafe613",
@@ -2419,6 +2292,18 @@
     "city": "Blatten bei Naters",
     "postcode": "3914",
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
+  },
+  {
+    "id": "eu-source-d23363e2a21e77da",
+    "name": "Marché médiéval d'Enter",
+    "type": "Markt",
+    "date": "2027-06-19 bis 2027-06-20",
+    "start": "2027-06-19",
+    "end": "2027-06-20",
+    "country": "Schweiz",
+    "city": "Derendingen",
+    "postcode": "",
+    "source": "https://vehi-mercatus.fr/calendrier-des-marches/mittelaltermarkt-enter-2026/"
   },
   {
     "id": "eu-source-80d77336404b0224",
