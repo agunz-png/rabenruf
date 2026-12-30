@@ -5261,14 +5261,13 @@ async function ladeFreigegebeneEvents(){
     }
     // Public calendar access cannot see rejected decisions. Remove a known merged
     // source alias from the old local event cache once its surviving record is loaded.
-    const mergedAlias="herold-mittelalterkalender-aeb53f38c4f76dea";
-    const mergedTarget="herold-eu-source-49964629f1dba2e1";
-    if(freigegebeneEvents.some(event=>event.id===mergedTarget)){
-      events.splice(0,events.length,...events.filter(event=>event.id!==mergedAlias));
+    const aliases=new Set(Object.entries(HEROLD_MERGED_PUBLIC_IDS).filter(([,target])=>freigegebeneEvents.some(event=>event.id===target)).map(([alias])=>alias));
+    if(aliases.size){
+      events.splice(0,events.length,...events.filter(event=>!aliases.has(event.id)));
       try{
         const cached=JSON.parse(localStorage.getItem("rabenrufHeroldEvents")||"[]");
-        if(Array.isArray(cached)&&cached.some(event=>event.id===mergedAlias)){
-          localStorage.setItem("rabenrufHeroldEvents",JSON.stringify(cached.filter(event=>event.id!==mergedAlias)));
+        if(Array.isArray(cached)&&cached.some(event=>aliases.has(event.id))){
+          localStorage.setItem("rabenrufHeroldEvents",JSON.stringify(cached.filter(event=>!aliases.has(event.id))));
         }
       }catch{}
     }
@@ -5561,31 +5560,41 @@ function goBack(){
 
    ========================================= */
 
-// Confirmed duplicate of the same Greifenstein edition. Keep existing local favorites.
+// Confirmed source aliases: preserve every existing local favourite and old link.
+const HEROLD_MERGED_PUBLIC_IDS = {
+  "herold-mittelalterkalender-aeb53f38c4f76dea":"herold-eu-source-49964629f1dba2e1",
+  "herold-datatourisme-8467c949-1de0-3979-a13f-35d26b8baa07-2027-08-01":"herold-datatourisme-bd3004c9-6779-3d2b-b343-c1b8e7af76d4-2027-08-01",
+  "herold-datatourisme-9bd91672-a8fe-38df-97ff-128a7080e47f-2027-08-02":"herold-datatourisme-bd3004c9-6779-3d2b-b343-c1b8e7af76d4-2027-08-01"
+};
 function canonicalFavoriteId(id){
-  const alias="herold-mittelalterkalender-aeb53f38c4f76dea";
-  const target="herold-eu-source-49964629f1dba2e1";
-  return id===alias&&events.some(e=>e.id===target)&&!events.some(e=>e.id===alias)?target:id;
+  const target=HEROLD_MERGED_PUBLIC_IDS[id];
+  if(target&&events.some(e=>e.id===target))return target;
+  const child=events.find(e=>e.id===id);
+  if(child&&heroldFestivalDayBase(child)){
+    const parents=events.filter(e=>e.id!==id&&heroldFestivalDayAlias(child,e));
+    if(parents.length===1)return parents[0].id;
+  }
+  return id;
 }
 function getFavorites(){
   let ids;
   try { ids=JSON.parse(localStorage.getItem("rabenrufFavorites")||"[]"); } catch { return []; }
   if(!Array.isArray(ids))return [];
   const migrated=[...new Set(ids.map(canonicalFavoriteId))];
-  if(ids.some((id,i)=>canonicalFavoriteId(id)!==id)){
-    // A different source record is not a meaningful event change. Keep an existing
-    // canonical snapshot and outstanding notice; otherwise establish a fresh baseline.
-    const alias="herold-mittelalterkalender-aeb53f38c4f76dea",target="herold-eu-source-49964629f1dba2e1";
+  const changes=ids.map(id=>[id,canonicalFavoriteId(id)]).filter(([a,b])=>a!==b);
+  if(changes.length){
     try{
       const snapshots=readCalendarEventStorage(EVENT_SNAPSHOT_KEY,{});
-      delete snapshots[alias];
-      localStorage.setItem(EVENT_SNAPSHOT_KEY,JSON.stringify(snapshots));
-      const notices=readCalendarEventStorage(EVENT_NOTICE_KEY,[]);
-      if(Array.isArray(notices)){
-        const hasTarget=notices.some(n=>n?.id===target);
-        const kept=notices.filter(n=>n?.id!==alias||!hasTarget).map(n=>n?.id===alias?{...n,id:target,name:events.find(e=>e.id===target)?.name||n.name}:n);
-        localStorage.setItem(EVENT_NOTICE_KEY,JSON.stringify(kept));
+      let notices=readCalendarEventStorage(EVENT_NOTICE_KEY,[]);
+      for(const [alias,target] of changes){
+        delete snapshots[alias];
+        if(Array.isArray(notices)){
+          const hasTarget=notices.some(n=>n?.id===target);
+          notices=notices.filter(n=>n?.id!==alias||!hasTarget).map(n=>n?.id===alias?{...n,id:target,name:events.find(e=>e.id===target)?.name||n.name}:n);
+        }
       }
+      localStorage.setItem(EVENT_SNAPSHOT_KEY,JSON.stringify(snapshots));
+      if(Array.isArray(notices))localStorage.setItem(EVENT_NOTICE_KEY,JSON.stringify(notices));
       localStorage.setItem("rabenrufFavorites",JSON.stringify(migrated));
     }catch{}
   }
@@ -7308,6 +7317,30 @@ function heroldDateRange(event){
   const end=event?.end&&/^20\d{2}-\d{2}-\d{2}$/.test(String(event.end))?String(event.end):dates[dates.length-1];
   return {start,end};
 }
+// Strict parent/day relation: an explicit matching French calendar date only.
+function heroldFestivalDayBase(e){
+  const range=heroldDateRange(e);
+  if(!range||range.start!==range.end||!["frankreich","france"].includes(heroldNorm(e.country)))return "";
+  const parts=String(e.name||"").split(/\s*(?:[:–—]|\s-\s)\s*/);
+  if(parts.length!==2)return "";
+  const base=heroldNorm(parts[0]),suffix=heroldNorm(parts[1]);
+  const match=suffix.match(/^(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) (\d{1,2})(?:er)? ([a-z]+) (20\d{2})$/);
+  if(!match||base.length<12||base.split(" ").length<3||!/(?:\bmedievales?\b|\bmedievaux\b|\bfete historique\b|\bdu moyen age\b)/.test(base))return "";
+  const date=new Date(range.start+"T00:00:00Z");
+  const days=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+  const months=["janvier","fevrier","mars","avril","mai","juin","juillet","aout","septembre","octobre","novembre","decembre"];
+  if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==range.start||
+     days[date.getUTCDay()]!==match[1]||date.getUTCDate()!==Number(match[2])||months[date.getUTCMonth()]!==match[3]||date.getUTCFullYear()!==Number(match[4]))return "";
+  return base;
+}
+function heroldFestivalDayAlias(child,parent){
+  if(!child||!parent||!heroldFestivalDayBase(child)||heroldFestivalDayBase(child)!==heroldNorm(parent.name))return false;
+  if(!["frankreich","france"].includes(heroldNorm(parent.country))||!heroldNorm(child.city)||heroldNorm(child.city)!==heroldNorm(parent.city))return false;
+  if(child.postcode&&parent.postcode&&String(child.postcode)!==String(parent.postcode))return false;
+  const a=heroldDateRange(child),b=heroldDateRange(parent);
+  const site=e=>String(e.website||"").toLowerCase().replace(/^https?:\/\/(?:www\.)?/,"").replace(/\/+$/,"");
+  return !!(a&&b&&b.start<b.end&&b.start<=a.start&&a.end<=b.end&&site(child)&&site(child)===site(parent));
+}
 function heroldSameEvent(a,b){
   if(!a || !b) return false;
   const datesA=heroldDateRange(a), datesB=heroldDateRange(b);
@@ -7358,6 +7391,7 @@ function heroldSameEvent(a,b){
 function heroldDeduplicate(list,existing=[]){
   const kept=[];
   for(const event of list){
+    if(heroldFestivalDayBase(event)&&[...existing,...list].some(other=>other!==event&&heroldFestivalDayAlias(event,other))) continue;
     if(existing.some(other=>heroldSameEvent(event,other))) continue;
     const match=kept.find(other=>heroldSameEvent(event,other));
     if(match){
@@ -7961,6 +7995,7 @@ let heroldDashboardTab="new";
 let heroldDashboardSearch="";
 // Suggest a comparison before anyone approves a source's differently dated alias.
 function heroldDatumsKonflikt(fund,event){
+ if(heroldFestivalDayAlias(fund,event)||heroldFestivalDayAlias(event,fund))return true;
  const a=heroldDateRange(fund),b=heroldDateRange(event);
  if(!a||!b||a.start>a.end||b.start>b.end||a.end<b.start||b.end<a.start||
     (a.start===b.start&&a.end===b.end)||a.start.slice(0,4)!==b.start.slice(0,4))return false;
@@ -8255,7 +8290,7 @@ async function starteHeroldAktion(index, aktion, sourceButton=null, {fixedRange}
       const decisions=await ladeHeroldEntscheide();
       const approved=decisions.filter(d=>d.status==="approved"&&d.event).map(d=>d.event);
       const duplicate=[...events,...approved].find(other=>
-        String(other.id||"")!=="herold-"+eventId && heroldSameEvent(candidate,other)
+        String(other.id||"")!=="herold-"+eventId && (heroldSameEvent(candidate,other)||heroldFestivalDayAlias(candidate,other)||heroldFestivalDayAlias(other,candidate))
       );
       if(duplicate){
         throw new Error("Bereits vorhanden: "+duplicate.name+" ("+duplicate.city+", "+duplicate.start+"). Dieser Fund wird nicht nochmals freigegeben.");

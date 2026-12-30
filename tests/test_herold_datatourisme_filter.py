@@ -57,3 +57,31 @@ class DatatourismeQualityTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class FestivalDayAliasTests(unittest.TestCase):
+    def setUp(self):
+        self.parent = proposal("Les Médiévales de Gourdon", "Gourdon", "2027-08-01", "2027-08-02", "parent", website="https://medievalesdegourdon.jimdofree.com/", postcode="46300", hours="09:30–23:00")
+        self.sun = proposal("Les Médiévales de Gourdon : Dimanche 1er Août 2027", "Gourdon", "2027-08-01", series="day1", website=self.parent["website"], postcode="46300", hours="09:30–23:00")
+        self.mon = proposal("Les Médiévales de Gourdon : Lundi 2 Août 2027", "Gourdon", "2027-08-02", series="day2", website=self.parent["website"], postcode="46300", hours="10:00–22:00")
+
+    def test_full_edition_survives_all_orders_and_preserves_hours(self):
+        from itertools import permutations
+        for rows in permutations([self.parent, self.sun, self.mon]):
+            kept, _, counts, links = curate(list(rows))
+            self.assertEqual([x["id"] for x in kept], [self.parent["id"]])
+            self.assertEqual(counts["festival-day-aliases"], 2)
+            self.assertEqual(kept[0]["hoursReview"]["dailyHours"], [{"date":"2027-08-01","open":"09:30","close":"23:00"},{"date":"2027-08-02","open":"10:00","close":"22:00"}])
+            self.assertEqual(set(links), {(self.sun["id"],self.parent["id"]),(self.mon["id"],self.parent["id"])})
+            self.assertEqual(curate(kept)[0], kept)
+
+    def test_already_approved_full_edition_detected(self):
+        self.assertTrue(matching_primary(self.sun, self.parent))
+        self.assertTrue(matching_primary(self.mon, self.parent))
+
+    def test_only_explicit_contained_dates_and_same_place(self):
+        from herold_datatourisme_filter import festival_day_alias
+        for changed in [dict(self.sun, city="Paris"), dict(self.sun,country="Schweiz"), dict(self.sun,postcode="46200"), dict(self.sun,website="https://another.example"), dict(self.sun,name=self.sun["name"]+" - Tournoi"), dict(self.sun,start="2027-08-03",end="2027-08-03"), dict(self.sun,name="Les Médiévales de Gourdon : Lundi 1er Août 2027")]:
+            self.assertFalse(festival_day_alias(changed,self.parent))
+        other= dict(self.parent,start="2027-08-08",end="2027-08-09")
+        self.assertFalse(festival_day_alias(self.sun,other))
+        self.assertEqual(len(curate([self.sun,self.mon])[0]),2)
