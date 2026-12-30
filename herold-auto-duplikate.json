@@ -42,6 +42,48 @@
     "end": "2027-08-29"
   },
   {
+    "candidate_id": "dzt-5d14a200a3b5d3ddf3bd882f-2027-05-06",
+    "approved_event_id": "eu-source-d0ec99d2550c430f",
+    "name": "32. Freienfelser Ritterspiele",
+    "start": "2027-05-06",
+    "end": "2027-05-09"
+  },
+  {
+    "candidate_id": "dzt-637bab0b0d574d7e97ff5c4c-2027-09-10",
+    "approved_event_id": "eu-source-657c50042d4e17b5",
+    "name": "Mittelaltermarkt",
+    "start": "2027-09-10",
+    "end": "2027-09-12"
+  },
+  {
+    "candidate_id": "dzt-ce422ee1c6f8c2bd9ae801c4-2027-03-13",
+    "approved_event_id": "mittelalterkalender-ba6b2662b397ebc1",
+    "name": "Mittelalterfest Burgfrühling auf Burg Wertheim",
+    "start": "2027-03-13",
+    "end": "2027-03-14"
+  },
+  {
+    "candidate_id": "dzt-e00603b544ebdbceb7b2c0af-2027-06-05",
+    "approved_event_id": "eu-source-37f406ee8cad7331",
+    "name": "Mittelalterspektakel",
+    "start": "2027-06-05",
+    "end": "2027-06-06"
+  },
+  {
+    "candidate_id": "dzt-f22fcc8fe52e880eea142ec6-2027-07-30",
+    "approved_event_id": "eu-source-9530ed572fd226d6",
+    "name": "Mittelaltermarkt im Stadtgarten",
+    "start": "2027-07-30",
+    "end": "2027-08-01"
+  },
+  {
+    "candidate_id": "dzt-f7196ef457b71fedd227d984-2027-06-12",
+    "approved_event_id": "eu-source-0f7e3b3f82dda96f",
+    "name": "750 Jahre Stadtrechte Alzey - Das große Mittelalterfest",
+    "start": "2027-06-12",
+    "end": "2027-06-13"
+  },
+  {
     "candidate_id": "eu-source-0318704383121bdc",
     "approved_event_id": "mittelalterkalender-e2b4317066ccda40",
     "name": "Mittelalterlicher Martinimarkt",

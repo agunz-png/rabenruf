@@ -2294,6 +2294,18 @@
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
+    "id": "mittelalterkalender-d57543dd87bbda8d",
+    "name": "Hexen-Mittelaltermarkt Blatten bei Naters",
+    "type": "Markt",
+    "date": "2027-08-21 bis 2027-08-22",
+    "start": "2027-08-21",
+    "end": "2027-08-22",
+    "country": "Schweiz",
+    "city": "Blatten bei Naters",
+    "postcode": "3914",
+    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelaltertermine-in-europa.php"
+  },
+  {
     "id": "eu-source-d23363e2a21e77da",
     "name": "Marché médiéval d'Enter",
     "type": "Markt",
@@ -2316,5 +2328,254 @@
     "city": "Laupen BE Neues OK",
     "postcode": "",
     "source": "https://fyndling.de/e/8ee9268213454553"
+  },
+  {
+    "id": "dzt-01f9dc9bb68c0e676eb419ce-2027-04-30",
+    "name": "Ritterspiele zu Donaueschingen",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "start": "2027-04-30",
+    "end": "2027-05-02",
+    "date": "2027-04-30 bis 2027-05-02",
+    "city": "Donaueschingen",
+    "postcode": "78166",
+    "country": "Deutschland",
+    "venue": "Reitstadion im Schlosspark",
+    "address": "Stadionstraße, 78166 Donaueschingen",
+    "lat": 47.949515,
+    "lng": 8.513219,
+    "pin_status": "approximate",
+    "pin_source": "open-data-germany",
+    "source": "https://mein.toubiz.de/api/v1/event/a1bb7398-b50a-4ed8-90ed-82d4137994c6",
+    "source_provider": "Open Data Germany",
+    "source_creator": "Donaueschingen",
+    "source_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_attribution": "Datenquelle: Open Data Germany; Datenanbieter: Donaueschingen; Lizenz: https://creativecommons.org/licenses/by-sa/4.0/; Originaldatensatz: https://mein.toubiz.de/api/v1/event/a1bb7398-b50a-4ed8-90ed-82d4137994c6",
+    "source_updated_at": "",
+    "website": "https://www.donaueschingen.de/Veranstaltungen/Veranstaltung?id=13931&item=eventDate&view=publish",
+    "websites": [
+      "https://www.donaueschingen.de/Veranstaltungen/Veranstaltung?id=13931&item=eventDate&view=publish"
+    ],
+    "info": "Datenquelle: Open Data Germany; Datenanbieter: Donaueschingen; Lizenz: https://creativecommons.org/licenses/by-sa/4.0/; Originaldatensatz: https://mein.toubiz.de/api/v1/event/a1bb7398-b50a-4ed8-90ed-82d4137994c6"
+  },
+  {
+    "id": "dzt-05f1182717ea0cafd007469e-2027-05-15",
+    "name": "Ritterfestspiele Burg Satzvey",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "start": "2027-05-15",
+    "end": "2027-05-17",
+    "date": "2027-05-15 bis 2027-05-17",
+    "city": "Mechernich-Satzvey",
+    "postcode": "53894",
+    "country": "Deutschland",
+    "venue": "Burg Satzvey",
+    "address": "An der Burg 3, 53894 Mechernich-Satzvey",
+    "lat": 50.6200506171904,
+    "lng": 6.70655635396724,
+    "pin_status": "approximate",
+    "pin_source": "open-data-germany",
+    "source": "https://data.rlp-tourismus.de/api/v4/universal/529c6231-f752-4e8b-a74d-21d77b2a2329",
+    "source_provider": "Open Data Germany",
+    "source_creator": "Nordeifel Tourismus GmbH",
+    "source_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_attribution": "Datenquelle: Open Data Germany; Datenanbieter: Nordeifel Tourismus GmbH; Lizenz: https://creativecommons.org/licenses/by-sa/4.0/; Originaldatensatz: https://data.rlp-tourismus.de/api/v4/universal/529c6231-f752-4e8b-a74d-21d77b2a2329",
+    "source_updated_at": "",
+    "website": "https://www.burgsatzvey.de/veranstaltungen/ritterfestspiele-pfingsten-2027/",
+    "websites": [
+      "https://www.burgsatzvey.de/veranstaltungen/ritterfestspiele-pfingsten-2027/"
+    ],
+    "info": "Datenquelle: Open Data Germany; Datenanbieter: Nordeifel Tourismus GmbH; Lizenz: https://creativecommons.org/licenses/by-sa/4.0/; Originaldatensatz: https://data.rlp-tourismus.de/api/v4/universal/529c6231-f752-4e8b-a74d-21d77b2a2329",
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-05-15",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "date": "2027-05-16",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "date": "2027-05-17",
+          "open": "12:00",
+          "close": "19:00"
+        }
+      ],
+      "source": "https://www.burgsatzvey.de/veranstaltungen/ritterfestspiele-pfingsten-2027/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "dzt-1b68b1214dcc59212315edbe-2027-05-15",
+    "name": "26. Mittelaltermarkt auf der Kirkeler Burg",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "start": "2027-05-15",
+    "end": "2027-05-16",
+    "date": "2027-05-15 bis 2027-05-16",
+    "city": "Kirkel",
+    "postcode": "66459",
+    "country": "Deutschland",
+    "venue": "Burg Kirkel",
+    "address": "Schlossbergstraße, 66459 Kirkel",
+    "lat": 49.282847,
+    "lng": 7.24014,
+    "pin_status": "approximate",
+    "pin_source": "open-data-germany",
+    "source": "https://mein.toubiz.de/api/v1/event/c0aeeb8b-256a-4703-81de-8f179a5b4e2f",
+    "source_provider": "Open Data Germany",
+    "source_creator": "Saarpfalz-Touristik",
+    "source_license": "https://creativecommons.org/licenses/by/4.0/",
+    "source_attribution": "Datenquelle: Open Data Germany; Datenanbieter: Saarpfalz-Touristik; Lizenz: https://creativecommons.org/licenses/by/4.0/; Originaldatensatz: https://mein.toubiz.de/api/v1/event/c0aeeb8b-256a-4703-81de-8f179a5b4e2f",
+    "source_updated_at": "",
+    "website": "https://www.kirkel.de/burgsommer/",
+    "websites": [
+      "https://www.kirkel.de/burgsommer/"
+    ],
+    "info": "Datenquelle: Open Data Germany; Datenanbieter: Saarpfalz-Touristik; Lizenz: https://creativecommons.org/licenses/by/4.0/; Originaldatensatz: https://mein.toubiz.de/api/v1/event/c0aeeb8b-256a-4703-81de-8f179a5b4e2f",
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-05-15",
+          "open": "13:00",
+          "close": "20:00"
+        },
+        {
+          "date": "2027-05-16",
+          "open": "11:00",
+          "close": "18:00"
+        }
+      ],
+      "source": "https://mein.toubiz.de/api/v1/event/c0aeeb8b-256a-4703-81de-8f179a5b4e2f",
+      "method": "dzt-dated-schedule"
+    }
+  },
+  {
+    "id": "dzt-aa7de29eff43ab3e1ef889a3-2027-05-08",
+    "name": "Kinderritterfest auf Burg Satzvey",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "start": "2027-05-08",
+    "end": "2027-05-09",
+    "date": "2027-05-08 bis 2027-05-09",
+    "city": "Mechernich-Satzvey",
+    "postcode": "53894",
+    "country": "Deutschland",
+    "venue": "Burg Satzvey",
+    "address": "An der Burg 3, 53894 Mechernich-Satzvey",
+    "lat": 50.6200506171904,
+    "lng": 6.70655635396724,
+    "pin_status": "approximate",
+    "pin_source": "open-data-germany",
+    "source": "https://data.rlp-tourismus.de/api/v4/universal/659a0423-16a2-42ce-8844-ebd20d5321b5",
+    "source_provider": "Open Data Germany",
+    "source_creator": "",
+    "source_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_attribution": "Datenquelle: Open Data Germany; Datenanbieter: nicht angegeben; Lizenz: https://creativecommons.org/licenses/by-sa/4.0/; Originaldatensatz: https://data.rlp-tourismus.de/api/v4/universal/659a0423-16a2-42ce-8844-ebd20d5321b5",
+    "source_updated_at": "",
+    "website": "https://tickets.burgsatzvey.de/p/kinderritter",
+    "websites": [
+      "https://tickets.burgsatzvey.de/p/kinderritter"
+    ],
+    "info": "Datenquelle: Open Data Germany; Datenanbieter: nicht angegeben; Lizenz: https://creativecommons.org/licenses/by-sa/4.0/; Originaldatensatz: https://data.rlp-tourismus.de/api/v4/universal/659a0423-16a2-42ce-8844-ebd20d5321b5"
+  },
+  {
+    "id": "dzt-bf05b6aa1f8fc8b32a088d4d-2027-09-11",
+    "name": "Ritterfestspiele Burg Satzvey",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "start": "2027-09-11",
+    "end": "2027-09-12",
+    "date": "2027-09-11 bis 2027-09-12",
+    "city": "Mechernich-Satzvey",
+    "postcode": "53894",
+    "country": "Deutschland",
+    "venue": "Burg Satzvey",
+    "address": "An der Burg 3, 53894 Mechernich-Satzvey",
+    "lat": 50.6200506171904,
+    "lng": 6.70655635396724,
+    "pin_status": "approximate",
+    "pin_source": "open-data-germany",
+    "source": "https://data.rlp-tourismus.de/api/v4/universal/6884e5e2-dac5-487d-b70b-e5faad2ac686",
+    "source_provider": "Open Data Germany",
+    "source_creator": "Nordeifel Tourismus GmbH",
+    "source_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_attribution": "Datenquelle: Open Data Germany; Datenanbieter: Nordeifel Tourismus GmbH; Lizenz: https://creativecommons.org/licenses/by-sa/4.0/; Originaldatensatz: https://data.rlp-tourismus.de/api/v4/universal/6884e5e2-dac5-487d-b70b-e5faad2ac686",
+    "source_updated_at": "",
+    "website": "https://www.burgsatzvey.de/veranstaltungen/ritterfestspiele-herbst-2027-2/",
+    "websites": [
+      "https://www.burgsatzvey.de/veranstaltungen/ritterfestspiele-herbst-2027-2/"
+    ],
+    "info": "Datenquelle: Open Data Germany; Datenanbieter: Nordeifel Tourismus GmbH; Lizenz: https://creativecommons.org/licenses/by-sa/4.0/; Originaldatensatz: https://data.rlp-tourismus.de/api/v4/universal/6884e5e2-dac5-487d-b70b-e5faad2ac686\nSonntag: Schliesszeit wird noch geprüft (abweichende Veranstalterangaben).",
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-09-11",
+          "open": "12:00",
+          "close": "20:00"
+        }
+      ],
+      "source": "https://www.burgsatzvey.de/veranstaltungen/ritterfestspiele-herbst-2027-2/",
+      "method": "official-2027-saturday-only"
+    }
+  },
+  {
+    "id": "dzt-bf05b6aa1f8fc8b32a088d4d-2027-09-18",
+    "name": "Ritterfestspiele Burg Satzvey",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "start": "2027-09-18",
+    "end": "2027-09-19",
+    "date": "2027-09-18 bis 2027-09-19",
+    "city": "Mechernich-Satzvey",
+    "postcode": "53894",
+    "country": "Deutschland",
+    "venue": "Burg Satzvey",
+    "address": "An der Burg 3, 53894 Mechernich-Satzvey",
+    "lat": 50.6200506171904,
+    "lng": 6.70655635396724,
+    "pin_status": "approximate",
+    "pin_source": "open-data-germany",
+    "source": "https://data.rlp-tourismus.de/api/v4/universal/6884e5e2-dac5-487d-b70b-e5faad2ac686",
+    "source_provider": "Open Data Germany",
+    "source_creator": "Nordeifel Tourismus GmbH",
+    "source_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_attribution": "Datenquelle: Open Data Germany; Datenanbieter: Nordeifel Tourismus GmbH; Lizenz: https://creativecommons.org/licenses/by-sa/4.0/; Originaldatensatz: https://data.rlp-tourismus.de/api/v4/universal/6884e5e2-dac5-487d-b70b-e5faad2ac686",
+    "source_updated_at": "",
+    "website": "https://www.burgsatzvey.de/veranstaltungen/ritterfestspiele-herbst-2027-2/",
+    "websites": [
+      "https://www.burgsatzvey.de/veranstaltungen/ritterfestspiele-herbst-2027-2/"
+    ],
+    "info": "Datenquelle: Open Data Germany; Datenanbieter: Nordeifel Tourismus GmbH; Lizenz: https://creativecommons.org/licenses/by-sa/4.0/; Originaldatensatz: https://data.rlp-tourismus.de/api/v4/universal/6884e5e2-dac5-487d-b70b-e5faad2ac686\nSonntag: Schliesszeit wird noch geprüft (abweichende Veranstalterangaben).",
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-09-18",
+          "open": "12:00",
+          "close": "20:00"
+        }
+      ],
+      "source": "https://www.burgsatzvey.de/veranstaltungen/ritterfestspiele-herbst-2027-2/",
+      "method": "official-2027-saturday-only"
+    }
   }
 ]
