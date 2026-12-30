@@ -1,0 +1,19 @@
+name: DZT pilot - read only
+on:
+  push:
+    branches: [dzt-api-pilot-20261230]
+    paths: ['.github/workflows/dzt-test.yml', 'dzt-pilot.py']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read-only DZT search, no Rabenruf updates
+        env:
+          DZT_TEST_API_KEY: ${{ secrets.DZT_TEST_API_KEY }}
+        run: python3 dzt-pilot.py
