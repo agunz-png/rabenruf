@@ -634,6 +634,11 @@ export async function resolvePin(event:Data, options:{previous?:Data; source?:Da
     const provider=canon(trusted.source_provider);
     if(pin&&trusted.geo_verified===true)return verified(pin,"source");
     if(pin&&provider==="datatourisme"&&cc==="fr"&&inFrance(pin))sourceFallback=approximate(pin,"datatourisme");
+    // DZT records describe venue-level points, not guaranteed entrances. A
+    // source point may be a city centre: preserve only as explicitly approximate.
+    if(pin&&provider==="open data germany"&&cc==="de"&&trusted.pin_status==="approximate"&&
+       pin.lat>=47&&pin.lat<=55.2&&pin.lng>=5.5&&pin.lng<=15.6)
+      sourceFallback=approximate(pin,"open-data-germany");
   }
   const known=knownVenuePin(event,cc,postcode,trusted&&!locationChanged(trusted,event)?trusted:undefined);
   if(known)return known;

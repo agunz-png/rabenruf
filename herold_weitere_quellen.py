@@ -796,6 +796,15 @@ def organizer_domains(item):
 
 
 def same_event(left, right):
+    if any(x.get("source_provider") == "Open Data Germany" for x in (left,right)):
+        from herold_edition_match import edition_evidence, date_range, norm as edition_norm
+        if not edition_norm(left.get("country")) or edition_norm(left.get("country")) != edition_norm(right.get("country")):
+            return False
+        if not date_range(left) or date_range(left) != date_range(right):
+            return False
+        # No city-only or partial-date matching for DZT. Keep ambiguous aliases
+        # for the normal calendar review, rather than dropping them silently.
+        return edition_evidence(left,right)==2
     left_name, right_name = norm(left.get("name", "")), norm(right.get("name", ""))
     left_city, right_city = norm(left.get("city", "")), norm(right.get("city", ""))
     if not left_name or not right_name or not left_city or not right_city:
@@ -825,6 +834,8 @@ def is_manual_event(item):
 
 def source_priority(item):
     provider = norm(item.get("source_provider", ""))
+    if item.get("source_provider") == "Open Data Germany":
+        return 20
     if provider == "mirimor" or domain(item.get("source", "")) == domain(MIRIMOR_URL):
         return 0
     if domain(item.get("source", "")) in SOURCE_DOMAINS:

@@ -11,6 +11,8 @@ on:
       - herold_europa.py
       - herold_weitere_quellen.py
       - datatourisme_import.py
+      - dzt_import.py
+      - tests/test_dzt_import.py
       - herold_datatourisme_filter.py
       - herold_edition_match.py
       - tests/test_herold_edition_match.py
@@ -72,7 +74,7 @@ jobs:
 
       - name: Import und Fundschutz testen
         run: |
-          python3 -m unittest -v tests.test_datatourisme_import tests.test_herold_queue_dedup tests.test_herold_datatourisme_filter tests.test_herold_edition_match
+          python3 -m unittest -v tests.test_datatourisme_import tests.test_herold_queue_dedup tests.test_herold_datatourisme_filter tests.test_herold_edition_match tests.test_dzt_import
 
       - name: Gespeicherte Dubletten-Zuordnungen lesen
         run: |
@@ -251,6 +253,13 @@ jobs:
       - name: Französische DATAtourisme-Funde eingrenzen
         run: python3 herold_datatourisme_filter.py --apply
 
+      - name: Open Data Germany prüfen
+        id: dzt_import
+        continue-on-error: true
+        env:
+          DZT_API_KEY: ${{ secrets.DZT_TEST_API_KEY }}
+        run: python3 dzt_import.py
+
       - name: Buhurt-Turniere Europa prüfen
         run: |
           python3 herold_buhurt.py
@@ -296,6 +305,7 @@ jobs:
           import urllib.request
           from herold_datatourisme_filter import is_datatourisme, matching_primary
           from herold_edition_match import edition_evidence
+          from dzt_import import reviewed_target
           from herold_weitere_quellen import is_manual_event
 
           supabase_url = "https://xsrcdvtavnftwkndcfsr.supabase.co"
@@ -370,6 +380,9 @@ jobs:
                   continue
               # Include every strong match when testing ambiguity.
               targets = {t for t,e in approved_targets if edition_evidence(candidate,e)==2}
+              reviewed = reviewed_target(candidate, approved_targets)
+              if reviewed:
+                  targets.add(reviewed)
               if is_datatourisme(candidate):
                   targets.update(t for t,e in approved_targets if matching_primary(candidate,e))
               if len(targets)==1:
@@ -521,7 +534,7 @@ jobs:
         run: python3 herold_absagen.py
 
       - name: Warnung bei fehlgeschlagener Nachprüfung
-        if: steps.opening_hours_review.outcome == 'failure' || steps.cancellation_review.outcome == 'failure'
+        if: steps.opening_hours_review.outcome == 'failure' || steps.cancellation_review.outcome == 'failure' || steps.dzt_import.outcome == 'failure'
         run: |
           echo "::warning::Eine optionale Nachprüfung ist fehlgeschlagen; die geprüften Herold-Funde werden trotzdem gespeichert."
           echo "Optionale Nachprüfung fehlgeschlagen. Siehe betreffende Schritte; keine Aussage über ausgefallene Prüfungen." >> "$GITHUB_STEP_SUMMARY"

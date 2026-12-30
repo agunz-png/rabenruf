@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { resolvePin } from "../_shared/rabenruf-pin.ts";
+import { dztSourceMetadata, dztAttributedInfo } from "../_shared/rabenruf-dzt.ts";
 
 
 const allowedOrigin = (origin: string | null) => origin==="https://rabenruf-test.vercel.app";
@@ -314,7 +315,11 @@ Deno.serve(async (req: Request) => {
       if (coordinates.pin_status==="needs_review") {
         locationWarning = "Veranstaltung übernommen. Pin prüfen: Kein eindeutiger Kartenpunkt gefunden.";
       }
+      let dztMeta;
+      try { dztMeta=dztSourceMetadata(fund); }
+      catch(error) { return reply({error: error instanceof Error?error.message:"Ungültige Quellenangaben."},422); }
       event = {
+        ...(dztMeta||{}),
         id: "herold-" + eventId,
         name,
         type,
@@ -329,7 +334,7 @@ Deno.serve(async (req: Request) => {
         website: readOverride("website", fund.website || fund.organizer_url || fund.organizerUrl, 500),
         source: String(fund.source || "").trim(),
         organizer: readOverride("organizer", fund.organizer, 180),
-        info: readOverride("info", fund.info || "Gefunden und bestätigt durch den Herold", 2000),
+        info: dztAttributedInfo(readOverride("info", fund.info || "Gefunden und bestätigt durch den Herold", 2000),dztMeta),
         hours: readOverride("hours", fund.hours, 180),
         dailyHours: (() => {
           const proposed = payload.overrides?.dailyHours;

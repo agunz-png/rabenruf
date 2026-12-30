@@ -104,3 +104,15 @@ test("equivalent blank/city-only address and venue do not invalidate existing ex
  const out=await resolvePin(event,{previous:raw,request(){assert.fail("no lookup needed")}});
  assert.equal(out.lat,raw.lat);
 });
+
+test("DZT coordinates remain approximate; source edits or foreign coordinates invalidate fallback",async()=>{
+ const loc={city:"Kirkel",country:"Deutschland",venue:"Burg Kirkel",address:"Schlossbergstrasse, 66459 Kirkel",postcode:"66459"};
+ const source={...loc,lat:49.282847,lng:7.24014,source_provider:"Open Data Germany",pin_status:"approximate"};
+ const out=await resolvePin(loc,{source});
+ assert.deepEqual(out,{lat:49.282847,lng:7.24014,pin_status:"approximate",pin_source:"open-data-germany"});
+ for(const other of [{...source,lat:43},{...source,venue:"Andere Burg"},{...source,country:"Frankreich"},{...source,pin_status:"verified"}]){
+   assert.equal((await resolvePin(loc,{source:other})).pin_status,"needs_review");
+ }
+ const old={...loc,lat:49.283,lng:7.24,pin_status:"verified"};
+ assert.equal((await resolvePin(loc,{previous:old,source})).pin_status,"verified");
+});
