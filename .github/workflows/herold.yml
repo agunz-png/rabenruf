@@ -12,6 +12,8 @@ on:
       - herold_weitere_quellen.py
       - datatourisme_import.py
       - herold_datatourisme_filter.py
+      - herold_edition_match.py
+      - tests/test_herold_edition_match.py
       - tests/test_herold_datatourisme_filter.py
       - tests/__init__.py
       - tests/test_datatourisme_import.py
@@ -70,7 +72,7 @@ jobs:
 
       - name: Import und Fundschutz testen
         run: |
-          python3 -m unittest -v tests.test_datatourisme_import tests.test_herold_queue_dedup tests.test_herold_datatourisme_filter
+          python3 -m unittest -v tests.test_datatourisme_import tests.test_herold_queue_dedup tests.test_herold_datatourisme_filter tests.test_herold_edition_match
 
       - name: Gespeicherte Dubletten-Zuordnungen lesen
         run: |
@@ -289,30 +291,35 @@ jobs:
           python3 - <<'PY'
           import json
           import re
-          import unicodedata
           import os
           import urllib.parse
           import urllib.request
-          from datetime import date
-          from difflib import SequenceMatcher
           from herold_datatourisme_filter import is_datatourisme, matching_primary
+          from herold_edition_match import edition_evidence
+          from herold_weitere_quellen import is_manual_event
 
           supabase_url = "https://xsrcdvtavnftwkndcfsr.supabase.co"
           publishable_key = "sb_publishable_YeEqizrxcYL2mRZQai9HUw__Z8GlkPD"
-          query = urllib.parse.urlencode({
-              "select": "event_id,status,event",
-              "status": "eq.approved",
-          })
-          request = urllib.request.Request(
-              f"{supabase_url}/rest/v1/herold_decisions?{query}",
-              headers={
-                  "apikey": publishable_key,
-                  "Authorization": f"Bearer {publishable_key}",
-                  "Accept": "application/json",
-              },
-          )
-          with urllib.request.urlopen(request, timeout=30) as response:
-              approved = json.loads(response.read().decode("utf-8"))
+          approved = []
+          page_size = 1000
+          for offset in range(0, 100000, page_size):
+              query = urllib.parse.urlencode({
+                  "select": "event_id,status,event", "status": "eq.approved",
+                  "order": "event_id.asc", "limit": page_size, "offset": offset,
+              })
+              request = urllib.request.Request(
+                  f"{supabase_url}/rest/v1/herold_decisions?{query}",
+                  headers={"apikey": publishable_key, "Authorization": f"Bearer {publishable_key}", "Accept": "application/json"},
+              )
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  page = json.load(response)
+              if not isinstance(page, list):
+                  raise SystemExit("Kalenderabgleich: ungültige Antwort, Suchlauf gestoppt.")
+              approved.extend(page)
+              if len(page) < page_size:
+                  break
+          else:
+              raise SystemExit("Kalenderabgleich: unerwartet viele Seiten, Suchlauf gestoppt.")
 
           # Saved manual links take precedence over title and dates.
           with open(os.path.join(os.environ["RUNNER_TEMP"], "herold-manual-links.json"), encoding="utf-8") as handle:
@@ -324,63 +331,9 @@ jobs:
               if row.get("event_id")
           }
 
-          def normalized(value):
-              value = unicodedata.normalize("NFKD", str(value or "")).casefold()
-              value = "".join(char for char in value if not unicodedata.combining(char))
-              value = re.sub(r"[^a-z0-9]+", " ", value)
-              return re.sub(r"\s+", " ", value).strip()
-
-          def normalized_city(value):
-              city = normalized(value)
-              # Strip Swiss canton abbreviations only when used as a trailing token.
-              return re.sub(r"\\b(?:ag|ai|ar|be|bl|bs|fr|ge|gl|gr|ju|lu|ne|nw|ow|sg|sh|so|sz|tg|ti|ur|vd|vs|zg|zh)$", "", city).strip()
-
-          def date_range(event):
-              start = str(event.get("start") or "")
-              end = str(event.get("end") or start)
-              if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", start):
-                  return None
-              if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", end):
-                  end = start
-              return start, end
-
-          approved_events = [
-              row.get("event") for row in approved
-              if isinstance(row.get("event"), dict)
-          ]
-
           def matches_approved(candidate):
               candidate_id = str(candidate.get("id") or "")
-              if candidate_id in approved_ids or candidate_id in linked_ids:
-                  return True
-              candidate_name = normalized(candidate.get("name"))
-              candidate_city = normalized_city(candidate.get("city"))
-              candidate_dates = date_range(candidate)
-              if not candidate_name or not candidate_city or not candidate_dates:
-                  return False
-              for event in approved_events:
-                  if is_datatourisme(candidate) and matching_primary(candidate, event):
-                      return True
-                  name = normalized(event.get("name"))
-                  city = normalized_city(event.get("city"))
-                  dates = date_range(event)
-                  if not name or not city or not dates:
-                      continue
-                  if candidate_name != name or candidate_dates != dates:
-                      continue
-                  if normalized(candidate.get("country")) != normalized(event.get("country")):
-                      continue
-                  # Fyndling sometimes supplies an organizer as the city.
-                  # The alias is narrowly scoped to an identical event title and exact dates.
-                  malformed_city = candidate_city in ("neues ok", candidate_name)
-                  known_alias = (
-                      (candidate_name == "mittelaltermarkt zu basselstorff"
-                       and {candidate_city, city} == {"basselstorff", "bassersdorf"})
-
-                  )
-                  if candidate_city == city or malformed_city or known_alias:
-                      return True
-              return False
+              return candidate_id in approved_ids or candidate_id in linked_ids
 
           path = "herold-funde.json"
           with open(path, encoding="utf-8") as handle:
@@ -410,36 +363,37 @@ jobs:
                   continue
               if candidate_id in approved_ids or candidate_id in linked_ids or candidate_id in ledger_by_id:
                   continue
-              name = normalized(candidate.get("name"))
-              city = normalized_city(candidate.get("city"))
-              country = normalized(candidate.get("country"))
-              dates = date_range(candidate)
-              if not all((name, city, country, dates)):
+              # Manual discoveries are never removed by a heuristic. DATAtourisme
+              # festival/child logic and the stricter edition rule both need a
+              # single unique approved destination.
+              if is_manual_event(candidate):
                   continue
-              matches = [
-                  target_id for target_id, event in approved_targets
-                  if normalized(event.get("name")) == name
-                  and normalized_city(event.get("city")) == city
-                  and normalized(event.get("country")) == country
-                  and date_range(event) == dates
-              ]
-              if len(matches) == 1 and matches[0] != candidate_id:
-                  ledger_by_id[candidate_id] = {
-                      "candidate_id": candidate_id,
-                      "approved_event_id": matches[0],
-                      "name": candidate.get("name", ""),
-                      "start": dates[0], "end": dates[1]
-                  }
-                  newly_linked += 1
+              # Include every strong match when testing ambiguity.
+              targets = {t for t,e in approved_targets if edition_evidence(candidate,e)==2}
+              if is_datatourisme(candidate):
+                  targets.update(t for t,e in approved_targets if matching_primary(candidate,e))
+              if len(targets)==1:
+                  target_id=next(iter(targets))
+                  if target_id != candidate_id:
+                      ledger_by_id[candidate_id] = {
+                          "candidate_id": candidate_id,
+                          "approved_event_id": target_id,
+                          "name": candidate.get("name", ""),
+                          "start": candidate.get("start", ""),
+                          "end": candidate.get("end") or candidate.get("start", "")
+                      }
+                      newly_linked += 1
           with open(ledger_path, "w", encoding="utf-8") as handle:
               json.dump(sorted(ledger_by_id.values(), key=lambda row: row["candidate_id"]),
                         handle, ensure_ascii=False, indent=2)
               handle.write(chr(10))
-          linked_ids.update(ledger_by_id)
+          linked_ids.update(cid for cid,link in ledger_by_id.items() if link["approved_event_id"] in approved_ids)
           print("Neue eindeutige dauerhafte Verknüpfungen:", newly_linked)
 
           kept = [event for event in candidates if not matches_approved(event)]
           removed = len(candidates) - len(kept)
+          review_count = sum(any(edition_evidence(candidate,event)>0 for _,event in approved_targets) for candidate in kept)
+          print("Mögliche Dubletten bleiben zur Prüfung im Herold:", review_count)
           with open(path, "w", encoding="utf-8") as handle:
               json.dump(kept, handle, ensure_ascii=False, indent=2)
 

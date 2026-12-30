@@ -35,11 +35,39 @@
     "end": "2027-05-30"
   },
   {
+    "candidate_id": "eu-source-0acc9a83763fba73",
+    "approved_event_id": "mittelalterkalender-435cb8c3b8bcdd0a",
+    "name": "Plattenburgspektakel",
+    "start": "2027-06-19",
+    "end": "2027-06-20"
+  },
+  {
     "candidate_id": "eu-source-0bfd7d8f530a1c9e",
     "approved_event_id": "eu-source-ee25e9e843dba2c2",
     "name": "Mittelalterfest",
     "start": "2027-09-11",
     "end": "2027-09-12"
+  },
+  {
+    "candidate_id": "eu-source-0c2dd2604d2c6e2b",
+    "approved_event_id": "eu-source-8ea65c5ccbf589fd",
+    "name": "Burgfest Burghausen",
+    "start": "2027-07-09",
+    "end": "2027-07-11"
+  },
+  {
+    "candidate_id": "eu-source-0da01ba732860205",
+    "approved_event_id": "eu-source-81990f6323e4a8e8",
+    "name": "Ritterturnier und Ostermarkt Loreley",
+    "start": "2027-03-27",
+    "end": "2027-03-29"
+  },
+  {
+    "candidate_id": "eu-source-1bd4df067804ff0c",
+    "approved_event_id": "eu-source-14ce530caf42590b",
+    "name": "Mittelalterspektakel Sandizell",
+    "start": "2027-05-06",
+    "end": "2027-05-09"
   },
   {
     "candidate_id": "eu-source-1d3b27cd4c2ab7c2",
@@ -56,6 +84,13 @@
     "end": "2026-12-20"
   },
   {
+    "candidate_id": "eu-source-2de0c35214da5e42",
+    "approved_event_id": "mittelalterkalender-af95eea39a8fe54b",
+    "name": "Oster-Ritterfest Zitadelle Spandau",
+    "start": "2027-03-27",
+    "end": "2027-03-29"
+  },
+  {
     "candidate_id": "eu-source-2f68bf7f90f3ea3b",
     "approved_event_id": "mittelalterkalender-b4b44c2d279aa516",
     "name": "ANNO 1292",
@@ -63,11 +98,32 @@
     "end": "2026-11-08"
   },
   {
+    "candidate_id": "eu-source-39b6067b6e2f5bd7",
+    "approved_event_id": "mittelalterkalender-d1c410d04225840b",
+    "name": "Mandelbachtaler Mittelaltermarkt",
+    "start": "2027-07-09",
+    "end": "2027-07-11"
+  },
+  {
+    "candidate_id": "eu-source-45a2f85ee563d709",
+    "approved_event_id": "mittelalterkalender-578b38af483cbc90",
+    "name": "Retro MPS Weil am Rhein MPS",
+    "start": "2027-08-14",
+    "end": "2027-08-15"
+  },
+  {
     "candidate_id": "eu-source-469fbace0b1469af",
     "approved_event_id": "mittelalterkalender-4a67ea0964acc6ce",
     "name": "mittelalterlicher Weihnachtsmarkt",
     "start": "2026-11-28",
     "end": "2026-11-29"
+  },
+  {
+    "candidate_id": "eu-source-4e2f51ed1f86ad7d",
+    "approved_event_id": "mittelalterkalender-e2b4317066ccda40",
+    "name": "Mittelaltermarkt Mosbach",
+    "start": "2027-11-06",
+    "end": "2027-11-07"
   },
   {
     "candidate_id": "eu-source-4f1ed09bbd23ab8b",
@@ -82,6 +138,13 @@
     "name": "Burgfrühling auf der Runneburg",
     "start": "2027-04-03",
     "end": "2027-04-04"
+  },
+  {
+    "candidate_id": "eu-source-588faf267b88498c",
+    "approved_event_id": "mittelalterkalender-7ee98c8db4d96954",
+    "name": "Ritterturnier und Mittelaltermarkt Kloster Altzella",
+    "start": "2027-03-20",
+    "end": "2027-03-21"
   },
   {
     "candidate_id": "eu-source-58d79b20af095009",
@@ -133,11 +196,25 @@
     "end": "2026-12-04"
   },
   {
+    "candidate_id": "eu-source-70f5ac29feb0c25a",
+    "approved_event_id": "eu-source-71398710691d3d3f",
+    "name": "Historischer Martinsmarkt",
+    "start": "2027-03-26",
+    "end": "2027-11-14"
+  },
+  {
     "candidate_id": "eu-source-799fc26f6199476d",
     "approved_event_id": "mittelalterkalender-348527f8a417d2de",
     "name": "Burg und Pferd",
     "start": "2027-05-27",
     "end": "2027-05-30"
+  },
+  {
+    "candidate_id": "eu-source-7b3e80481ee52ab6",
+    "approved_event_id": "mittelalterkalender-b6680d9557c61eb6",
+    "name": "Burgfest Neustadt-Glewe",
+    "start": "2027-06-04",
+    "end": "2027-06-06"
   },
   {
     "candidate_id": "eu-source-7f4e10146380db27",
@@ -168,6 +245,13 @@
     "end": "2027-05-30"
   },
   {
+    "candidate_id": "eu-source-915d4f5a23aae6ed",
+    "approved_event_id": "eu-source-1f05b363a3090a38",
+    "name": "Elfia Vorden",
+    "start": "2027-05-01",
+    "end": "2027-05-02"
+  },
+  {
     "candidate_id": "eu-source-95be009dcdbc9ac0",
     "approved_event_id": "mittelalterkalender-7be8854a1b813689",
     "name": "5. Mittelalterfest in Ebeleben",
@@ -189,11 +273,53 @@
     "end": "2027-10-03"
   },
   {
+    "candidate_id": "eu-source-a6e8c9c67d4a76ad",
+    "approved_event_id": "mittelalterkalender-bd70c07f3af7d116",
+    "name": "Ritterfest am Kloster",
+    "start": "2027-09-18",
+    "end": "2027-09-19"
+  },
+  {
+    "candidate_id": "eu-source-ab096d3b37d2a5e5",
+    "approved_event_id": "mittelalterkalender-ccf142db0baab9a4",
+    "name": "Gauklerfest Zitadelle Spandau",
+    "start": "2027-10-02",
+    "end": "2027-10-03"
+  },
+  {
+    "candidate_id": "eu-source-ab6ed2a93fc78806",
+    "approved_event_id": "eu-source-68ecc3dec49b7051",
+    "name": "Mittelaltermarkt Gut Wolfgangshof",
+    "start": "2027-04-24",
+    "end": "2027-04-25"
+  },
+  {
+    "candidate_id": "eu-source-ae8219b6da479102",
+    "approved_event_id": "eu-source-44e53ff249798742",
+    "name": "Ritter-Spektakel auf Schloß Hermsdorf Ottendorf-Okrilla",
+    "start": "2027-09-04",
+    "end": "2027-09-05"
+  },
+  {
     "candidate_id": "eu-source-b2bb695b0c643234",
     "approved_event_id": "mittelalterkalender-e1300f9113172d29",
     "name": "Adventszauber",
     "start": "2026-11-21",
     "end": "2026-11-21"
+  },
+  {
+    "candidate_id": "eu-source-b72df5d2c8879cb8",
+    "approved_event_id": "eu-source-38fd76c868447c52",
+    "name": "Mittelalterspektakel zu Schloss Guteneck",
+    "start": "2027-04-30",
+    "end": "2027-05-02"
+  },
+  {
+    "candidate_id": "eu-source-b92147b3887dd5d1",
+    "approved_event_id": "mittelalterkalender-1acde9995fc717d4",
+    "name": "Anno 1280 Rittergut Kruse zu Gütersloh",
+    "start": "2027-05-27",
+    "end": "2027-05-30"
   },
   {
     "candidate_id": "eu-source-c0a8454650fd4cf1",
@@ -217,11 +343,25 @@
     "end": "2027-06-20"
   },
   {
+    "candidate_id": "eu-source-c47c9c0c3d94ffbf",
+    "approved_event_id": "eu-source-6c4cdc4261506c3c",
+    "name": "Mittelalter & Fantasytage mit Drachen Loreley",
+    "start": "2027-10-02",
+    "end": "2027-10-03"
+  },
+  {
     "candidate_id": "eu-source-cd49ac1fb49e0916",
     "approved_event_id": "mittelalterkalender-a42368f49f5aa8ac",
     "name": "Colosseum Hasalaha",
     "start": "2027-09-04",
     "end": "2027-09-05"
+  },
+  {
+    "candidate_id": "eu-source-ce82f5583a53cb10",
+    "approved_event_id": "mittelalterkalender-9150639884d513ce",
+    "name": "MPS Speyer",
+    "start": "2027-08-21",
+    "end": "2027-08-22"
   },
   {
     "candidate_id": "eu-source-d0f7fe26b4841ef5",
@@ -238,6 +378,13 @@
     "end": "2027-06-13"
   },
   {
+    "candidate_id": "eu-source-d6ac208bc16dfc3c",
+    "approved_event_id": "eu-source-c0331d983cb5411f",
+    "name": "Mittelalter-Spektakel zu Bietigheim",
+    "start": "2027-02-26",
+    "end": "2027-02-28"
+  },
+  {
     "candidate_id": "eu-source-d7207b230d54ca0b",
     "approved_event_id": "mittelalterkalender-1aaa0c8ba8fe4585",
     "name": "Winterspectaculum zu den Rauhnächten",
@@ -245,11 +392,25 @@
     "end": "2027-01-05"
   },
   {
+    "candidate_id": "eu-source-d84b3e411bd2c8c6",
+    "approved_event_id": "eu-source-2cd772add9fc9c38",
+    "name": "Oster- Ritterturnier",
+    "start": "2027-03-27",
+    "end": "2027-03-29"
+  },
+  {
     "candidate_id": "eu-source-e132e22ba57ef512",
     "approved_event_id": "mittelalterkalender-62ed7fadddff0d9b",
     "name": "2. Mittelaltermarkt zu Hosena",
     "start": "2026-12-19",
     "end": "2026-12-20"
+  },
+  {
+    "candidate_id": "eu-source-f0158f016448b985",
+    "approved_event_id": "mittelalterkalender-7bc75884905f28de",
+    "name": "MPS Rastede",
+    "start": "2027-05-06",
+    "end": "2027-05-09"
   },
   {
     "candidate_id": "eu-source-fe7901e4bc1821ed",

@@ -89,6 +89,50 @@ function normalizeDailyRange(open: string, close: string, nextDay: boolean) {
   return { open, close, ...(overnight ? { closeNextDay: true } : {}) };
 }
 
+function heroldEditionEvidence(a: Record<string, unknown>,b: Record<string, unknown>){
+  const norm=(value: unknown)=>String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ß/g,"ss").replace(/[^a-z0-9]+/g," ").trim();
+  if(!a||!b)return 0;
+  const country=norm(a.country);
+  if(!country||country!==norm(b.country))return 0;
+  const range=(e: Record<string, unknown>)=>{const start=String(e.start||""),end=String(e.end||start);return /^20\d{2}-\d{2}-\d{2}$/.test(start)&&/^20\d{2}-\d{2}-\d{2}$/.test(end)&&start<=end?[start,end]:null;};
+  const x=range(a),y=range(b);
+  if(!x||!y||x[1]<y[0]||y[1]<x[0])return 0; // real separate weekends
+  const exact=x[0]===y[0]&&x[1]===y[1];
+  const title=(e: Record<string, unknown>)=>norm(e.name).replace(/\bmittelalterlich(?:es|e|er)? phantasie spectaculum\b/g,"mps").replace(/^\d+\s+/,"").replace(/\b20\d{2}\b/g,"").replace(/\s+/g," ").trim();
+  const city=(e: Record<string, unknown>)=>{let c=norm(e.city);return country==="schweiz"?c.replace(/\b(?:ag|ai|ar|be|bl|bs|fr|ge|gl|gr|ju|lu|ne|nw|ow|sg|sh|so|sz|tg|ti|ur|vd|vs|zg|zh)$/,"").trim():c;};
+  const c=city(a),d=city(b),t=title(a),u=title(b);
+  if(!c||!d||!t||!u)return 0;
+  const whole=(s: string,v: string)=>v&&(" "+s+" ").includes(" "+v+" ");
+  const nearCity=(x: string,y: string)=>{if(x===y)return true;if(Math.min(x.length,y.length)<6||Math.abs(x.length-y.length)>1)return false;let i=0,j=0,errors=0;while(i<x.length&&j<y.length){if(x[i]===y[j]){i++;j++;continue;}if(++errors>1)return false;if(x.length>=y.length)i++;if(y.length>=x.length)j++;}return errors+(i<x.length||j<y.length?1:0)<=1;};
+  const related=c===d||nearCity(c,d)||c.length>=4&&d.length>=4&&(whole(c,d)||whole(d,c)||whole(t,d)||whole(u,c));
+  const v=norm(a.venue),w=norm(b.venue);
+  const genericVenue=/^(altstadt|innenstadt|marktplatz|stadtpark|schlosspark|festplatz|festwiese|burg|schloss|park)$/;
+  const sameVenue=v.length>=8&&v===w&&!genericVenue.test(v);
+  const distinctVenue=v.length>=8&&w.length>=8&&v!==w&&!whole(v,w)&&!whole(w,v)&&!genericVenue.test(v)&&!genericVenue.test(w);
+  const pa=String(a.postcode||"").replace(/\s/g,""),pb=String(b.postcode||"").replace(/\s/g,"");
+  const zipConflict=pa&&pb&&pa!==pb;
+  const significant=(s: string)=>s.split(" ").filter(k=>k.length>=4&&!/^(mittelalter.*|historisch.*|ritter.*|markt.*|fest.*|spektakel|spectaculum|festival|schloss|burg|kloster|oster.*|pfingst.*|weihnacht.*|advent.*|phantasie|fantasy|phantastisch.*|kunsthandwerk.*|tage|turnier|wochenende|grosse|veranstaltung|mittelalterlich.*)$/.test(k));
+  const ta=significant(t),tb=significant(u),shared=ta.filter(k=>tb.includes(k));
+  const sameCore=ta.length>0&&tb.length>0&&ta.join(" ")===tb.join(" ");
+  const distinctCore=sameCore&&ta.some(k=>!whole(c,k)&&!whole(d,k));
+  const site=(e: Record<string, unknown>)=>String(e.website||"").toLowerCase().replace(/^https?:\/\/(?:www\.)?/,"").split(/[?#]/)[0].replace(/\/+$/,"");
+  const sa=site(a),sb=site(b),path=sa.split("/").slice(1).join("/");
+  const specificSite=sa&&sa===sb&&path.length>=6&&!/(^|\/)(?:termine|events|veranstaltungen|terminuebersicht|kalender|home|index|5vents)(?:\.[a-z]+)?$/.test(path)&&!/(?:facebook\.com|fyndling\.de|mittelalterkalender\.info)/.test(sa);
+  if(distinctVenue&&!shared.some(k=>!whole(c,k)&&!whole(d,k))&&t!==u&&!specificSite)return 0;
+  // Exact venue or same municipality + a distinctive matching title. A shared
+  // directory hostname, generic programme title or pin alone is not enough.
+  const mpsTitle=(n: string,place: string)=>n==="mps"||n==="mps "+place||n==="retro mps "+place;
+  if(exact&&!zipConflict&&!distinctVenue&&(c===d&&mpsTitle(t,c)&&mpsTitle(u,d)||(c===d||sameVenue)&&distinctCore||
+      sameVenue&&t===u||specificSite&&(c===d||sameVenue)&&(shared.length||t===u)))return 2;
+  if(sameVenue&&(!zipConflict||shared.length))return 1;
+  if(related&&(t===u||shared.length||specificSite||t.includes(u)||u.includes(t)||
+      /(?:mittelalter|ritter|mps)/.test(t)&&/(?:mittelalter|ritter|mps)/.test(u)))return 1;
+  if(exact&&sameCore&&ta.some(k=>k.length>=5))return 1; // misspelled/wrong city
+  if(exact&&shared.length&&shared.some(k=>k.length>=6&&(whole(t,k)&&whole(u,k)))&&
+     (ta.length===1||tb.length===1||shared.length>=2))return 1;
+  return 0;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return reply({ error: "Methode nicht erlaubt." }, 405);
@@ -180,9 +224,11 @@ Deno.serve(async (req: Request) => {
         String(fund.end)>=String(fund.start) &&
         Math.abs(Date.parse(String(fund.start))-Date.parse(String(approved.start))) <= 31*86400000;
       // The admin can explicitly select a differently named event, but not
-      // bypass verification of the full dates, country, and exact city.
+      // bypass verification of full dates and country. Alternate city names
+      // require positive title/venue evidence and explicit confirmation.
       const manualDuplicate = action === "duplicate" && payload.manual_confirmation === true &&
-        Boolean(fundTitle && approvedTitle) && exactCity && sameDates && sameCountry;
+        Boolean(fundTitle && approvedTitle) && sameDates && sameCountry &&
+        (exactCity || heroldEditionEvidence(fund,approved)>0);
       if (!(sameDates && samePlace && sameCountry && sameTitle) && !changeAllowed && !manualDuplicate) {
         const differences: string[] = [];
         if (!sameTitle) differences.push("Name: Herold „" + String(fund.name || "–") + "“, Kalender „" + String(approved.name || "–") + "“");

@@ -5564,7 +5564,47 @@ function goBack(){
 const HEROLD_MERGED_PUBLIC_IDS = {
   "herold-mittelalterkalender-aeb53f38c4f76dea":"herold-eu-source-49964629f1dba2e1",
   "herold-datatourisme-8467c949-1de0-3979-a13f-35d26b8baa07-2027-08-01":"herold-datatourisme-bd3004c9-6779-3d2b-b343-c1b8e7af76d4-2027-08-01",
-  "herold-datatourisme-9bd91672-a8fe-38df-97ff-128a7080e47f-2027-08-02":"herold-datatourisme-bd3004c9-6779-3d2b-b343-c1b8e7af76d4-2027-08-01"
+  "herold-datatourisme-9bd91672-a8fe-38df-97ff-128a7080e47f-2027-08-02":"herold-datatourisme-bd3004c9-6779-3d2b-b343-c1b8e7af76d4-2027-08-01",
+  "herold-eu-source-6a499df750f4b5cb":"herold-eu-source-508341ce0be71171",
+  "herold-eu-source-322e0372942f6005":"herold-mittelalterkalender-af95eea39a8fe54b",
+  "herold-eu-source-8fce41a913bc2e97":"herold-mittelalterkalender-eae77b1970a194e9",
+  "herold-eu-source-442b80ce1d19e5a3":"herold-mittelalterkalender-eae77b1970a194e9",
+  "herold-eu-source-3c663a1c8a398038":"herold-mittelalterkalender-ccf142db0baab9a4",
+  "herold-eu-source-6a497c4d54dc73cd":"herold-mittelalterkalender-bd70c07f3af7d116",
+  "herold-mittelalterkalender-82c7dd81fabc2c74":"herold-eu-source-53104e212ec2a4ed",
+  "herold-eu-source-2b9ce1aa63ada902":"herold-eu-source-4179c13fd2a29802",
+  "herold-eu-source-017a9c0b1524c31b":"herold-mittelalterkalender-f3fb254ae0a43463",
+  "herold-eu-source-e5f049db6580c796":"herold-mittelalterkalender-49e3ea13d5d4ece3",
+  "herold-mittelalterkalender-9efd4669c65858b3":"herold-eu-source-1ae298d0d63c898b",
+  "herold-mittelalterkalender-8ff03a73b7f71d3a":"herold-eu-source-1c438da4133094bb",
+  "herold-mittelalterkalender-9e0b3acd27325595":"herold-eu-source-ac368ce05ae192fe",
+  "herold-mittelalterkalender-49293bc0290bf91c":"herold-eu-source-f29321d7a463cace",
+  "herold-eu-source-b9c418b9bad08156":"herold-mittelalterkalender-ea3ed2a1747f3167",
+  "herold-eu-source-39c2dda2743ac8dd":"herold-mittelalterkalender-4fca2ed70bf742f5",
+  "herold-eu-source-ee1124031db58fd3":"herold-mittelalterkalender-ac4ceb24d9312f76",
+  "herold-eu-source-cb78efe17e925968":"herold-mittelalterkalender-ba6b2662b397ebc1",
+  "herold-eu-source-15380de4dab0cf22":"herold-mittelalterkalender-17685db9c2a43da1",
+  "herold-community-buhurt-2027-swaiut-toringi-cup":"herold-bi-buhurt-22ce6d25fdd7a22a",
+  "herold-community-buhurt-2027-st-georgen-cup":"herold-bi-buhurt-15b3998f88f51b66",
+  "herold-eu-source-f3813ce07c0d0537":"herold-eu-source-a250946d75f02433",
+  "herold-eu-source-52246ac9038349d3":"herold-mittelalterkalender-a6e805baa282040f",
+  "herold-eu-source-123b95587088890a":"herold-eu-source-416bc118b87a9e9f",
+  "herold-eu-source-4bc2f0d4f8126b8a":"herold-eu-source-14ce530caf42590b",
+  "herold-eu-source-8e817d76bc400c2c":"herold-eu-source-38fd76c868447c52",
+  "herold-eu-source-4cce2f60dc8d875f":"herold-eu-source-466f3bbaab3eee77",
+  "herold-eu-source-837df104a67b3988":"herold-mittelalterkalender-7033063da529982d",
+  "herold-mittelalterkalender-dce3c00582bf9041":"herold-eu-source-8d551eb9592ad3bd",
+  "herold-eu-source-d9af41d81b95e36d":"herold-eu-source-9040bc7c8294b29d",
+  "herold-eu-source-92b99e2dd51b16a6":"herold-mittelalterkalender-d9a7404e77198f84",
+  "herold-mittelalterkalender-46899dadb2a15f69":"herold-eu-source-9c6d213265cc150e",
+  "herold-eu-source-a0e2a4e6f0521b61":"herold-mittelalterkalender-f2ee73d5cdbb88f8",
+  "herold-eu-source-c2c652bb57d572ce":"herold-mittelalterkalender-7ee98c8db4d96954",
+  "herold-eu-source-393dc3476bcc175b":"herold-eu-source-8d377b92bcc4fa66",
+  "herold-eu-source-a8a8453ccff7cf76":"herold-mittelalterkalender-3efa660d8aedadb3",
+  "herold-mittelalterkalender-49992425ac62483f":"herold-eu-source-53aa662bd0620fb3",
+  "herold-mittelalterkalender-67a1c73c899d5e5b":"herold-eu-source-74e1f3a92c5e700d",
+  "herold-eu-source-7a64ceb998518982":"herold-eu-source-07ba7edf9bb3098e",
+  "herold-eu-source-12555af53ad61eea":"herold-mittelalterkalender-dffe5f66fa89f3e1"
 };
 function canonicalFavoriteId(id){
   const target=HEROLD_MERGED_PUBLIC_IDS[id];
@@ -6341,6 +6381,7 @@ async function loadEventWeather(event){
 }
 
 function openEvent(id){
+  id=canonicalFavoriteId(id);
   id=canonicalFavoriteId(id);
 
   const event =
@@ -7341,8 +7382,55 @@ function heroldFestivalDayAlias(child,parent){
   const site=e=>String(e.website||"").toLowerCase().replace(/^https?:\/\/(?:www\.)?/,"").replace(/\/+$/,"");
   return !!(a&&b&&b.start<b.end&&b.start<=a.start&&a.end<=b.end&&site(child)&&site(child)===site(parent));
 }
+// Evidence for the same edition, not just similar dates or a shared directory.
+// 2 = strong exact-date match; 1 = reviewable, never silently deleted.
+function heroldEditionEvidence(a,b){
+  const norm=value=>String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ß/g,"ss").replace(/[^a-z0-9]+/g," ").trim();
+  if(!a||!b)return 0;
+  const country=norm(a.country);
+  if(!country||country!==norm(b.country))return 0;
+  const range=e=>{const start=String(e.start||""),end=String(e.end||start);return /^20\d{2}-\d{2}-\d{2}$/.test(start)&&/^20\d{2}-\d{2}-\d{2}$/.test(end)&&start<=end?[start,end]:null;};
+  const x=range(a),y=range(b);
+  if(!x||!y||x[1]<y[0]||y[1]<x[0])return 0; // real separate weekends
+  const exact=x[0]===y[0]&&x[1]===y[1];
+  const title=e=>norm(e.name).replace(/\bmittelalterlich(?:es|e|er)? phantasie spectaculum\b/g,"mps").replace(/^\d+\s+/,"").replace(/\b20\d{2}\b/g,"").replace(/\s+/g," ").trim();
+  const city=e=>{let c=norm(e.city);return country==="schweiz"?c.replace(/\b(?:ag|ai|ar|be|bl|bs|fr|ge|gl|gr|ju|lu|ne|nw|ow|sg|sh|so|sz|tg|ti|ur|vd|vs|zg|zh)$/,"").trim():c;};
+  const c=city(a),d=city(b),t=title(a),u=title(b);
+  if(!c||!d||!t||!u)return 0;
+  const whole=(s,v)=>v&&(" "+s+" ").includes(" "+v+" ");
+  const nearCity=(x,y)=>{if(x===y)return true;if(Math.min(x.length,y.length)<6||Math.abs(x.length-y.length)>1)return false;let i=0,j=0,errors=0;while(i<x.length&&j<y.length){if(x[i]===y[j]){i++;j++;continue;}if(++errors>1)return false;if(x.length>=y.length)i++;if(y.length>=x.length)j++;}return errors+(i<x.length||j<y.length?1:0)<=1;};
+  const related=c===d||nearCity(c,d)||c.length>=4&&d.length>=4&&(whole(c,d)||whole(d,c)||whole(t,d)||whole(u,c));
+  const v=norm(a.venue),w=norm(b.venue);
+  const genericVenue=/^(altstadt|innenstadt|marktplatz|stadtpark|schlosspark|festplatz|festwiese|burg|schloss|park)$/;
+  const sameVenue=v.length>=8&&v===w&&!genericVenue.test(v);
+  const distinctVenue=v.length>=8&&w.length>=8&&v!==w&&!whole(v,w)&&!whole(w,v)&&!genericVenue.test(v)&&!genericVenue.test(w);
+  const pa=String(a.postcode||"").replace(/\s/g,""),pb=String(b.postcode||"").replace(/\s/g,"");
+  const zipConflict=pa&&pb&&pa!==pb;
+  const significant=s=>s.split(" ").filter(k=>k.length>=4&&!/^(mittelalter.*|historisch.*|ritter.*|markt.*|fest.*|spektakel|spectaculum|festival|schloss|burg|kloster|oster.*|pfingst.*|weihnacht.*|advent.*|phantasie|fantasy|phantastisch.*|kunsthandwerk.*|tage|turnier|wochenende|grosse|veranstaltung|mittelalterlich.*)$/.test(k));
+  const ta=significant(t),tb=significant(u),shared=ta.filter(k=>tb.includes(k));
+  const sameCore=ta.length>0&&tb.length>0&&ta.join(" ")===tb.join(" ");
+  const distinctCore=sameCore&&ta.some(k=>!whole(c,k)&&!whole(d,k));
+  const site=e=>String(e.website||"").toLowerCase().replace(/^https?:\/\/(?:www\.)?/,"").split(/[?#]/)[0].replace(/\/+$/,"");
+  const sa=site(a),sb=site(b),path=sa.split("/").slice(1).join("/");
+  const specificSite=sa&&sa===sb&&path.length>=6&&!/(^|\/)(?:termine|events|veranstaltungen|terminuebersicht|kalender|home|index|5vents)(?:\.[a-z]+)?$/.test(path)&&!/(?:facebook\.com|fyndling\.de|mittelalterkalender\.info)/.test(sa);
+  if(distinctVenue&&!shared.some(k=>!whole(c,k)&&!whole(d,k))&&t!==u&&!specificSite)return 0;
+  // Exact venue or same municipality + a distinctive matching title. A shared
+  // directory hostname, generic programme title or pin alone is not enough.
+  const mpsTitle=(n,place)=>n==="mps"||n==="mps "+place||n==="retro mps "+place;
+  if(exact&&!zipConflict&&!distinctVenue&&(c===d&&mpsTitle(t,c)&&mpsTitle(u,d)||(c===d||sameVenue)&&distinctCore||
+      sameVenue&&t===u||specificSite&&(c===d||sameVenue)&&(shared.length||t===u)))return 2;
+  if(sameVenue&&(!zipConflict||shared.length))return 1;
+  if(related&&(t===u||shared.length||specificSite||t.includes(u)||u.includes(t)||
+      /(?:mittelalter|ritter|mps)/.test(t)&&/(?:mittelalter|ritter|mps)/.test(u)))return 1;
+  if(exact&&sameCore&&ta.some(k=>k.length>=5))return 1; // misspelled/wrong city
+  if(exact&&shared.length&&shared.some(k=>k.length>=6&&(whole(t,k)&&whole(u,k)))&&
+     (ta.length===1||tb.length===1||shared.length>=2))return 1;
+  return 0;
+}
+
 function heroldSameEvent(a,b){
   if(!a || !b) return false;
+  if(heroldEditionEvidence(a,b)===2)return true;
   const datesA=heroldDateRange(a), datesB=heroldDateRange(b);
   // An overlap alone is insufficient; both start and end must match.
   if(!datesA || !datesB || datesA.start!==datesB.start || datesA.end!==datesB.end) return false;
@@ -7368,25 +7456,18 @@ function heroldSameEvent(a,b){
   const tokensA=heroldNameTokens(a.name),tokensB=heroldNameTokens(b.name);
   const nameA=tokensA.join(" "),nameB=tokensB.join(" ");
   if(!nameA || !nameB || !samePlace) return false;
-  if(nameA===nameB) return true;
+  if(nameA===nameB && !new Set(["mittelalterfestival","mittelaltermarkt","mittelaltermarkt festival","mittelalterfest","markt","ritterturnier","mittelalterspektakel"]).has(nameA)){
+    const va=heroldNorm(a.venue),vb=heroldNorm(b.venue);
+    if(!(va&&vb&&va!==vb))return true;
+  }
 
   // This Bremen event is stored under two source titles. Match only the same edition.
   if(countryA==="deutschland" && cityA==="bremen" && cityB==="bremen" &&
     [nameA,nameB].sort().join("|")==="schlachte zauber bremen|schlachtezauber eine reise ins mittelalter") return true;
 
-  // Fyndling often uses the generic title "Mittelalterfestival". With an
-  // exact country, full date range and place match, this is a duplicate candidate.
-  const genericTitles=new Set(["mittelalterfestival","mittelaltermarkt","mittelaltermarkt festival"]);
-  if(genericTitles.has(nameA)||genericTitles.has(nameB)) return true;
-
-  // Other source and calendar titles may differ. Only treat them as the same when
-  // full dates, country, exact place/postcode and official website also agree.
-  const hosts=event=>[event.website,event.url,...(Array.isArray(event.websites)?event.websites:[])]
-    .map(value=>String(value||"").trim().toLowerCase()
-      .replace(/^https?:\/\//,"").replace(/^www\./,"").split(/[/?#]/)[0])
-    .filter(Boolean);
-  const websiteA=new Set(hosts(a));
-  return hosts(b).some(host=>websiteA.has(host));
+  // Generic title & shared organiser homepage now require evidence; otherwise
+  // send the candidate to Korrekturen instead of dropping it.
+  return false;
 }
 function heroldDeduplicate(list,existing=[]){
   const kept=[];
@@ -7645,7 +7726,7 @@ async function ladeHeroldFunde(){
       if(autoResponse.ok){
         const autoLinks=await autoResponse.json();
         if(Array.isArray(autoLinks)) for(const link of autoLinks){
-          if(link?.candidate_id && link?.approved_event_id)
+          if(link?.candidate_id && link?.approved_event_id && bereitsBestaetigt.some(e=>String(e.id||"").replace(/^herold-/,"")===String(link.approved_event_id).replace(/^herold-/,"")))
             verknuepfteIds.add(String(link.candidate_id));
         }
       }
@@ -8000,6 +8081,7 @@ function heroldDatumsKonflikt(fund,event){
  if(!a||!b||a.start>a.end||b.start>b.end||a.end<b.start||b.end<a.start||
     (a.start===b.start&&a.end===b.end)||a.start.slice(0,4)!==b.start.slice(0,4))return false;
  const near=(x,y)=>Math.abs(Date.parse(x)-Date.parse(y))<=86400000;
+ if(heroldEditionEvidence(fund,event)>0)return true;
  if(!near(a.start,b.start)||!near(a.end,b.end))return false;
  const country=heroldNorm(fund.country),city=heroldCityNorm(fund.city);
  if(!country||!city||country!==heroldNorm(event.country)||city!==heroldCityNorm(event.city))return false;
@@ -8023,7 +8105,13 @@ function heroldDatumsKonflikte(fund){
  }
  return [...result.values()];
 }
-function heroldDashboardIsDuplicate(fund){return heroldMoeglicheDuplikate(fund).length>0 || heroldDatumsKonflikte(fund).length>0 || heroldDatumsAenderungen(fund).length>0;}
+function heroldSuspiciousDuration(fund){
+ const range=heroldDateRange(fund);
+ if(!range)return false;
+ const days=(Date.parse(range.end)-Date.parse(range.start))/86400000+1;
+ return days>14&&!/(weihnacht|advent|christmas|noel|navidad|natale|rauhnachte|wintermarkt|winterzauber)/.test(heroldNorm(fund.name));
+}
+function heroldDashboardIsDuplicate(fund){return heroldSuspiciousDuration(fund) || heroldMoeglicheDuplikate(fund).length>0 || heroldDatumsKonflikte(fund).length>0 || heroldDatumsAenderungen(fund).length>0;}
 function heroldPendingPins(){
   return getCurrentEvents().filter(e=>{
     if(e.status==="cancelled")return false;
@@ -8157,7 +8245,9 @@ function heroldMoeglicheDuplikate(fund, manuell=false){
     if(!target.linkable || !id || String(fund.id||"")===id) continue;
     const other=heroldDateRange(event);
     if(!other || range.start!==other.start || range.end!==other.end) continue;
-    if(country!==heroldNorm(event.country) || !heroldSameCity(fund.city,event.city)) continue;
+    if(country!==heroldNorm(event.country)) continue;
+    if(heroldEditionEvidence(fund,event)>0){found.set(id,target);continue;}
+    if(!heroldSameCity(fund.city,event.city)) continue;
     const otherName=heroldNorm(event.name);
     if(!otherName) continue;
     const sameName=name===otherName || name==="mittelaltermarkt" ||
@@ -8217,6 +8307,7 @@ function renderHerold(){
           return calendarId?'<button type="button" onclick="openEvent(\''+calendarId+'\')">Kalendertermin ansehen</button>':"";
         }).join("")+'</div>'
       : '';
+    const durationNotice=heroldSuspiciousDuration(fund)?'<div class="card" style="border-color:#96764b"><strong>📅 Ungewöhnlich langer Zeitraum</strong><p>Bitte Beginn und Ende bei der Originalquelle prüfen. Diese Meldung wurde nicht gelöscht.</p></div>':"";
     const duplicateNotice=possible.length
       ? '<div style="border:1px solid #96764b;border-radius:10px;padding:12px;margin:12px 0"><strong>🔎 Möglicher Doppeleintrag – bitte prüfen</strong>'+
         possible.map(({event})=>'<p>Im Kalender: <b>'+escapeHTML(event.name||"")+'</b> · '+escapeHTML(event.city||"")+
@@ -8226,7 +8317,7 @@ function renderHerold(){
     return '<details class="card herold-compact-card" id="herold-card-'+index+'"><summary aria-label="Veranstaltung öffnen: '+escapeHTML(fund.name||"Veranstaltung")+'">'+
       '<h3 class="herold-compact-title">'+escapeHTML(fund.name||"Veranstaltung")+'</h3>'+
       '<p class="herold-compact-meta">📅 '+escapeHTML(fund.date||[fund.start,fund.end].filter(Boolean).join(" bis "))+'<br>📍 '+escapeHTML((fund.city?fund.city+", ":"")+(fund.country||""))+'</p>'+conflictSummary+'</summary>'+
-      '<div class="herold-compact-body">'+duplicateNotice+conflictNotice+
+      '<div class="herold-compact-body">'+durationNotice+duplicateNotice+conflictNotice+
       '<details id="herold-details-'+index+'" style="margin-top:12px"><summary>Alle Angaben prüfen und korrigieren</summary>'+
       '<div class="eventEditForm" style="margin-top:12px">'+
       field(index,"name","Veranstaltungsname",fund.name)+
@@ -8249,7 +8340,7 @@ function renderHerold(){
           '<p class="muted">Nur nach Prüfung der Originalquelle übernehmen.</p>')+
         (dateChanges.filter(target=>target.linkable).length===1?'<button type="button" onclick="heroldDatumsAenderungPruefen('+index+')">'+
           (extraWeekend?'Nur bei Verschiebung: Datum ersetzen':'📅 Datumsänderung prüfen und übernehmen')+'</button>':'')+'</div>':'')+
-      '<div class="buttonRow">'+(dateChanges.length?'':'<button onclick="heroldUebernehmen('+index+', event)">'+(dateConflicts.length?'Als separaten Termin übernehmen':'✅ Übernehmen')+'</button>')+
+      '<div class="buttonRow">'+(dateChanges.length?'':'<button onclick="heroldUebernehmen('+index+', event)">'+(dateConflicts.length||possible.length?'Als separaten Termin übernehmen':'✅ Übernehmen')+'</button>')+
       (dateChanges.length||dateConflicts.length?'':'<button onclick="heroldDuplikatZuordnen('+index+')">'+(possible.length?'🔗 Doppelten Fund zuordnen':'🔗 Bereits im Kalender')+'</button>')+
       '<button onclick="heroldVerwerfen('+index+', event)">❌ Verwerfen</button></div></div></details>';
   }).join("");
@@ -8286,6 +8377,10 @@ async function starteHeroldAktion(index, aktion, sourceButton=null, {fixedRange}
         throw new Error("Die bearbeiteten Daten weichen vom geprüften Wochenende ab. Bitte prüfe die Daten erneut.");
       }
       const candidate={...fund,...overrides};
+      if(heroldSuspiciousDuration(candidate)&&!confirm("Der Zeitraum dauert länger als 14 Tage. Sind die Daten laut Originalquelle korrekt?")){
+        if(knopf){knopf.disabled=false;knopf.removeAttribute("aria-busy");knopf.textContent=originalText;}
+        return;
+      }
       // Check again immediately before approval, not only when the Herold list loads.
       const decisions=await ladeHeroldEntscheide();
       const approved=decisions.filter(d=>d.status==="approved"&&d.event).map(d=>d.event);
@@ -8294,6 +8389,11 @@ async function starteHeroldAktion(index, aktion, sourceButton=null, {fixedRange}
       );
       if(duplicate){
         throw new Error("Bereits vorhanden: "+duplicate.name+" ("+duplicate.city+", "+duplicate.start+"). Dieser Fund wird nicht nochmals freigegeben.");
+      }
+      const review=[...events,...approved].find(other=>String(other.id||"")!=="herold-"+eventId && heroldEditionEvidence(candidate,other)===1);
+      if(review&&!confirm("Möglicher gleicher Termin: "+review.name+" ("+review.city+", "+review.start+"). Nur als separaten Termin übernehmen, wenn du die Originalquelle geprüft hast.")){
+        if(knopf){knopf.disabled=false;knopf.removeAttribute("aria-busy");knopf.textContent=originalText;}
+        return;
       }
     }
     const data=await heroldApi("functions/v1/herold-decision",{
