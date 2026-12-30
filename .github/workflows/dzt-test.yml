@@ -2,7 +2,7 @@ name: DZT pilot - read only
 on:
   push:
     branches: [dzt-api-pilot-20261230]
-    paths: ['.github/workflows/dzt-test.yml', 'dzt-pilot.py']
+    paths: ['.github/workflows/dzt-test.yml', 'dzt-pilot.py', 'dzt_import.py']
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Read-only DZT search, no Rabenruf updates
+      - run: python3 -m pip install --quiet beautifulsoup4
+      - run: python3 -m unittest -v tests.test_dzt_import
+      - name: Test actual importer in isolated checkout, no writes to repository
         env:
           DZT_TEST_API_KEY: ${{ secrets.DZT_TEST_API_KEY }}
         run: python3 dzt-pilot.py
