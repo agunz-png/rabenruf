@@ -45,8 +45,7 @@ def clean(o):
     if isinstance(o,list): return [clean(v) for v in o[:20]]
     if isinstance(o,dict): return {k:clean(v) for k,v in o.items()}
     return o
-URIS=["https://thuecat.org/resources/e_101410889-hubev","https://thuecat.org/resources/e_101406979-hubev","https://dztkg.destination.one/item/open-data-niedersachsen-tourismus/Event/e_101406979","https://dztkg.destination.one/item/open-data-nrw-only/Event/e_100480623","https://mein.toubiz.de/api/v1/event/c0aeeb8b-256a-4703-81de-8f179a5b4e2f","https://mein.toubiz.de/api/v1/event/9d4c722b-3954-4ce6-96f2-641ea6f3ceb5","https://mein.toubiz.de/api/v1/event/fd345b3a-fb94-47f1-8b23-06162976ad53","https://mein.toubiz.de/api/v1/event/661db75b-2db1-4159-a6c3-baa2f231260c","https://data.rlp-tourismus.de/api/v4/universal/333becbb-d3f0-455c-bcae-983e9d3b1690","https://mein.toubiz.de/api/v1/event/823ce78d-c6a6-4388-9fd3-0e7a495a496d","https://dztkg.destination.one/item/open-data-niedersachsen-tourismus/Event/e_101202577","https://dztkg.destination.one/item/open-data-niedersachsen-tourismus/Event/e_100298039","https://dztkg.destination.one/item/open-data-nrw-only/Event/e_100747534","https://dztkg.destination.one/item/open-data-nrw-only/Event/e_100794989","https://dztkg.destination.one/item/open-data-nrw-only/Event/e_101149010","https://data.rlp-tourismus.de/api/v4/universal/659a0423-16a2-42ce-8844-ebd20d5321b5","https://data.rlp-tourismus.de/api/v4/universal/6884e5e2-dac5-487d-b70b-e5faad2ac686","https://data.rlp-tourismus.de/api/v4/universal/529c6231-f752-4e8b-a74d-21d77b2a2329","https://thuecat.org/resources/e_101385276-hubev","https://thh.tours/resources/e_d565c499-7e40-476c-9a8f-8c658d0e6792-feratel","https://data.rlp-tourismus.de/api/v4/universal/db08847a-23bc-41e4-a17c-67b65cab7779","https://mein.toubiz.de/api/v1/event/a1bb7398-b50a-4ed8-90ed-82d4137994c6"]
-
+URIS=["http://onlim.com/entity/deb2c379-97f7-4368-8f8f-3c3947b8f107","http://onlim.com/entity/2921b6f4-656b-4358-9caf-b98754707c4d","http://onlim.com/entity/0f8d5d57-e1ad-4816-8c4c-df25348fd73a","http://onlim.com/entity/2306fc30-18b9-41b8-be2a-b855a481f535","http://onlim.com/entity/a8e4cbb1-fd95-4b33-be00-cbc716ec2f4b","http://onlim.com/entity/2aa87de1-b6d9-46d2-ad65-1ab3ca185911","http://onlim.com/entity/b2c9b574-631f-4625-a257-a170a8f37487","http://onlim.com/entity/8e9a6c3a-78eb-4d57-b6b7-f952c4b91e65","http://onlim.com/entity/d5933020-a4db-4640-8bcf-5944626c12ba","http://onlim.com/entity/2329f0ad-7df2-4fe2-8345-2cf4ccd06830","http://onlim.com/entity/73682321-e75d-4a73-89bd-508ee9bc378e","http://onlim.com/entity/fd32e21c-4327-4bca-96e3-e70cbd853fa4","http://onlim.com/entity/e3f94e43-42ad-4b43-968c-667051a3bdd0"]
 def nodes(obj):
     if isinstance(obj,list): return obj
     if isinstance(obj,dict):
@@ -76,40 +75,15 @@ def resolve(o,properties):
     uri=o.get("@id")
     if not uri:return o
     return get(uri)
-def collect(uri):
-    e=get(uri)
-    if e.get("error"):return {"id":uri,"error":e["error"]}
-    c={}
-    for k in ("sdLicense","license","sdPublisher","copyrightHolder","creator","publisher","sdDatePublished"):
-        vals=[]
-        for v in values(e,k):
-            if isinstance(v,dict):
-                # Licence URLs are themselves identifiers, never fetched as websites.
-                a=localfirst(v,"name") or first(v,"url") or atom(v)
-            else:a=atom(v)
-            if a:vals.append(a)
-        if vals:c[k]=vals
-    locs=[]
-    for l in values(e,"location"):
-        if not isinstance(l,dict):continue
-        # Even if name already present, re-fetch venue if address or geo are reference-only.
-        loc=resolve(l,["address","geo","hasGeometry"])
-        if not loc.get("error") and any(isinstance(v,dict) and len(v)<=2 and v.get("@id") for v in values(loc,"address")+values(loc,"geo")) and loc.get("@id"):
-            ret=get(loc["@id"])
-            if not ret.get("error") and len(ret)>len(loc):loc=ret
-        aout=[];gout=[]
-        for a in values(loc,"address"):
-            a=resolve(a,["addressLocality","streetAddress","postalCode"])
-            aout.append({k:localfirst(a,k) for k in ("streetAddress","postalCode","addressLocality","addressRegion","addressCountry") if localfirst(a,k) is not None})
-        for g in values(loc,"geo")+values(loc,"hasGeometry"):
-            g=resolve(g,["latitude","longitude","asWKT"])
-            gout.append({k:first(g,k) for k in ("latitude","longitude","asWKT") if first(g,k) is not None})
-        locs.append({"label":localfirst(loc,"name") or localfirst(l,"name"),"address":aout,"geo":gout})
-    return {"id":uri,"name":localfirst(e,"name"),"status":scalars(e,"eventStatus"),"credit":c,"locations":locs}
+
 with ThreadPoolExecutor(max_workers=4) as pool:
-    fs={pool.submit(collect,uri):uri for uri in URIS}
+    fs={pool.submit(get,uri):uri for uri in URIS}
     for f in as_completed(fs):
-        try:r=f.result()
-        except Exception:r={"id":fs[f],"error":"parse failure"}
-        print("DZT_QUALITY "+json.dumps(clean(r),ensure_ascii=False),flush=True)
-print("DZT_QUALITY_DONE",len(URIS),flush=True)
+        try:
+            obj=f.result()
+            # License record: print only title, license URL and identifiers, never personal/contact data.
+            result={"id":fs[f],"keys":keyset(obj),"props":{k:scalars(obj,k) for k in ("name","url","license","identifier","sameAs","value","licenseType","description") if k!="description" and values(obj,k)}}
+            if obj.get("error"):result["error"]=obj["error"]
+        except Exception:result={"id":fs[f],"error":"parse failure"}
+        print("DZT_LICENSE "+json.dumps(clean(result),ensure_ascii=False),flush=True)
+print("DZT_LICENSE_DONE",len(URIS),flush=True)
