@@ -35,13 +35,14 @@
     "source": "https://data.datatourisme.fr/30/1df1e35d-8c85-3e34-a0fb-d56576a40384",
     "source_provider": "DATAtourisme",
     "source_creator": "Office de Tourisme Seine Eure",
-    "source_updated_at": "2026-12-11",
-    "source_attribution": "Datenquelle: DATAtourisme; Datenanbieter: Office de Tourisme Seine Eure; Datenstand: 2026-12-11",
+    "source_updated_at": "2026-12-29",
+    "source_attribution": "Datenquelle: DATAtourisme; Datenanbieter: Office de Tourisme Seine Eure; Datenstand: 2026-12-29",
     "website": "https://www.lesenfantsderollon.org/",
     "websites": [
       "https://www.lesenfantsderollon.org/"
     ],
-    "info": "Un camp viking s’installe sur les bords de l’Eure avec l’association Les enfants de Rollon le week-end du 19 juin 2027. De nombreuses animations rythment l’événement : maquillage pour enfants, broderie, fabrication de cotte de maille, frappe de monnaie, tirage de runes, cuisine médiévale, déambulations et scènes de vie de village. Dans le cadre de Millenium, le quotidien des Vikings reprend vie le temps d’un week-end, à travers animations et musique accessibles à tous les âges. Une immersion hors du temps à vivre sur deux jours.\nDatenquelle: DATAtourisme; Datenanbieter: Office de Tourisme Seine Eure; Datenstand: 2026-12-11",
+    "info": "Un camp viking s’installe sur les bords de l’Eure avec l’association Les enfants de Rollon le week-end du 19 juin 2027. De nombreuses animations rythment l’événement : maquillage pour enfants, broderie, fabrication de cotte de maille, frappe de monnaie, tirage de runes, cuisine médiévale, déambulations et scènes de vie de village. Dans le cadre de Millenium, le quotidien des Vikings reprend vie le temps d’un week-end, à travers animations et musique accessibles à tous les âges. Une immersion hors du temps à vivre sur deux jours.\nDatenquelle: DATAtourisme; Datenanbieter: Office de Tourisme Seine Eure; Datenstand: 2026-12-29",
+    "hours": "10:00–17:00",
     "lat": 49.305285,
     "lng": 1.159511
   },
@@ -432,24 +433,7 @@
       "https://historisches-handwerk.ch"
     ],
     "website": "https://historisches-handwerk.ch",
-    "source_provider": "Mirimor",
-    "hoursReview": {
-      "status": "pending",
-      "dailyHours": [
-        {
-          "date": "2028-10-28",
-          "open": "10:00",
-          "close": "18:00"
-        },
-        {
-          "date": "2028-10-29",
-          "open": "10:00",
-          "close": "17:00"
-        }
-      ],
-      "source": "https://historisches-handwerk.ch",
-      "method": "event-jsonld-or-labelled-day-text"
-    }
+    "source_provider": "Mirimor"
   },
   {
     "id": "eu-source-dc38b0e8ceb2c192",
@@ -2323,18 +2307,6 @@
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelaltertermine-in-europa.php"
   },
   {
-    "id": "eu-source-d23363e2a21e77da",
-    "name": "Marché médiéval d'Enter",
-    "type": "Markt",
-    "date": "2027-06-19 bis 2027-06-20",
-    "start": "2027-06-19",
-    "end": "2027-06-20",
-    "country": "Schweiz",
-    "city": "Derendingen",
-    "postcode": "",
-    "source": "https://vehi-mercatus.fr/calendrier-des-marches/mittelaltermarkt-enter-2026/"
-  },
-  {
     "id": "eu-source-80d77336404b0224",
     "name": "Mittelaltermarkt Schloss",
     "type": "Markt",
@@ -2594,5 +2566,36 @@
       "source": "https://www.burgsatzvey.de/veranstaltungen/ritterfestspiele-herbst-2027-2/",
       "method": "official-2027-saturday-only"
     }
+  },
+  {
+    "id": "dzt-2401c025229ca043b6eba1ce-2027-11-06",
+    "name": "Luthers Geburtstag - Mittelaltermarkt",
+    "type": "Markt",
+    "tags": [
+      "Markt"
+    ],
+    "start": "2027-11-06",
+    "end": "2027-11-06",
+    "date": "2027-11-06",
+    "city": "Lutherstadt Eisleben",
+    "postcode": "06295",
+    "country": "Deutschland",
+    "venue": "Marktplatz Lutherstadt Eisleben",
+    "address": "Markt 1, 06295 Lutherstadt Eisleben",
+    "lat": 51.528250158690696,
+    "lng": 11.54637336730957,
+    "pin_status": "approximate",
+    "pin_source": "open-data-germany",
+    "source": "https://dztkg.destination.one/item/open-data-niedersachsen-tourismus/Event/e_101426173",
+    "source_provider": "Open Data Germany",
+    "source_creator": "SLE - Tourismus und Freizeit GmbH",
+    "source_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_attribution": "Datenquelle: Open Data Germany; Datenanbieter: SLE - Tourismus und Freizeit GmbH; Lizenz: https://creativecommons.org/licenses/by-sa/4.0/; Originaldatensatz: https://dztkg.destination.one/item/open-data-niedersachsen-tourismus/Event/e_101426173; Datenstand: 2026-12-30",
+    "source_updated_at": "2026-12-30",
+    "website": "http://www.wiesenmarkt.de/",
+    "websites": [
+      "http://www.wiesenmarkt.de/"
+    ],
+    "info": "Datenquelle: Open Data Germany; Datenanbieter: SLE - Tourismus und Freizeit GmbH; Lizenz: https://creativecommons.org/licenses/by-sa/4.0/; Originaldatensatz: https://dztkg.destination.one/item/open-data-niedersachsen-tourismus/Event/e_101426173; Datenstand: 2026-12-30"
   }
 ]
