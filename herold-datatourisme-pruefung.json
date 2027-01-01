@@ -36,15 +36,6 @@
     "reason": "moegliches-fest-bestaetigen"
   },
   {
-    "id": "datatourisme-8bcb0415-e403-356d-be90-91fede06d812-2026-01-01",
-    "name": "Marché de la cité médiévale",
-    "city": "Montluçon",
-    "start": "2026-01-01",
-    "end": "2026-12-31",
-    "source": "https://data.datatourisme.fr/13/9bbd06b5-025a-3a00-a81a-4f1e034d2cd8",
-    "reason": "moegliches-fest-bestaetigen"
-  },
-  {
     "id": "datatourisme-ca457fdb-12dd-38ef-a867-f246e0722cd1-2027-04-24",
     "name": "Artisanat médiéval au Château de Bourdeilles - Châteaux en fête",
     "city": "Bourdeilles",
@@ -88,14 +79,5 @@
     "end": "2027-02-26",
     "source": "https://data.datatourisme.fr/13/467b6d33-8c60-3dd9-b594-2c1c2cb70930",
     "reason": "moegliches-fest-bestaetigen"
-  },
-  {
-    "id": "datatourisme-fc8a96bf-3054-356a-a5aa-f2db5c453fb9-2026-04-04",
-    "name": "Balad'Expo : 10 ans de reconstitution historique au Manoir de La Cour",
-    "city": "Asnières-sur-Vègre",
-    "start": "2026-04-04",
-    "end": "2026-12-31",
-    "source": "https://data.datatourisme.fr/49/e300f9cc-df62-336f-a344-39cc810a4770",
-    "reason": "historischen-rahmen-pruefen"
   }
 ]
