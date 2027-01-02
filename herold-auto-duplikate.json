@@ -84,6 +84,13 @@
     "end": "2027-06-13"
   },
   {
+    "candidate_id": "eu-source-025676cde7b948ff",
+    "approved_event_id": "mittelalterkalender-a7544dd2e6adef30",
+    "name": "Steam & Sheadows Vintage-Markt",
+    "start": "2027-01-31",
+    "end": "2027-01-31"
+  },
+  {
     "candidate_id": "eu-source-0318704383121bdc",
     "approved_event_id": "mittelalterkalender-e2b4317066ccda40",
     "name": "Mittelalterlicher Martinimarkt",
@@ -140,6 +147,20 @@
     "end": "2027-08-22"
   },
   {
+    "candidate_id": "eu-source-14312ba9f14ed151",
+    "approved_event_id": "manual-fr-biot-templiers-2027",
+    "name": "Biot et les Templiers",
+    "start": "2027-04-02",
+    "end": "2027-04-04"
+  },
+  {
+    "candidate_id": "eu-source-1922b4a13a060c73",
+    "approved_event_id": "eu-source-9dccbfba7ee3b691",
+    "name": "21. gigantisches Mittelalterliches Spektakel",
+    "start": "2027-08-21",
+    "end": "2027-08-22"
+  },
+  {
     "candidate_id": "eu-source-1bd4df067804ff0c",
     "approved_event_id": "eu-source-14ce530caf42590b",
     "name": "Mittelalterspektakel Sandizell",
@@ -168,6 +189,13 @@
     "end": "2027-03-29"
   },
   {
+    "candidate_id": "eu-source-2ebbffc4dbcf4268",
+    "approved_event_id": "mittelalterkalender-a76e80ee4263b514",
+    "name": "Büdinger Mittelalterfest",
+    "start": "2027-07-10",
+    "end": "2027-07-11"
+  },
+  {
     "candidate_id": "eu-source-2f68bf7f90f3ea3b",
     "approved_event_id": "mittelalterkalender-b4b44c2d279aa516",
     "name": "ANNO 1292",
@@ -175,11 +203,39 @@
     "end": "2026-11-08"
   },
   {
+    "candidate_id": "eu-source-31e3634003f1bf30",
+    "approved_event_id": "eu-source-5bb8d8751a56814f",
+    "name": "Mittelalterspektakel Anno 1291",
+    "start": "2027-07-30",
+    "end": "2027-08-01"
+  },
+  {
+    "candidate_id": "eu-source-357031c52260e85d",
+    "approved_event_id": "eu-source-38c6b48cd77beaea",
+    "name": "17. Mittelalterlicher Frühjahrsmarkt",
+    "start": "2027-03-20",
+    "end": "2027-03-21"
+  },
+  {
+    "candidate_id": "eu-source-36904a1e780fb779",
+    "approved_event_id": "mittelalterkalender-e08f4990a0e386f9",
+    "name": "4tes unheimliches Mittelalter",
+    "start": "2027-06-12",
+    "end": "2027-06-13"
+  },
+  {
     "candidate_id": "eu-source-39b6067b6e2f5bd7",
     "approved_event_id": "mittelalterkalender-d1c410d04225840b",
     "name": "Mandelbachtaler Mittelaltermarkt",
     "start": "2027-07-09",
     "end": "2027-07-11"
+  },
+  {
+    "candidate_id": "eu-source-4453cbb8e019b9d4",
+    "approved_event_id": "mittelalterkalender-fd05b10ebec3988e",
+    "name": "Mittelalter zum Katharinenmarkt",
+    "start": "2027-10-15",
+    "end": "2027-10-17"
   },
   {
     "candidate_id": "eu-source-45a2f85ee563d709",
@@ -203,6 +259,27 @@
     "end": "2026-11-29"
   },
   {
+    "candidate_id": "eu-source-4a8939f960449d07",
+    "approved_event_id": "mittelalterkalender-a7ab2535320a1973",
+    "name": "Drachen- und Feuerfest",
+    "start": "2027-03-20",
+    "end": "2027-03-21"
+  },
+  {
+    "candidate_id": "eu-source-4ab2e65d31615e0b",
+    "approved_event_id": "mittelalterkalender-2036e7ba8ebd6aca",
+    "name": "Wikingerdorf Überland",
+    "start": "2027-08-27",
+    "end": "2027-08-29"
+  },
+  {
+    "candidate_id": "eu-source-4b5a7061668b2ab9",
+    "approved_event_id": "mittelalterkalender-7e9daf8cffd64ceb",
+    "name": "ANNO 1290 - Kaisermarkt",
+    "start": "2027-10-01",
+    "end": "2027-10-03"
+  },
+  {
     "candidate_id": "eu-source-4e2f51ed1f86ad7d",
     "approved_event_id": "mittelalterkalender-e2b4317066ccda40",
     "name": "Mittelaltermarkt Mosbach",
@@ -217,11 +294,39 @@
     "end": "2027-10-03"
   },
   {
+    "candidate_id": "eu-source-5038d51e275e4e5d",
+    "approved_event_id": "mittelalterkalender-f7510e92b7c86b69",
+    "name": "Asilions Mittelaltermarkt",
+    "start": "2027-07-02",
+    "end": "2027-07-04"
+  },
+  {
+    "candidate_id": "eu-source-50ff6476dc947b0f",
+    "approved_event_id": "mittelalterkalender-5648707651f28eae",
+    "name": "Neuburger Schloßfest",
+    "start": "2027-06-25",
+    "end": "2027-06-27"
+  },
+  {
+    "candidate_id": "eu-source-52400b746e5778cc",
+    "approved_event_id": "mittelalterkalender-6e1c73629be12b29",
+    "name": "Heureka-Zunkftmarkt zum Peter & Paul - Fest",
+    "start": "2027-07-02",
+    "end": "2027-07-04"
+  },
+  {
     "candidate_id": "eu-source-524350630b2111bb",
     "approved_event_id": "eu-source-e505d64d50798399",
     "name": "Burgfrühling auf der Runneburg",
     "start": "2027-04-03",
     "end": "2027-04-04"
+  },
+  {
+    "candidate_id": "eu-source-580e0ce3b139565b",
+    "approved_event_id": "mittelalterkalender-3b9423daaebfc2da",
+    "name": "Südtiroler Ritterspiele",
+    "start": "2027-08-20",
+    "end": "2027-08-22"
   },
   {
     "candidate_id": "eu-source-588faf267b88498c",
@@ -236,6 +341,20 @@
     "name": "Mittelalterlicher Weihnachtsmarkt",
     "start": "2026-12-12",
     "end": "2026-12-13"
+  },
+  {
+    "candidate_id": "eu-source-5a5909afdb2227e0",
+    "approved_event_id": "mittelalterkalender-b7284bd880f05cc8",
+    "name": "Handwerkertag im Natureum",
+    "start": "2027-01-24",
+    "end": "2027-01-24"
+  },
+  {
+    "candidate_id": "eu-source-63587fba4daa1c21",
+    "approved_event_id": "mittelalterkalender-d11e3c019cefb2a2",
+    "name": "Slawentage",
+    "start": "2027-07-17",
+    "end": "2027-07-18"
   },
   {
     "candidate_id": "eu-source-64c876809cdf6087",
@@ -257,6 +376,13 @@
     "name": "Bal Renaissance - Danse Medievale",
     "start": "2027-03-06",
     "end": "2027-03-06"
+  },
+  {
+    "candidate_id": "eu-source-6ca9d4722c4b4346",
+    "approved_event_id": "eu-source-e379b2d8a6a36542",
+    "name": "Mittelaltermarkt Klettgau in Hallau",
+    "start": "2027-09-11",
+    "end": "2027-09-12"
   },
   {
     "candidate_id": "eu-source-6e07033aab60011f",
@@ -287,11 +413,25 @@
     "end": "2026-12-04"
   },
   {
+    "candidate_id": "eu-source-70121aeedbb6590f",
+    "approved_event_id": "eu-source-1e009e8295417a8a",
+    "name": "2. Mittelalterlicher Weihnachtsmarkt",
+    "start": "2027-12-11",
+    "end": "2027-12-12"
+  },
+  {
     "candidate_id": "eu-source-70f5ac29feb0c25a",
     "approved_event_id": "eu-source-71398710691d3d3f",
     "name": "Historischer Martinsmarkt",
     "start": "2027-03-26",
     "end": "2027-11-14"
+  },
+  {
+    "candidate_id": "eu-source-73b9af13f096a59d",
+    "approved_event_id": "manual-fr-guerande-2027",
+    "name": "Fête médiévale de Guérande",
+    "start": "2027-05-29",
+    "end": "2027-05-30"
   },
   {
     "candidate_id": "eu-source-799fc26f6199476d",
@@ -313,6 +453,13 @@
     "name": "Mittelalter im Advent",
     "start": "2026-12-04",
     "end": "2026-12-06"
+  },
+  {
+    "candidate_id": "eu-source-7fcc60ce51554c5f",
+    "approved_event_id": "mittelalterkalender-f1f528fe39d9e262",
+    "name": "30 Jahre Burgverein",
+    "start": "2027-06-18",
+    "end": "2027-06-20"
   },
   {
     "candidate_id": "eu-source-80b44ed8d1470d6d",
@@ -371,6 +518,20 @@
     "end": "2026-12-30"
   },
   {
+    "candidate_id": "eu-source-99ef0c3ce76de74b",
+    "approved_event_id": "mittelalterkalender-a6e805baa282040f",
+    "name": "Mittelalter-Weihnacht im Stallhof",
+    "start": "2027-11-24",
+    "end": "2027-12-23"
+  },
+  {
+    "candidate_id": "eu-source-9d5e6ef6912cacb1",
+    "approved_event_id": "mittelalterkalender-bdb1b9955ee37dac",
+    "name": "Aischgrunder Thing",
+    "start": "2027-07-16",
+    "end": "2027-07-18"
+  },
+  {
     "candidate_id": "eu-source-a52906881f37aa32",
     "approved_event_id": "eu-source-52b59bc55930de36",
     "name": "Historischer Herbstmarkt Wangen a. Aare",
@@ -383,6 +544,13 @@
     "name": "Ritterfest am Kloster",
     "start": "2027-09-18",
     "end": "2027-09-19"
+  },
+  {
+    "candidate_id": "eu-source-aacee70d325f1dd5",
+    "approved_event_id": "mittelalterkalender-18422b608d311785",
+    "name": "Mittelaltermarkt am Hohnsensee",
+    "start": "2027-05-01",
+    "end": "2027-05-02"
   },
   {
     "candidate_id": "eu-source-ab096d3b37d2a5e5",
@@ -399,11 +567,32 @@
     "end": "2027-04-25"
   },
   {
+    "candidate_id": "eu-source-ab8d554ae11e7889",
+    "approved_event_id": "mittelalterkalender-6a8f8933ff522977",
+    "name": "4. Eisenbacher Rauhnachtsmarkt",
+    "start": "2027-01-08",
+    "end": "2027-01-10"
+  },
+  {
     "candidate_id": "eu-source-ae8219b6da479102",
     "approved_event_id": "eu-source-44e53ff249798742",
     "name": "Ritter-Spektakel auf Schloß Hermsdorf Ottendorf-Okrilla",
     "start": "2027-09-04",
     "end": "2027-09-05"
+  },
+  {
+    "candidate_id": "eu-source-af0795c6a7f7177f",
+    "approved_event_id": "mittelalterkalender-dcd862d19d498f06",
+    "name": "Sturmwacht",
+    "start": "2027-02-18",
+    "end": "2027-02-21"
+  },
+  {
+    "candidate_id": "eu-source-afb3457bd8b58ac7",
+    "approved_event_id": "eu-source-52b59bc55930de36",
+    "name": "Historischer Herbstmarkt Wangen a. Aare",
+    "start": "2027-10-02",
+    "end": "2027-10-03"
   },
   {
     "candidate_id": "eu-source-b2bb695b0c643234",
@@ -453,6 +642,13 @@
     "name": "Mittelalter & Fantasytage mit Drachen Loreley",
     "start": "2027-10-02",
     "end": "2027-10-03"
+  },
+  {
+    "candidate_id": "eu-source-c876f719af299743",
+    "approved_event_id": "mittelalterkalender-2777b23af2095435",
+    "name": "Mittsommer-Feuernacht",
+    "start": "2027-06-18",
+    "end": "2027-06-20"
   },
   {
     "candidate_id": "eu-source-cd49ac1fb49e0916",
@@ -516,6 +712,20 @@
     "name": "Les Médiévales de St-Ursanne - 30 Jahre Jubiläum",
     "start": "2027-07-09",
     "end": "2027-07-11"
+  },
+  {
+    "candidate_id": "eu-source-ea15c0ac2f3d30e7",
+    "approved_event_id": "eu-source-4d02d4b9b005f304",
+    "name": "Häxumärt - 1.Hexen Mittelaltermarkt Blatten bei Naters (Wallis)",
+    "start": "2027-08-21",
+    "end": "2027-08-22"
+  },
+  {
+    "candidate_id": "eu-source-eb809df1875b9950",
+    "approved_event_id": "mittelalterkalender-14be2364f4c49777",
+    "name": "Festival der Kulturen & Mittelaltermarkt",
+    "start": "2027-08-21",
+    "end": "2027-08-22"
   },
   {
     "candidate_id": "eu-source-f0158f016448b985",

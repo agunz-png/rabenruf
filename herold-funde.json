@@ -303,7 +303,24 @@
       "https://historisches-handwerk.ch"
     ],
     "website": "https://historisches-handwerk.ch",
-    "source_provider": "Mirimor"
+    "source_provider": "Mirimor",
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2028-10-28",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "date": "2028-10-29",
+          "open": "10:00",
+          "close": "17:00"
+        }
+      ],
+      "source": "https://historisches-handwerk.ch",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
   },
   {
     "id": "eu-source-dc38b0e8ceb2c192",
@@ -412,6 +429,86 @@
     "source_provider": "Mirimor"
   },
   {
+    "id": "eu-source-023f5a1c526f5ca1",
+    "name": "Mystica Hamelon",
+    "type": "Markt",
+    "date": "2027-03-05 bis 2027-03-07",
+    "start": "2027-03-05",
+    "end": "2027-03-07",
+    "country": "Deutschland",
+    "city": "Hameln",
+    "postcode": "31785",
+    "source": "https://fyndling.de/e/15ace0db72fe44ac",
+    "venue": "Altstadt",
+    "info": "Wenn der Rattenfänger seine Flöte erklingen lässt, öffnen sich in Hameln die Tore zu einer Welt voller Magie, Mythen und mittelalterlicher Abenteuer. Vom 5. bis 7. März 2027 verwandelt sich die historische Altstadt in das sagenhafte Reich der Mystica Hamelon. Zwischen den…",
+    "website": "https://www.hameln.de/de/veranstaltungen/mystica-hamelon-1/veranstaltungen",
+    "websites": [
+      "https://www.hameln.de/de/veranstaltungen/mystica-hamelon-1/veranstaltungen"
+    ],
+    "lat": 52.1049227,
+    "lng": 9.3629131
+  },
+  {
+    "id": "eu-source-415240b21ae7c137",
+    "name": "Historischer Ostermarkt",
+    "type": "Markt",
+    "date": "2027-03-20 bis 2027-03-21",
+    "start": "2027-03-20",
+    "end": "2027-03-21",
+    "country": "Deutschland",
+    "city": "Ronneburg",
+    "postcode": "63549",
+    "source": "https://fyndling.de/e/132e1f4015552c47",
+    "venue": "Burgplatz",
+    "info": "Auch am zweiten Wochenende hält der Frühling Einzug auf der stolzen Burg Ronneburg! Am 20. und 21. März 2027 verwandeln sich die historischen Höfe, Gänge und Gemäuer erneut in einen lebendigen mittelalterlichen Marktplatz. Händler aus nah und fern bieten ihre Waren feil, während…",
+    "website": "https://burg-ronneburg.de/",
+    "websites": [
+      "https://burg-ronneburg.de/"
+    ],
+    "lat": 50.2246709,
+    "lng": 9.0472417
+  },
+  {
+    "id": "eu-source-416aaf9aa2c4c3cd",
+    "name": "Historische Ostermesse",
+    "type": "Markt",
+    "date": "2027-03-24 bis 2027-03-29",
+    "start": "2027-03-24",
+    "end": "2027-03-29",
+    "country": "Deutschland",
+    "city": "Leipzig",
+    "postcode": "04109",
+    "source": "https://fyndling.de/e/4b201b7905672fc5",
+    "venue": "Augustusplatz",
+    "info": "Leipzig lädt zur österlichen Zeitreise ein! Auf dem historischen Marktplatz vor dem Alten Rathaus verschmelzen vom 24. bis 29. März 2027 traditioneller Ostermarkt und mittelalterliches Markttreiben zu einem besonderen Frühlingserlebnis. Während zahlreiche Händler österliches…",
+    "website": "https://www.leipzig.de/kultur-und-freizeit/einkaufen-und-ausgehen/maerkte/ostermarkt",
+    "websites": [
+      "https://www.leipzig.de/kultur-und-freizeit/einkaufen-und-ausgehen/maerkte/ostermarkt"
+    ],
+    "lat": 51.3385462,
+    "lng": 12.3642803
+  },
+  {
+    "id": "eu-source-a3eec1dd76fe162a",
+    "name": "Annotopia Bad Mergentheim",
+    "type": "Markt",
+    "date": "2027-04-16 bis 2027-04-18",
+    "start": "2027-04-16",
+    "end": "2027-04-18",
+    "country": "Deutschland",
+    "city": "Bad Mergentheim",
+    "postcode": "97980",
+    "source": "https://fyndling.de/e/21097af320804ef4",
+    "venue": "Schlossplatz",
+    "info": "Wenn sich die Tore zu ANNOTOPIA öffnen, ist Schluss mit gewöhnlichen Maßstäben! Vom 16. bis 18. April 2027 verwandelt sich das prachtvolle Residenzschloss Bad Mergentheim samt seiner weitläufigen Parkanlage erneut in eine fantastische Welt, in der Zeit und Wirklichkeit ihre…",
+    "website": "https://annotopia.eu/",
+    "websites": [
+      "https://annotopia.eu/"
+    ],
+    "lat": 49.4588974,
+    "lng": 9.7780338
+  },
+  {
     "id": "eu-source-7384ddfdca60c607",
     "name": "ANNO 1425 – Schwanenteich zu Laer",
     "type": "Markt",
@@ -430,6 +527,86 @@
     ],
     "lat": 52.0587392,
     "lng": 7.3650662
+  },
+  {
+    "id": "eu-source-12de519630419077",
+    "name": "See-Spektakel zu Brietlingen",
+    "type": "Markt",
+    "date": "2027-04-17 bis 2027-04-18",
+    "start": "2027-04-17",
+    "end": "2027-04-18",
+    "country": "Deutschland",
+    "city": "Brietlingen",
+    "postcode": "21382",
+    "source": "https://fyndling.de/e/9f509115f4d53dd6",
+    "venue": "Am Reihersee",
+    "info": "Zwischen alten Bäumen, direkt am idyllischen Ufer des Reihersees, erwartet euch ein Mittelaltermarkt mit ganz besonderem Ambiente. Am 17. und 18. April 2027 laden die Marktvagabunden zum See-Spektakel nach Brietlingen. Händler und Handwerker, historische Lager, Tavernen und…",
+    "website": "https://marktvagabunden.de/",
+    "websites": [
+      "https://marktvagabunden.de/"
+    ],
+    "lat": 53.3361994,
+    "lng": 10.4421832
+  },
+  {
+    "id": "eu-source-91616574b392c025",
+    "name": "MPS Bad Säckingen",
+    "type": "Markt",
+    "date": "2027-04-24 bis 2027-04-25",
+    "start": "2027-04-24",
+    "end": "2027-04-25",
+    "country": "Deutschland",
+    "city": "Bad Säckingen",
+    "postcode": "79713",
+    "source": "https://fyndling.de/e/2d5948480ea3c73e",
+    "venue": "Schloßpark",
+    "info": "Wenn das Mittelalterlich Phantasie Spectaculum (MPS) in Bad Säckingen seine Tore öffnet, wird der Schlosspark am Hochrhein zum Treffpunkt für Musikanten, Gaukler, Händler, Heerlager und all jene, die dem Alltag nur allzu gern für ein Wochenende entfliehen. Zwischen historischen…",
+    "website": "https://www.spectaculum.de",
+    "websites": [
+      "https://www.spectaculum.de"
+    ],
+    "lat": 47.5527459,
+    "lng": 7.9410556
+  },
+  {
+    "id": "eu-source-bdd3a795432a70c2",
+    "name": "Maimarkt Walpurgis",
+    "type": "Markt",
+    "date": "2027-04-30 bis 2027-05-02",
+    "start": "2027-04-30",
+    "end": "2027-05-02",
+    "country": "Deutschland",
+    "city": "Ronneburg",
+    "postcode": "63549",
+    "source": "https://fyndling.de/e/56e87bda621bba9e",
+    "venue": "Burgplatz",
+    "info": "Wenn die Hexen zum Tanz laden, Drachen über den Burghof wachen und selbst die alten Burgmauern ein wenig Magie zu versprühen scheinen, dann ist Walpurgis auf der Ronneburg! Vom 30. April bis 2. Mai 2027 verwandelt sich die eindrucksvolle Burganlage in ein phantastisches…",
+    "website": "https://burg-ronneburg.de/",
+    "websites": [
+      "https://burg-ronneburg.de/"
+    ],
+    "lat": 50.2246709,
+    "lng": 9.0472417
+  },
+  {
+    "id": "eu-source-ace92d7de400ad32",
+    "name": "Walpurgisnacht in Schierke",
+    "type": "Markt",
+    "date": "2027-04-30 bis 2027-05-01",
+    "start": "2027-04-30",
+    "end": "2027-05-01",
+    "country": "Deutschland",
+    "city": "Schierke",
+    "postcode": "38879",
+    "source": "https://fyndling.de/e/8bf818b7c9f6d1ec",
+    "venue": "Park",
+    "info": "Am Fuße des sagenumwobenen Brockens werden die Nächte wieder dunkler, die Feuer heller und die Gestalten immer sonderbarer. Am 30. April und 1. Mai 2027 verwandelt sich Schierke in einen Hexenkessel voller Magie, mittelalterlicher Lebenslust und teuflisch guter Unterhaltung. Die…",
+    "website": "https://www.schierke-am-brocken.de/veranstaltungen/die-walpurgis/All",
+    "websites": [
+      "https://www.schierke-am-brocken.de/veranstaltungen/die-walpurgis/All"
+    ],
+    "lat": 51.7866028,
+    "lng": 10.6276799
   },
   {
     "id": "eu-source-3422526d002eba0f",
@@ -452,6 +629,295 @@
     "lng": 8.5360507
   },
   {
+    "id": "eu-source-36f0b1c37ef4bf1a",
+    "name": "Annotopia Marienburg",
+    "type": "Markt",
+    "date": "2027-05-15 bis 2027-05-16",
+    "start": "2027-05-15",
+    "end": "2027-05-16",
+    "country": "Deutschland",
+    "city": "Pattensen",
+    "postcode": "30982",
+    "source": "https://fyndling.de/e/6d4b4f3cb4b5f81d",
+    "venue": "Burg",
+    "info": "Wenn sich die Tore von Schloss Marienburg öffnen, ist die Wirklichkeit plötzlich nur noch eine Möglichkeit unter vielen! Am Pfingstwochenende, dem 15. und 16. Mai 2027, verwandelt sich das märchenhafte Welfenschloss bei Pattensen in eine fantastische Welt voller wundersamer…",
+    "website": "https://annotopia.eu/",
+    "websites": [
+      "https://annotopia.eu/"
+    ],
+    "lat": 52.2382778,
+    "lng": 9.7627047
+  },
+  {
+    "id": "eu-source-706f0e5fe175e501",
+    "name": "Ritterturnier Ronneburg",
+    "type": "Markt",
+    "date": "2027-05-15 bis 2027-05-17",
+    "start": "2027-05-15",
+    "end": "2027-05-17",
+    "country": "Deutschland",
+    "city": "Ronneburg",
+    "postcode": "63549",
+    "source": "https://fyndling.de/e/6eeb566e2de83f03",
+    "venue": "Burgplatz",
+    "info": "Wenn der Herold zum Turnier ruft und die Hufe der Streitrosse über den Burghof donnern, dann ist Pfingsten auf der Ronneburg! Vom 15. bis 17. Mai 2027 verwandelt sich die eindrucksvolle Burganlage in den Schauplatz eines großen mittelalterlichen Ritterturniers. Stolze Recken in…",
+    "website": "https://burg-ronneburg.de/",
+    "websites": [
+      "https://burg-ronneburg.de/"
+    ],
+    "lat": 50.2246709,
+    "lng": 9.0472417
+  },
+  {
+    "id": "eu-source-7a48a0d9db0f3692",
+    "name": "Münzenberg",
+    "type": "Markt",
+    "date": "2027-05-15 bis 2027-05-17",
+    "start": "2027-05-15",
+    "end": "2027-05-17",
+    "country": "Deutschland",
+    "city": "Münzenberg",
+    "postcode": "35516",
+    "source": "https://fyndling.de/e/e84aff1761769b22",
+    "venue": "Unterhalb der Burg Münzenberg",
+    "info": "Unterhalb der mächtigen Burg Münzenberg, deren markante Türme schon von weitem über die Wetterau grüßen, wird zu Pfingsten wieder das Mittelalter lebendig! Vom 15. bis 17. Mai 2027 lädt das Münzenberger Mittelalter-Spektakulum zum großen Stelldichein von Rittern, Händlern,…",
+    "website": "http://www.freie-ritterschaft-zu-muenzenberg.de/markt",
+    "websites": [
+      "http://www.freie-ritterschaft-zu-muenzenberg.de/markt"
+    ],
+    "lat": 50.4598574,
+    "lng": 8.7364118
+  },
+  {
+    "id": "eu-source-1f0a91aa2ee9f33c",
+    "name": "FaRK",
+    "type": "Markt",
+    "date": "2027-05-22 bis 2027-05-23",
+    "start": "2027-05-22",
+    "end": "2027-05-23",
+    "country": "Deutschland",
+    "city": "Landsweiler-Reden",
+    "postcode": "66578",
+    "source": "https://fyndling.de/e/2fadab9f2a2b8d88",
+    "venue": "Erlebnisort Reden",
+    "info": "Fantasie- und Rollenspielkonvent mit Fantasy, Cosplay, Endzeit und Steampunk.",
+    "website": "https://fark-messe.de/",
+    "websites": [
+      "https://fark-messe.de/"
+    ],
+    "lat": 49.3569043,
+    "lng": 7.1217961,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-05-22",
+          "open": "10:00",
+          "close": "23:00"
+        },
+        {
+          "date": "2027-05-23",
+          "open": "10:00",
+          "close": "19:00"
+        }
+      ],
+      "source": "https://fark-messe.de/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-e839a494d84bd47d",
+    "name": "Annotopia Paderborn",
+    "type": "Markt",
+    "date": "2027-05-27 bis 2027-05-30",
+    "start": "2027-05-27",
+    "end": "2027-05-30",
+    "country": "Deutschland",
+    "city": "Paderborn",
+    "postcode": "33104",
+    "source": "https://fyndling.de/e/541235f4e5a1c8a0",
+    "venue": "Schloss Neuhaus",
+    "info": "Wenn sich die Tore von Schloss Neuhaus öffnen, bekommt die Wirklichkeit für vier Tage eine gehörige Portion Fantasie verordnet! Zum ersten Mal macht ANNOTOPIA Station in Paderborn und verwandelt die prachtvolle Schlosskulisse samt Park in eine fantastische Welt, in der Zeit und…",
+    "website": "https://annotopia.eu/en/paderborn/",
+    "websites": [
+      "https://annotopia.eu/en/paderborn/"
+    ],
+    "lat": 51.768308,
+    "lng": 8.7306645
+  },
+  {
+    "id": "eu-source-e1a0d9df229692e1",
+    "name": "Hellpeak Sagenmarkt",
+    "type": "Markt",
+    "date": "2027-05-27 bis 2027-05-30",
+    "start": "2027-05-27",
+    "end": "2027-05-30",
+    "country": "Deutschland",
+    "city": "Kierspe",
+    "postcode": "58566",
+    "source": "https://fyndling.de/e/e56bb4d4fa99e2bb",
+    "venue": "Gut Haarbecke",
+    "info": "Donnernde Gitarren, uralte Legenden und eine Welt voller mystischer Gestalten: Das Hellpeak Festival vereint die raue Energie der Metal-Szene mit der faszinierenden Atmosphäre von Fantasy, Sagenwelt und mittelalterlichem Markttreiben. Vom 27. bis 30. Mai 2027 wird Gut Haarbecke…",
+    "website": "https://hellpeak.de/",
+    "websites": [
+      "https://hellpeak.de/"
+    ],
+    "lat": 51.1416648,
+    "lng": 7.5793922
+  },
+  {
+    "id": "eu-source-75ac529fa5591971",
+    "name": "Annotopia Augustusburg",
+    "type": "Markt",
+    "date": "2027-06-11 bis 2027-06-13",
+    "start": "2027-06-11",
+    "end": "2027-06-13",
+    "country": "Deutschland",
+    "city": "Augustusburg",
+    "postcode": "09573",
+    "source": "https://fyndling.de/e/bf0f8831be0b81a3",
+    "venue": "Schloss",
+    "info": "Hoch oben über dem Erzgebirge thront Schloss Augustusburg - eine wahrhaft königliche Kulisse für ein Festival, bei dem die Fantasie keinerlei Grenzen kennt! Vom 11. bis 13. Juni 2027 kehrt ANNOTOPIA nach seiner erfolgreichen Premiere zurück und verwandelt das imposante…",
+    "website": "https://annotopia.eu/",
+    "websites": [
+      "https://annotopia.eu/"
+    ],
+    "lat": 50.8125148,
+    "lng": 13.0995833
+  },
+  {
+    "id": "eu-source-cc24cc8f8b8cfcf0",
+    "name": "Mittelalter im Wildpark",
+    "type": "Markt",
+    "date": "2027-06-12 bis 2027-06-13",
+    "start": "2027-06-12",
+    "end": "2027-06-13",
+    "country": "Deutschland",
+    "city": "Rosengarten",
+    "postcode": "21224",
+    "source": "https://fyndling.de/e/13c948056c2d38c2",
+    "venue": "Wildpark Schwarze Berge",
+    "info": "Mittelalterliches Dorf im Freigehege des Wildparks mit Marktständen, Heerlagern, Rittern, Gauklern und Musik. Dazu Knappenschule für Kinder und Flugschauen der Falknerei.",
+    "website": "https://marktvagabunden.de/mittelaltermarkt-wildpark/",
+    "websites": [
+      "https://marktvagabunden.de/mittelaltermarkt-wildpark/"
+    ],
+    "lat": 53.3957016,
+    "lng": 9.8920144
+  },
+  {
+    "id": "eu-source-8bf66cb8fd1260c0",
+    "name": "9. Junker-Hansen-Markt",
+    "type": "Markt",
+    "date": "2027-06-19 bis 2027-06-20",
+    "start": "2027-06-19",
+    "end": "2027-06-20",
+    "country": "Deutschland",
+    "city": "Neustadt",
+    "postcode": "35279",
+    "source": "https://fyndling.de/e/454ddbad21f4590a",
+    "venue": "Altstadt",
+    "info": "Rund um den mächtigen Junker-Hansen-Turm, einen der außergewöhnlichsten Fachwerkbauten Deutschlands, schlagen die Dörnbergs-Recken ihre Zelte auf und lassen das Mittelalter für zwei Tage wieder lebendig werden. Zwischen historischen Lagern, geschäftigen Handwerkern und…",
+    "website": "https://doernbergs-recken.de/",
+    "websites": [
+      "https://doernbergs-recken.de/"
+    ],
+    "lat": 50.8704645,
+    "lng": 9.0825079
+  },
+  {
+    "id": "eu-source-b6921adeda84d7cc",
+    "name": "Huder Dormitorium",
+    "type": "Markt",
+    "date": "2027-07-10 bis 2027-07-11",
+    "start": "2027-07-10",
+    "end": "2027-07-11",
+    "country": "Deutschland",
+    "city": "Hude",
+    "postcode": "27798",
+    "source": "https://fyndling.de/e/475b119dfedd063f",
+    "venue": "Villa Marienhude (Lerchenstr. 1a)",
+    "info": "Eintritt frei",
+    "website": "https://huder-dormitorium.de/",
+    "websites": [
+      "https://huder-dormitorium.de/"
+    ],
+    "lat": 53.1068836,
+    "lng": 8.3916951,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-07-11",
+          "open": "12:00",
+          "close": "17:30"
+        }
+      ],
+      "source": "https://huder-dormitorium.de/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-5981b70c9c1cdff7",
+    "name": "Elb-Spectaculum zu Stove",
+    "type": "Markt",
+    "date": "2027-07-10 bis 2027-07-11",
+    "start": "2027-07-10",
+    "end": "2027-07-11",
+    "country": "Deutschland",
+    "city": "Stove",
+    "postcode": "19217",
+    "source": "https://fyndling.de/e/491b76395dc6bb14",
+    "venue": "Stover Strand",
+    "info": "Direkt am Ufer der Elbe erwacht das mittelalterliche Markttreiben zu neuem Leben! Am 10. und 11. Juli 2027 lädt das Elb-Spectaculum nach Stove ein und verwandelt das idyllische Gelände am Stover Strand in einen lebendigen Schauplatz vergangener Zeiten. Zwischen historischen…",
+    "website": "https://marktvagabunden.de/",
+    "websites": [
+      "https://marktvagabunden.de/"
+    ],
+    "lat": 53.7617654,
+    "lng": 10.9115912
+  },
+  {
+    "id": "eu-source-1525e635e19b6d52",
+    "name": "Burgfest Kaprun",
+    "type": "Markt",
+    "date": "2027-07-16 bis 2027-07-18",
+    "start": "2027-07-16",
+    "end": "2027-07-18",
+    "country": "Österreich",
+    "city": "Kaprun",
+    "postcode": "5710",
+    "source": "https://fyndling.de/e/4399b362d4e64ad9",
+    "venue": "Burg Kaprun",
+    "info": "Mittelaltermarkt mit Lagerleben, Handwerk, Musik und Kinderprogramm. Beim 6. Alpencup gibt es Vollkontaktturniere und Buhurt-Kämpfe. - **Freitag:** Marktspektakel und Konzert - **Samstag und Sonntag:** Aufmarsch von der Ortsmitte zur Burg - **Samstagabend:** Abendspektakel ab…",
+    "website": "https://www.burg-kaprun.at/burgfest-kaprun-2027/",
+    "websites": [
+      "https://www.burg-kaprun.at/burgfest-kaprun-2027/"
+    ],
+    "lat": 47.27464,
+    "lng": 12.771
+  },
+  {
+    "id": "eu-source-7b0bf0c38335a773",
+    "name": "Conquest of Mythodea",
+    "type": "Markt",
+    "date": "2027-08-04 bis 2027-08-08",
+    "start": "2027-08-04",
+    "end": "2027-08-08",
+    "country": "Deutschland",
+    "city": "Brokeloh",
+    "postcode": "31628",
+    "source": "https://fyndling.de/e/2bdb5ba7d1bb79ce",
+    "venue": "Rittergut Brokeloh",
+    "info": "Wenn sich die Tore zu Mythodea öffnen, werden aus gewöhnlichen Tagen epische Abenteuer: Vom 4. bis 8. August 2027 verwandelt sich das Rittergut Brokeloh in eine Welt voller Magie, fremder Völker, mächtiger Heere und uralter Geheimnisse. Beim ConQuest of Mythodea - Gefallene…",
+    "website": "https://realmsofmythodea.com/",
+    "websites": [
+      "https://realmsofmythodea.com/"
+    ],
+    "lat": 52.5480336,
+    "lng": 9.2066135
+  },
+  {
     "id": "eu-source-694a32592ad64f8b",
     "name": "ANNO 1238 – Planwiesen zu Telgte",
     "type": "Markt",
@@ -470,6 +936,46 @@
     ],
     "lat": 51.9972475,
     "lng": 7.8190016
+  },
+  {
+    "id": "eu-source-312bce19e82516f4",
+    "name": "Mittelalterliches Spektakulum",
+    "type": "Markt",
+    "date": "2027-08-14 bis 2027-08-15",
+    "start": "2027-08-14",
+    "end": "2027-08-15",
+    "country": "Deutschland",
+    "city": "Angelbachtal",
+    "postcode": "74918",
+    "source": "https://fyndling.de/e/b52052770676acb9",
+    "venue": "Schlosspark",
+    "info": "Rüstungen glänzen in der Sommersonne, Hufe donnern über den Turnierplatz und der Schlosspark wird zur Bühne für ein großes mittelalterliches Spektakel! Am 14. und 15. August 2027 lädt das Mittelalterliche Spektakulum nach Angelbachtal in den herrlichen Schlosspark Eichtersheim.…",
+    "website": "https://www.ritterfest-angelbachtal.de/termin/",
+    "websites": [
+      "https://www.ritterfest-angelbachtal.de/termin/"
+    ],
+    "lat": 49.2229531,
+    "lng": 8.7765324
+  },
+  {
+    "id": "eu-source-6575dd1b6a66bae6",
+    "name": "Annotopia Lüdinghausen",
+    "type": "Markt",
+    "date": "2027-08-20 bis 2027-08-22",
+    "start": "2027-08-20",
+    "end": "2027-08-22",
+    "country": "Deutschland",
+    "city": "Lüdinghausen",
+    "postcode": "59348",
+    "source": "https://fyndling.de/e/520a0fabe10bd408",
+    "venue": "Burg Vischering",
+    "info": "Wenn sich die Zugbrücke zur Burg Vischering öffnet, ist die Wirklichkeit nur noch eine von vielen Möglichkeiten! Vom 20. bis 22. August 2027 verwandelt ANNOTOPIA die romantische Wasserburg im Münsterland erneut in eine fantastische Welt voller Magie, Abenteuer und…",
+    "website": "https://annotopia.eu/",
+    "websites": [
+      "https://annotopia.eu/"
+    ],
+    "lat": 51.7741577,
+    "lng": 7.4159215
   },
   {
     "id": "eu-source-647f474bbc1cfc97",
@@ -492,6 +998,26 @@
     "lng": 8.6339956
   },
   {
+    "id": "eu-source-a4f390cfa90d6b4b",
+    "name": "Annotopia Rotenburg an der Fulda",
+    "type": "Markt",
+    "date": "2027-09-03 bis 2027-09-05",
+    "start": "2027-09-03",
+    "end": "2027-09-05",
+    "country": "Deutschland",
+    "city": "Rotenburg an der Fulda",
+    "postcode": "36119",
+    "source": "https://fyndling.de/e/6a155f5fb3e67369",
+    "venue": "Schloss",
+    "info": "Wenn sich der Schlosspark an der Fulda in ein Reich jenseits aller Vorstellungskraft verwandelt, dann ist ANNOTOPIA in Rotenburg an der Fulda! Vom 3. bis 5. September 2027 macht das fantastische Festival bereits zum neunten Mal Station in Osthessen und lädt zu einer Reise durch…",
+    "website": "https://annotopia.eu/",
+    "websites": [
+      "https://annotopia.eu/"
+    ],
+    "lat": 51.018118,
+    "lng": 9.7487639
+  },
+  {
     "id": "eu-source-0b7caf21a2e7cb7b",
     "name": "ANNO 1225 zu Barsinghausen",
     "type": "Markt",
@@ -510,6 +1036,58 @@
     ],
     "lat": 52.3258127,
     "lng": 9.4804868
+  },
+  {
+    "id": "eu-source-4b11d9b12bdf89f8",
+    "name": "Burgfestspiele Ronneburg",
+    "type": "Markt",
+    "date": "2027-09-25 bis 2027-09-26",
+    "start": "2027-09-25",
+    "end": "2027-09-26",
+    "country": "Deutschland",
+    "city": "Ronneburg",
+    "postcode": "63549",
+    "source": "https://fyndling.de/e/0f5f53fa182a433d",
+    "venue": "Burgplatz",
+    "info": "Wenn der Herbst die Hügel rund um die Ronneburg in goldene Farben taucht, erwachen die alten Mauern noch einmal zu ganz besonderem Leben. Am 25. und 26. September 2027 laden die Burgfestspiele auf der Ronneburg zum ersten Veranstaltungswochenende ein. Die stolze Höhenburg wird…",
+    "website": "https://burg-ronneburg.de/",
+    "websites": [
+      "https://burg-ronneburg.de/"
+    ],
+    "lat": 50.2246709,
+    "lng": 9.0472417
+  },
+  {
+    "id": "eu-source-ce9e14d5714b9d37",
+    "name": "Hubertusmarkt",
+    "type": "Markt",
+    "date": "2027-10-29 bis 2027-10-31",
+    "start": "2027-10-29",
+    "end": "2027-10-31",
+    "country": "Deutschland",
+    "city": "Brühl",
+    "postcode": "50321",
+    "source": "https://fyndling.de/e/7a73025fb26fe3c6",
+    "venue": "Innenstadt (Fußgängerzone)",
+    "info": "Kunsthandwerkermarkt",
+    "website": "https://gaudium.de/veranstaltungen/bruehl-hubertusmarkt",
+    "websites": [
+      "https://gaudium.de/veranstaltungen/bruehl-hubertusmarkt"
+    ],
+    "lat": 50.8208655,
+    "lng": 6.8866528,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-10-29",
+          "open": "14:00",
+          "close": "19:00"
+        }
+      ],
+      "source": "https://gaudium.de/veranstaltungen/bruehl-hubertusmarkt",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
   },
   {
     "id": "eu-source-b85436abe16649a0",
@@ -531,23 +1109,80 @@
     "lng": 9.0922768
   },
   {
-    "id": "eu-source-f2621056e7eb91df",
-    "name": "Landgrafentage",
+    "id": "eu-source-5ea8077044c23203",
+    "name": "Mittelalterklicher Wintermarkt zu Hilden",
     "type": "Markt",
-    "date": "2027-04-10 bis 2027-04-11",
-    "start": "2027-04-10",
-    "end": "2027-04-11",
+    "date": "2027-02-27 bis 2027-02-28",
+    "start": "2027-02-27",
+    "end": "2027-02-28",
     "country": "Deutschland",
-    "city": "Pirmasens",
-    "postcode": "66954",
-    "source": "https://fyndling.de/e/981d075480d72ca9",
-    "venue": "Schloßplatz",
-    "website": "https://www.lorraine-medievale.de",
+    "city": "Hilden",
+    "postcode": "40723",
+    "source": "https://fyndling.de/e/d93af19db36c4d02",
+    "venue": "Alter Markt",
+    "website": "http://www.ablassfrei.de/",
     "websites": [
-      "https://www.lorraine-medievale.de"
+      "http://www.ablassfrei.de/"
     ],
-    "lat": 49.2039933,
-    "lng": 7.5623579
+    "lat": 51.1557055,
+    "lng": 6.9409575
+  },
+  {
+    "id": "eu-source-63a09e7a086bea14",
+    "name": "21. Wikinger auf Burg Rgenstein",
+    "type": "Markt",
+    "date": "2027-03-27 bis 2027-03-29",
+    "start": "2027-03-27",
+    "end": "2027-03-29",
+    "country": "Deutschland",
+    "city": "Blankenburg",
+    "postcode": "38889",
+    "source": "https://fyndling.de/e/9ffd220417dce0a6",
+    "venue": "Burg Regenstein",
+    "website": "http://www.coex-gmbh.de/",
+    "websites": [
+      "http://www.coex-gmbh.de/"
+    ],
+    "lat": 51.7815182,
+    "lng": 10.922548
+  },
+  {
+    "id": "eu-source-b58507c7049faa86",
+    "name": "29. Oster-Spectaculum",
+    "type": "Markt",
+    "date": "2027-03-27 bis 2027-03-29",
+    "start": "2027-03-27",
+    "end": "2027-03-29",
+    "country": "Deutschland",
+    "city": "Storkow",
+    "postcode": "15859",
+    "source": "https://fyndling.de/e/ce28458730365e97",
+    "venue": "Burg Storkow",
+    "website": "http://www.carnica-spectaculi.de",
+    "websites": [
+      "http://www.carnica-spectaculi.de"
+    ],
+    "lat": 52.2136155,
+    "lng": 13.9169524
+  },
+  {
+    "id": "eu-source-4cf014b3b87ae65f",
+    "name": "30. Oster-Ritterfest",
+    "type": "Markt",
+    "date": "2027-03-27 bis 2027-03-29",
+    "start": "2027-03-27",
+    "end": "2027-03-29",
+    "country": "Deutschland",
+    "city": "Berlin Spandau",
+    "postcode": "13599",
+    "source": "https://fyndling.de/e/d7c16e1a8df040a1",
+    "venue": "Zitadelle Spandau",
+    "website": "http://www.carnica-spectaculi.de",
+    "websites": [
+      "http://www.carnica-spectaculi.de"
+    ],
+    "lat": 52.5475313,
+    "lng": 13.2359564
   },
   {
     "id": "eu-source-830412c87fe0b078",
@@ -588,99 +1223,145 @@
     "lng": 16.2849904
   },
   {
-    "id": "eu-source-9b0212c8bfe5a59d",
-    "name": "Mysterland Markt",
+    "id": "eu-source-2ad6edcbcdcaac1e",
+    "name": "1. Ritterfest",
     "type": "Markt",
-    "date": "2027-04-23 bis 2027-04-25",
-    "start": "2027-04-23",
-    "end": "2027-04-25",
-    "country": "Deutschland",
-    "city": "Legden",
-    "postcode": "48739",
-    "source": "https://fyndling.de/e/a1e32fc2756a182e",
-    "venue": "Dorf Münsterland",
-    "website": "http://www.mysterland.de/",
-    "websites": [
-      "http://www.mysterland.de/"
-    ],
-    "lat": 52.0459949,
-    "lng": 7.1005455
-  },
-  {
-    "id": "eu-source-fcebbe5a873c7142",
-    "name": "Mittelalter- LARP- und Reenactment Flohmarkt",
-    "type": "Markt",
-    "date": "2027-05-02 bis 2027-05-02",
-    "start": "2027-05-02",
+    "date": "2027-05-01 bis 2027-05-02",
+    "start": "2027-05-01",
     "end": "2027-05-02",
     "country": "Deutschland",
-    "city": "Büdingen",
-    "postcode": "63654",
-    "source": "https://fyndling.de/e/efd88c3a8f624b26",
-    "venue": "Im Hirschgraben neben dem Jerusalemer Tor",
-    "website": "https://www.mittelalterverein-buedingen.de/termine-2026/",
+    "city": "Oschersleben",
+    "postcode": "39387",
+    "source": "https://fyndling.de/e/efdd1bda9142f131",
+    "venue": "Schloss Ampfurth",
+    "website": "http://www.carnica-spectaculi.de",
     "websites": [
-      "https://www.mittelalterverein-buedingen.de/termine-2026/"
+      "http://www.carnica-spectaculi.de"
     ],
-    "lat": 50.2868427,
-    "lng": 9.1073152
+    "lat": 52.0330525,
+    "lng": 11.2604351
   },
   {
-    "id": "eu-source-08a58cbbd8717d55",
-    "name": "Mittelalter- LARP- und Reenactment Flohmarkt",
+    "id": "eu-source-68a8a50045b343d1",
+    "name": "Ritterfest & Himmelfahrt",
     "type": "Markt",
-    "date": "2027-05-03 bis 2027-05-03",
-    "start": "2027-05-03",
-    "end": "2027-05-03",
+    "date": "2027-05-06 bis 2027-05-09",
+    "start": "2027-05-06",
+    "end": "2027-05-09",
     "country": "Deutschland",
-    "city": "Büdingen",
-    "postcode": "63654",
-    "source": "https://fyndling.de/e/9245e8be19ef7b89",
-    "venue": "Im Hirschgraben neben dem Jerusalemer Tor",
-    "website": "https://www.mittelalterverein-buedingen.de/termine-2026/",
+    "city": "Altlandsberg",
+    "postcode": "15345",
+    "source": "https://fyndling.de/e/a7f14d59179c8d1a",
+    "venue": "Schlossgut Altlandsberg",
+    "website": "http://www.carnica-spectaculi.de",
     "websites": [
-      "https://www.mittelalterverein-buedingen.de/termine-2026/"
+      "http://www.carnica-spectaculi.de"
     ],
-    "lat": 50.2868427,
-    "lng": 9.1073152
+    "lat": 52.6179732,
+    "lng": 13.887079
   },
   {
-    "id": "eu-source-7a48a0d9db0f3692",
-    "name": "Münzenberg",
+    "id": "eu-source-48ea61c9b087e042",
+    "name": "Pfingstspectaculum",
     "type": "Markt",
     "date": "2027-05-15 bis 2027-05-17",
     "start": "2027-05-15",
     "end": "2027-05-17",
     "country": "Deutschland",
-    "city": "Münzenberg",
-    "postcode": "35516",
-    "source": "https://fyndling.de/e/e84aff1761769b22",
-    "venue": "Unterhalb der Burg Münzenberg",
-    "website": "http://www.freie-ritterschaft-zu-muenzenberg.de/markt",
+    "city": "Oranienburg",
+    "postcode": "16515",
+    "source": "https://fyndling.de/e/47d47eed7dd751c1",
+    "venue": "Schlosspark Oranienburg",
+    "website": "http://www.carnica-spectaculi.de",
     "websites": [
-      "http://www.freie-ritterschaft-zu-muenzenberg.de/markt"
+      "http://www.carnica-spectaculi.de"
     ],
-    "lat": 50.4598574,
-    "lng": 8.7364118
+    "lat": 52.7711793,
+    "lng": 13.2878028
   },
   {
-    "id": "eu-source-1e3a7f7f9873634e",
-    "name": "Brimborium",
+    "id": "eu-source-880d3f167d3e0dfc",
+    "name": "Grünauer Rittertage",
+    "type": "Markt",
+    "date": "2027-05-27 bis 2027-05-30",
+    "start": "2027-05-27",
+    "end": "2027-05-30",
+    "country": "Deutschland",
+    "city": "Neuburg a. d. Donau",
+    "postcode": "86633",
+    "source": "https://fyndling.de/e/eb772c6e0d794eba",
+    "venue": "Jagdschloss Grünau",
+    "website": "https://www.gruenauer-rittertage.de/",
+    "websites": [
+      "https://www.gruenauer-rittertage.de/"
+    ],
+    "lat": 48.7363682,
+    "lng": 11.1948836,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-05-27",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "date": "2027-05-28",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "date": "2027-05-29",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "date": "2027-05-30",
+          "open": "11:00",
+          "close": "19:00"
+        }
+      ],
+      "source": "https://www.gruenauer-rittertage.de/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-c03a71713267b870",
+    "name": "Annamarkt",
     "type": "Markt",
     "date": "2027-06-11 bis 2027-06-13",
     "start": "2027-06-11",
     "end": "2027-06-13",
     "country": "Deutschland",
-    "city": "Horn Bad Meinberg",
-    "postcode": "32805",
-    "source": "https://fyndling.de/e/8a3b486a16b5a2ad",
-    "venue": "Rund um die Burg Horn",
-    "website": "https://www.bardensprung.de/",
+    "city": "Düren",
+    "postcode": "52349",
+    "source": "https://fyndling.de/e/02a6237e97fece17",
+    "venue": "Holzbenderpark",
+    "website": "https://www.duyrener.de/annamarkt-2027/",
     "websites": [
-      "https://www.bardensprung.de/"
+      "https://www.duyrener.de/annamarkt-2027/"
     ],
-    "lat": 51.8702261,
-    "lng": 8.9690596
+    "lat": 50.8006843,
+    "lng": 6.4710158
+  },
+  {
+    "id": "eu-source-de08ad831f2e4c08",
+    "name": "Bovelmarkt",
+    "type": "Markt",
+    "date": "2027-07-23 bis 2027-07-25",
+    "start": "2027-07-23",
+    "end": "2027-07-25",
+    "country": "Deutschland",
+    "city": "Bassum",
+    "postcode": "27211",
+    "source": "https://fyndling.de/e/450043ea42c8f08c",
+    "venue": "Freudenburg",
+    "website": "https://www.bovelzumft.de/",
+    "websites": [
+      "https://www.bovelzumft.de/"
+    ],
+    "lat": 52.8545952,
+    "lng": 8.7367389
   },
   {
     "id": "eu-source-93cdf1f5685d22e6",
@@ -720,8 +1401,8 @@
     }
   },
   {
-    "id": "eu-source-b91a1c65f353e50a",
-    "name": "FaRK",
+    "id": "eu-source-88d697a63e57b53e",
+    "name": "Steampunk Markt",
     "type": "Markt",
     "date": "2027-10-16 bis 2027-10-17",
     "start": "2027-10-16",
@@ -730,13 +1411,50 @@
     "city": "Schiffweiler / Reden",
     "postcode": "66578",
     "source": "https://fyndling.de/e/b9ced33eb45f9ad0",
-    "venue": "OT Landsweiler-Reden",
+    "venue": "große Werkshalle",
     "website": "https://www.lorraine-medievale.de",
     "websites": [
       "https://www.lorraine-medievale.de"
     ],
     "lat": 49.3525958,
     "lng": 7.1189671
+  },
+  {
+    "id": "eu-source-a9fb94f7bd107d87",
+    "name": "Mittelaltermarkt",
+    "type": "Markt",
+    "date": "2027-10-23 bis 2027-10-24",
+    "start": "2027-10-23",
+    "end": "2027-10-24",
+    "country": "Luxemburg",
+    "city": "Remich",
+    "postcode": "5501",
+    "source": "https://fyndling.de/e/2788a4fada4dab4a",
+    "venue": "Place Dr. Fernand Kons",
+    "website": "https://www.lorraine-medievale.de",
+    "websites": [
+      "https://www.lorraine-medievale.de"
+    ],
+    "lat": 49.5442267,
+    "lng": 6.3676062
+  },
+  {
+    "id": "eu-source-d3f8a90a74d95cdf",
+    "name": "Mercat Medieval de Xàtiva",
+    "type": "Markt",
+    "date": "2027-01-02 bis 2027-01-06",
+    "start": "2027-01-02",
+    "end": "2027-01-06",
+    "country": "Spanien",
+    "city": "Xàtiva",
+    "postcode": "46800",
+    "source": "https://fyndling.de/e/16c6db9fe18bcfa5",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercat-medieval-de-xativa-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercat-medieval-de-xativa-2027/"
+    ],
+    "lat": 38.9833,
+    "lng": -0.5167
   },
   {
     "id": "eu-source-c7d1168796418379",
@@ -755,6 +1473,168 @@
     ],
     "lat": 51.0601936,
     "lng": 13.7111692
+  },
+  {
+    "id": "eu-source-96d9325dc07dfa6a",
+    "name": "Mercado Medieval de Chiva",
+    "type": "Markt",
+    "date": "2027-01-03 bis 2027-01-04",
+    "start": "2027-01-03",
+    "end": "2027-01-04",
+    "country": "Spanien",
+    "city": "Chiva",
+    "postcode": "46370",
+    "source": "https://fyndling.de/e/d5b1e88f3224adda",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-chiva-2027-valencia/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-chiva-2027-valencia/"
+    ],
+    "lat": 39.4715,
+    "lng": -0.7188
+  },
+  {
+    "id": "eu-source-5914324fc9eb1d1b",
+    "name": "Mercado Medieval de Los Gallardos",
+    "type": "Markt",
+    "date": "2027-01-05 bis 2027-01-06",
+    "start": "2027-01-05",
+    "end": "2027-01-06",
+    "country": "Spanien",
+    "city": "Los Gallardos",
+    "postcode": "04280",
+    "source": "https://fyndling.de/e/d9390827353021b5",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-los-gallardos-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-los-gallardos-2027/"
+    ],
+    "lat": 37.1684,
+    "lng": -1.9404
+  },
+  {
+    "id": "eu-source-c0afe0cd094aa414",
+    "name": "Feria Multisectorial de Canals",
+    "type": "Markt",
+    "date": "2027-01-08 bis 2027-01-10",
+    "start": "2027-01-08",
+    "end": "2027-01-10",
+    "country": "Spanien",
+    "city": "Canals",
+    "postcode": "46650",
+    "source": "https://fyndling.de/e/4b863432d74587ad",
+    "website": "https://demercadosmedievales.info/mercadomedieval/feria-multisectorial-de-canals-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/feria-multisectorial-de-canals-2027/"
+    ],
+    "lat": 38.9621,
+    "lng": -0.5838
+  },
+  {
+    "id": "eu-source-108d5603cf8c351e",
+    "name": "Mercado Medieval de San Antonio Abad de Valencia",
+    "type": "Markt",
+    "date": "2027-01-08 bis 2027-01-10",
+    "start": "2027-01-08",
+    "end": "2027-01-10",
+    "country": "Spanien",
+    "city": "Valencia",
+    "postcode": "46009",
+    "source": "https://fyndling.de/e/5bde8b5d13b7460b",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-san-antonio-abad-de-valencia-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-san-antonio-abad-de-valencia-2027/"
+    ],
+    "lat": 39.470807,
+    "lng": -0.37871
+  },
+  {
+    "id": "eu-source-0bed0cd61ab7734c",
+    "name": "Porrat de Benirredrà",
+    "type": "Markt",
+    "date": "2027-01-15 bis 2027-01-17",
+    "start": "2027-01-15",
+    "end": "2027-01-17",
+    "country": "Spanien",
+    "city": "Benirredrà",
+    "postcode": "46703",
+    "source": "https://fyndling.de/e/ac8e859d49f5deb9",
+    "website": "https://demercadosmedievales.info/mercadomedieval/porrat-de-benirredra-2027-valencia-inscripciones/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/porrat-de-benirredra-2027-valencia-inscripciones/"
+    ],
+    "lat": 38.9617924,
+    "lng": -0.1926545
+  },
+  {
+    "id": "eu-source-67489f45ddd0ccec",
+    "name": "Mercado Tradicional del Porrat de Sant Antoni de Valencia",
+    "type": "Markt",
+    "date": "2027-01-16 bis 2027-01-17",
+    "start": "2027-01-16",
+    "end": "2027-01-17",
+    "country": "Spanien",
+    "city": "Valencia",
+    "postcode": "46009",
+    "source": "https://fyndling.de/e/16f74ccfca1228b5",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-tradicional-del-porrat-de-sant-antoni-de-valencia-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-tradicional-del-porrat-de-sant-antoni-de-valencia-2027/"
+    ],
+    "lat": 39.470807,
+    "lng": -0.37871
+  },
+  {
+    "id": "eu-source-27169eb81e1bb82b",
+    "name": "Mercado Medieval de Viana",
+    "type": "Markt",
+    "date": "2027-01-29 bis 2027-01-31",
+    "start": "2027-01-29",
+    "end": "2027-01-31",
+    "country": "Spanien",
+    "city": "Viana",
+    "postcode": "31230",
+    "source": "https://fyndling.de/e/9f10d25bfdaa570d",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-viana-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-viana-2027/"
+    ],
+    "lat": 42.5157,
+    "lng": -2.3704
+  },
+  {
+    "id": "eu-source-d1c588b8c6dc02d7",
+    "name": "Mercado Medieval en Chinchón",
+    "type": "Markt",
+    "date": "2027-02-05 bis 2027-02-07",
+    "start": "2027-02-05",
+    "end": "2027-02-07",
+    "country": "Spanien",
+    "city": "Chinchón",
+    "postcode": "28370",
+    "source": "https://fyndling.de/e/cc83d0a8983caa52",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-en-chinchon-2027-madrid/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-en-chinchon-2027-madrid/"
+    ],
+    "lat": 40.1402,
+    "lng": -3.4227
+  },
+  {
+    "id": "eu-source-57f2c3bc0e3121bd",
+    "name": "Mercado de la Reserva de Quesa, Valencia",
+    "type": "Markt",
+    "date": "2027-02-13 bis 2027-02-14",
+    "start": "2027-02-13",
+    "end": "2027-02-14",
+    "country": "Spanien",
+    "city": "Quesa",
+    "postcode": "46824",
+    "source": "https://fyndling.de/e/a112d2804ea93051",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-de-la-reserva-de-quesa-valencia-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-de-la-reserva-de-quesa-valencia-2027/"
+    ],
+    "lat": 39.1168,
+    "lng": -0.7386
   },
   {
     "id": "eu-source-8b48c20a08320cdc",
@@ -776,6 +1656,72 @@
     "lng": -4.143106
   },
   {
+    "id": "eu-source-13670773a4731197",
+    "name": "Mercado Medieval de Teruel",
+    "type": "Markt",
+    "date": "2027-02-18 bis 2027-02-21",
+    "start": "2027-02-18",
+    "end": "2027-02-21",
+    "country": "Spanien",
+    "city": "Teruel",
+    "postcode": "44001",
+    "source": "https://fyndling.de/e/26979d2d9100e903",
+    "website": "https://demercadosmedievales.info/mercadomedieval/2027-mercado-medieval-de-teruel-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/2027-mercado-medieval-de-teruel-2027/"
+    ],
+    "lat": 40.345271,
+    "lng": -1.1161
+  },
+  {
+    "id": "eu-source-57fdf0af6c211074",
+    "name": "Mercado Medieval de Ontinyent",
+    "type": "Markt",
+    "date": "2027-02-26 bis 2027-02-28",
+    "start": "2027-02-26",
+    "end": "2027-02-28",
+    "country": "Spanien",
+    "city": "Ontinyent",
+    "postcode": "46870",
+    "source": "https://fyndling.de/e/94fbfe49f20cc26d",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-ontinyent-2027-zoco-arabe/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-ontinyent-2027-zoco-arabe/"
+    ],
+    "lat": 38.8223,
+    "lng": -0.607
+  },
+  {
+    "id": "eu-source-4931e39585ac2018",
+    "name": "Mittelalter Flohmarkt",
+    "type": "Markt",
+    "date": "2027-03-06 bis 2027-03-06",
+    "start": "2027-03-06",
+    "end": "2027-03-06",
+    "country": "Schweiz",
+    "city": "Sins",
+    "postcode": "5643",
+    "source": "https://fyndling.de/e/8c982e8cd3cf2109",
+    "website": "https://zuger-gilde.jimdofree.com/mittelalter-flohmarkt/flohmarkt-fahrer/",
+    "websites": [
+      "https://zuger-gilde.jimdofree.com/mittelalter-flohmarkt/flohmarkt-fahrer/"
+    ],
+    "lat": 47.1943844,
+    "lng": 8.3876259,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-03-06",
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "source": "https://zuger-gilde.jimdofree.com/mittelalter-flohmarkt/flohmarkt-fahrer/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
     "id": "eu-source-26894782c94492a2",
     "name": "18. Leipziger Umschlag",
     "type": "Markt",
@@ -792,6 +1738,94 @@
     ],
     "lat": 51.3300698,
     "lng": 12.3669758
+  },
+  {
+    "id": "eu-source-b179793170a05480",
+    "name": "Schlossfestspiele zu Geislingen",
+    "type": "Markt",
+    "date": "2027-03-12 bis 2027-03-14",
+    "start": "2027-03-12",
+    "end": "2027-03-14",
+    "country": "Deutschland",
+    "city": "Geislingen",
+    "postcode": "72351",
+    "source": "https://fyndling.de/e/842e6d473a51aef0",
+    "website": "https://www.fabula-corvinus.de/bewerbungen-2027/",
+    "websites": [
+      "https://www.fabula-corvinus.de/bewerbungen-2027/"
+    ],
+    "lat": 48.2965396,
+    "lng": 8.7841752
+  },
+  {
+    "id": "eu-source-b67c5b6e73c9ddfa",
+    "name": "Mercados de Fallas de Valencia",
+    "type": "Markt",
+    "date": "2027-03-12 bis 2027-03-19",
+    "start": "2027-03-12",
+    "end": "2027-03-19",
+    "country": "Spanien",
+    "city": "Valencia",
+    "postcode": "46009",
+    "source": "https://fyndling.de/e/d023b1b10aa70c2d",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercados-de-fallas-de-valencia-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercados-de-fallas-de-valencia-2027/"
+    ],
+    "lat": 39.470807,
+    "lng": -0.37871
+  },
+  {
+    "id": "eu-source-eaac4557efd5fd8c",
+    "name": "Crónicas del Rey don Pedro de Torrijos",
+    "type": "Markt",
+    "date": "2027-03-12 bis 2027-03-14",
+    "start": "2027-03-12",
+    "end": "2027-03-14",
+    "country": "Spanien",
+    "city": "Torrijos",
+    "postcode": "45500",
+    "source": "https://fyndling.de/e/e9c94a28dd2a4f13",
+    "website": "https://demercadosmedievales.info/mercadomedieval/cronicas-del-rey-don-pedro-de-torrijos-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/cronicas-del-rey-don-pedro-de-torrijos-2027/"
+    ],
+    "lat": 39.982,
+    "lng": -4.2825
+  },
+  {
+    "id": "eu-source-14d1caf719bc3c1d",
+    "name": "Les 4 Terres",
+    "type": "Markt",
+    "date": "2027-03-13 bis 2027-03-14",
+    "start": "2027-03-13",
+    "end": "2027-03-14",
+    "country": "Belgien",
+    "city": "Ciney",
+    "postcode": "5590",
+    "source": "https://fyndling.de/e/76edee84b013ba8b",
+    "website": "https://www.facebook.com/profile.php?id=61554414445700",
+    "websites": [
+      "https://www.facebook.com/profile.php?id=61554414445700"
+    ],
+    "lat": 50.2877317,
+    "lng": 5.0944732
+  },
+  {
+    "id": "eu-source-02a256c8af3da6f9",
+    "name": "Osterspektakel",
+    "type": "Markt",
+    "date": "2027-03-26 bis 2027-03-29",
+    "start": "2027-03-26",
+    "end": "2027-03-29",
+    "country": "Deutschland",
+    "city": "Bad Iburg",
+    "postcode": "49186",
+    "source": "https://fyndling.de/e/ea5de7125c6a0425",
+    "venue": "Charlottenseepark",
+    "info": "Eintritt frei",
+    "lat": 52.1478123,
+    "lng": 8.0533678
   },
   {
     "id": "eu-source-d6ea45d97441e3f5",
@@ -812,22 +1846,750 @@
     "lng": 11.259
   },
   {
-    "id": "eu-source-31e136471f2be73d",
-    "name": "Frühlingsmarkt Sandizell",
+    "id": "eu-source-ce9005c624332e46",
+    "name": "Mittelalterlicher Ostermarkt Goch-Asperden",
+    "type": "Markt",
+    "date": "2027-03-27 bis 2027-03-29",
+    "start": "2027-03-27",
+    "end": "2027-03-29",
+    "country": "Deutschland",
+    "city": "Goch",
+    "postcode": "47574",
+    "source": "https://fyndling.de/e/ac16d06752bd75e7",
+    "website": "https://kloster-graefenthal.de/ostermarkt-2027/",
+    "websites": [
+      "https://kloster-graefenthal.de/ostermarkt-2027/"
+    ],
+    "lat": 51.6954346,
+    "lng": 6.1236866,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-03-27",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "date": "2027-03-28",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "date": "2027-03-29",
+          "open": "11:00",
+          "close": "18:00"
+        }
+      ],
+      "source": "https://kloster-graefenthal.de/ostermarkt-2027/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-bf69cbd9ff5a8e32",
+    "name": "Médiévale de la Tulipe",
+    "type": "Markt",
+    "date": "2027-04-10 bis 2027-04-11",
+    "start": "2027-04-10",
+    "end": "2027-04-11",
+    "country": "Frankreich",
+    "city": "Dondas",
+    "postcode": "47470",
+    "source": "https://fyndling.de/e/8d0357c2ea532cb0",
+    "website": "https://forge-cyril-smolak.odoo.com/medievale-de-la-tulipe",
+    "websites": [
+      "https://forge-cyril-smolak.odoo.com/medievale-de-la-tulipe"
+    ],
+    "lat": 44.253165428869,
+    "lng": 0.83996291349343
+  },
+  {
+    "id": "eu-source-970f83d4e0fe9360",
+    "name": "Foire du Roy René",
+    "type": "Markt",
+    "date": "2027-04-17 bis 2027-04-18",
+    "start": "2027-04-17",
+    "end": "2027-04-18",
+    "country": "Frankreich",
+    "city": "Peyrolles-en-Provence",
+    "postcode": "13860",
+    "source": "https://fyndling.de/e/25a097e4cf7ee409",
+    "website": "https://www.foireduroyrene.org/",
+    "websites": [
+      "https://www.foireduroyrene.org/"
+    ],
+    "lat": 43.6265824,
+    "lng": 5.5722297
+  },
+  {
+    "id": "eu-source-ead320738f3930a7",
+    "name": "Les Korrigans médiévaux",
+    "type": "Markt",
+    "date": "2027-04-17 bis 2027-04-18",
+    "start": "2027-04-17",
+    "end": "2027-04-18",
+    "country": "Frankreich",
+    "city": "Pontivy",
+    "postcode": "56300",
+    "source": "https://fyndling.de/e/98055dd5fb95b3f3",
+    "website": "https://www.facebook.com/profile.php?id=100089952069726",
+    "websites": [
+      "https://www.facebook.com/profile.php?id=100089952069726"
+    ],
+    "lat": 48.0644426,
+    "lng": -2.9676715
+  },
+  {
+    "id": "eu-source-d333947e2b3b93fe",
+    "name": "Hunnenlager",
+    "type": "Markt",
+    "date": "2027-04-23 bis 2027-04-25",
+    "start": "2027-04-23",
+    "end": "2027-04-25",
+    "country": "Deutschland",
+    "city": "Unkel",
+    "postcode": "53572",
+    "source": "https://fyndling.de/e/8508ca6320d43e29",
+    "website": "http://www.unkeler-hunnen.de/",
+    "websites": [
+      "http://www.unkeler-hunnen.de/"
+    ],
+    "lat": 50.6065842,
+    "lng": 7.2468123
+  },
+  {
+    "id": "eu-source-11de80d5ba85fe05",
+    "name": "Les Médiévales de Bresse",
+    "type": "Markt",
+    "date": "2027-04-24 bis 2027-04-25",
+    "start": "2027-04-24",
+    "end": "2027-04-25",
+    "country": "Frankreich",
+    "city": "Bourg-en-Bresse",
+    "postcode": "01000",
+    "source": "https://fyndling.de/e/34510bb2e2634eef",
+    "website": "https://www.gallina-solaris.fr/pages/les-medievales-de-bresse/les-medievales-de-bresse-2027.html",
+    "websites": [
+      "https://www.gallina-solaris.fr/pages/les-medievales-de-bresse/les-medievales-de-bresse-2027.html"
+    ],
+    "lat": 46.185217289534,
+    "lng": 5.2529912390347
+  },
+  {
+    "id": "eu-source-40336e1adc869706",
+    "name": "Les Fêtes de Burbant",
+    "type": "Markt",
+    "date": "2027-04-24 bis 2027-04-24",
+    "start": "2027-04-24",
+    "end": "2027-04-24",
+    "country": "Belgien",
+    "city": "Ath",
+    "postcode": "7800",
+    "source": "https://fyndling.de/e/495267d12a147c30",
+    "website": "https://www.facebook.com/profile.php?id=61559293605557",
+    "websites": [
+      "https://www.facebook.com/profile.php?id=61559293605557"
+    ],
+    "lat": 50.6290046,
+    "lng": 3.7748391
+  },
+  {
+    "id": "eu-source-474035b1704d231c",
+    "name": "Mittelalterliches Blütenfest",
+    "type": "Markt",
+    "date": "2027-04-24 bis 2027-04-25",
+    "start": "2027-04-24",
+    "end": "2027-04-25",
+    "country": "Deutschland",
+    "city": "Neufrankenroda",
+    "postcode": "99880",
+    "source": "https://fyndling.de/e/ad155aa06d4389b6",
+    "website": "https://www.siloah-hof.de/termine/bluetenfest/",
+    "websites": [
+      "https://www.siloah-hof.de/termine/bluetenfest/"
+    ],
+    "lat": 50.9655878,
+    "lng": 10.5707583
+  },
+  {
+    "id": "eu-source-d0a3e30aa961e1ad",
+    "name": "La Chevauchée de Jeanne",
+    "type": "Markt",
+    "date": "2027-04-25 bis 2027-04-25",
+    "start": "2027-04-25",
+    "end": "2027-04-25",
+    "country": "Frankreich",
+    "city": "Chinon",
+    "postcode": "37500",
+    "source": "https://fyndling.de/e/df9e8d55735d41e2",
+    "website": "https://www.facebook.com/jeanneenlumierechinon",
+    "websites": [
+      "https://www.facebook.com/jeanneenlumierechinon"
+    ],
+    "lat": 47.172406,
+    "lng": 0.253863
+  },
+  {
+    "id": "eu-source-f1381fe66069647b",
+    "name": "Ritterspiele zu Donaueschingen",
+    "type": "Markt",
+    "date": "2027-04-30 bis 2027-05-02",
+    "start": "2027-04-30",
+    "end": "2027-05-02",
+    "country": "Deutschland",
+    "city": "Donaueschingen",
+    "postcode": "78166",
+    "source": "https://fyndling.de/e/24a259fb0b50c0d6",
+    "website": "https://www.fabula-corvinus.de/bewerbungen-2027/reiter-reiterei/",
+    "websites": [
+      "https://www.fabula-corvinus.de/bewerbungen-2027/reiter-reiterei/"
+    ],
+    "lat": 47.9598399,
+    "lng": 8.4935384
+  },
+  {
+    "id": "eu-source-44b5a99220df1f60",
+    "name": "Wikingertage am Dümmer",
+    "type": "Markt",
+    "date": "2027-04-30 bis 2027-05-02",
+    "start": "2027-04-30",
+    "end": "2027-05-02",
+    "country": "Deutschland",
+    "city": "Lembruch",
+    "postcode": "49459",
+    "source": "https://fyndling.de/e/fa1a67f9e71c3f76",
+    "website": "https://segelschuleschlick.de/",
+    "websites": [
+      "https://segelschuleschlick.de/"
+    ],
+    "lat": 52.5280891,
+    "lng": 8.3655945
+  },
+  {
+    "id": "eu-source-7de7149db0aaffdb",
+    "name": "Fête Médiévale de Saint Wandrille-Rançon",
     "type": "Markt",
     "date": "2027-05-01 bis 2027-05-02",
     "start": "2027-05-01",
     "end": "2027-05-02",
-    "country": "Deutschland",
-    "city": "Hilgertshausen-Tandern",
-    "postcode": "85423",
-    "source": "https://fyndling.de/e/b3b7776ec41b2437",
-    "website": "https://vehi-mercatus.de/marktkalender/fruehlingsmarkt-sandizell-2027/",
+    "country": "Frankreich",
+    "city": "Rives-en-Seine",
+    "postcode": "76490",
+    "source": "https://fyndling.de/e/3a63b2f7f334357c",
+    "website": "https://www.facebook.com/FeteMedievaleSaintWandrilleRancon",
     "websites": [
-      "https://vehi-mercatus.de/marktkalender/fruehlingsmarkt-sandizell-2027/"
+      "https://www.facebook.com/FeteMedievaleSaintWandrilleRancon"
     ],
-    "lat": 48.409,
-    "lng": 11.323
+    "lat": 49.528753001623,
+    "lng": 0.76824361478938
+  },
+  {
+    "id": "eu-source-ebe56d3f6fde9cf0",
+    "name": "XXV Encuentro Medieval de Ciutadilla",
+    "type": "Markt",
+    "date": "2027-05-01 bis 2027-05-02",
+    "start": "2027-05-01",
+    "end": "2027-05-02",
+    "country": "Spanien",
+    "city": "Ciutadilla",
+    "postcode": "25341",
+    "source": "https://fyndling.de/e/784a78fb9687b2b8",
+    "website": "https://demercadosmedievales.info/mercadomedieval/xxv-encuentro-medieval-de-ciutadilla-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/xxv-encuentro-medieval-de-ciutadilla-2027/"
+    ],
+    "lat": 41.5614,
+    "lng": 1.1393
+  },
+  {
+    "id": "eu-source-242f82a6abe8a13d",
+    "name": "Fête médiévale de Morthemer",
+    "type": "Markt",
+    "date": "2027-05-01 bis 2027-05-01",
+    "start": "2027-05-01",
+    "end": "2027-05-01",
+    "country": "Frankreich",
+    "city": "Valdivienne",
+    "postcode": "86300",
+    "source": "https://fyndling.de/e/86140fd6131f566a",
+    "website": "https://www.facebook.com/profile.php?id=61588845098907",
+    "websites": [
+      "https://www.facebook.com/profile.php?id=61588845098907"
+    ],
+    "lat": 46.4737719,
+    "lng": 0.612596
+  },
+  {
+    "id": "eu-source-68cb1d2bce104cfa",
+    "name": "Dark Medieval Fest",
+    "type": "Markt",
+    "date": "2027-05-01 bis 2027-05-01",
+    "start": "2027-05-01",
+    "end": "2027-05-01",
+    "country": "Frankreich",
+    "city": "Lamure-sur-Azergues",
+    "postcode": "69870",
+    "source": "https://fyndling.de/e/909b6948c4401c51",
+    "website": "https://www.facebook.com/DMF69620",
+    "websites": [
+      "https://www.facebook.com/DMF69620"
+    ],
+    "lat": 46.063396,
+    "lng": 4.491787
+  },
+  {
+    "id": "eu-source-01c80efb552be047",
+    "name": "Salinenmarkt",
+    "type": "Markt",
+    "date": "2027-05-06 bis 2027-05-09",
+    "start": "2027-05-06",
+    "end": "2027-05-09",
+    "country": "Deutschland",
+    "city": "Bad Rothenfelde",
+    "postcode": "29214",
+    "source": "https://fyndling.de/e/12e3159fb097b6da",
+    "venue": "Kurpark am alten Gradierwerk",
+    "info": "Eintritt frei",
+    "lat": 52.0985503,
+    "lng": 8.15536
+  },
+  {
+    "id": "eu-source-3606829f902d778d",
+    "name": "Echos & Merveilles",
+    "type": "Markt",
+    "date": "2027-05-06 bis 2027-05-09",
+    "start": "2027-05-06",
+    "end": "2027-05-09",
+    "country": "Frankreich",
+    "city": "Bruguières",
+    "postcode": "31150",
+    "source": "https://fyndling.de/e/2f69d4c9bf3a3efa",
+    "website": "https://echosetmerveilles.com/",
+    "websites": [
+      "https://echosetmerveilles.com/"
+    ],
+    "lat": 43.727028,
+    "lng": 1.411991
+  },
+  {
+    "id": "eu-source-ec3bdcce536a1fc9",
+    "name": "Mittelaltermarkt Plankenstein",
+    "type": "Markt",
+    "date": "2027-05-06 bis 2027-05-09",
+    "start": "2027-05-06",
+    "end": "2027-05-09",
+    "country": "Österreich",
+    "city": "Plankenstein",
+    "postcode": "3242",
+    "source": "https://fyndling.de/e/a1646b4c844764ae",
+    "website": "https://www.burgplankenstein.at/veranstaltungen/veranstaltungen",
+    "websites": [
+      "https://www.burgplankenstein.at/veranstaltungen/veranstaltungen"
+    ],
+    "lat": 48.0236444,
+    "lng": 15.2801186
+  },
+  {
+    "id": "eu-source-1e64dea8ec9ae9f4",
+    "name": "Mythen Märchen Mittelalter",
+    "type": "Markt",
+    "date": "2027-05-06 bis 2027-05-06",
+    "start": "2027-05-06",
+    "end": "2027-05-06",
+    "country": "Deutschland",
+    "city": "Burghotel Trendelburg",
+    "postcode": "34388",
+    "source": "https://fyndling.de/e/c304615cc3feab90",
+    "website": "https://www.burg-hotel-trendelburg.com/maerchen_dinner/mittelalterliches-maerchenfest-trendelburg/",
+    "websites": [
+      "https://www.burg-hotel-trendelburg.com/maerchen_dinner/mittelalterliches-maerchenfest-trendelburg/"
+    ],
+    "lat": 51.5740703,
+    "lng": 9.4234118,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-05-06",
+          "open": "11:00",
+          "close": "18:00"
+        }
+      ],
+      "source": "https://www.burg-hotel-trendelburg.com/maerchen_dinner/mittelalterliches-maerchenfest-trendelburg/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-276898de455e2152",
+    "name": "Les Médiévales de Rouen",
+    "type": "Markt",
+    "date": "2027-05-06 bis 2027-05-08",
+    "start": "2027-05-06",
+    "end": "2027-05-08",
+    "country": "Frankreich",
+    "city": "Rouen",
+    "postcode": "76000",
+    "source": "https://fyndling.de/e/f00441cebd64e221",
+    "website": "https://medievalesderouen.fr/",
+    "websites": [
+      "https://medievalesderouen.fr/"
+    ],
+    "lat": 49.4401395,
+    "lng": 1.0950081
+  },
+  {
+    "id": "eu-source-c387baca0cd2bea9",
+    "name": "Mittelalterliche Handwerkertage",
+    "type": "Markt",
+    "date": "2027-05-07 bis 2027-05-08",
+    "start": "2027-05-07",
+    "end": "2027-05-08",
+    "country": "Schweiz",
+    "city": "Liestal",
+    "postcode": "4410",
+    "source": "https://fyndling.de/e/9de358e021a40671",
+    "website": "http://mittelalter-handwerkertage.ch",
+    "websites": [
+      "http://mittelalter-handwerkertage.ch"
+    ],
+    "lat": 47.4843136,
+    "lng": 7.7336028
+  },
+  {
+    "id": "eu-source-4a43e6e5ae9155c1",
+    "name": "Médiévales Du Malzieu",
+    "type": "Markt",
+    "date": "2027-05-07 bis 2027-05-09",
+    "start": "2027-05-07",
+    "end": "2027-05-09",
+    "country": "Frankreich",
+    "city": "Le Malzieu-Ville",
+    "postcode": "48140",
+    "source": "https://fyndling.de/e/ede7d4cf194c21e8",
+    "website": "https://lesmedievalesdumalzieu.org/",
+    "websites": [
+      "https://lesmedievalesdumalzieu.org/"
+    ],
+    "lat": 44.855562,
+    "lng": 3.331872
+  },
+  {
+    "id": "eu-source-7dcc91a3ff761ed4",
+    "name": "La Médiévale de Tendu",
+    "type": "Markt",
+    "date": "2027-05-08 bis 2027-05-09",
+    "start": "2027-05-08",
+    "end": "2027-05-09",
+    "country": "Frankreich",
+    "city": "Tendu",
+    "postcode": "36200",
+    "source": "https://fyndling.de/e/114387d6225a7ce2",
+    "website": "https://www.facebook.com/medievaledetendu/",
+    "websites": [
+      "https://www.facebook.com/medievaledetendu/"
+    ],
+    "lat": 46.644103,
+    "lng": 1.559263
+  },
+  {
+    "id": "eu-source-1eb30256ce6c336f",
+    "name": "Médiévale de LOCRONAN",
+    "type": "Markt",
+    "date": "2027-05-08 bis 2027-05-09",
+    "start": "2027-05-08",
+    "end": "2027-05-09",
+    "country": "Frankreich",
+    "city": "Locronan",
+    "postcode": "29180",
+    "source": "https://fyndling.de/e/168dcfcaf28697cf",
+    "website": "https://asso-medievale.fr/evenement/fete-medievale-de-locronan-29/",
+    "websites": [
+      "https://asso-medievale.fr/evenement/fete-medievale-de-locronan-29/"
+    ],
+    "lat": 48.098711,
+    "lng": -4.207479
+  },
+  {
+    "id": "eu-source-94563563965050d5",
+    "name": "l’Ère médiévale au Pays de l’Orne",
+    "type": "Markt",
+    "date": "2027-05-08 bis 2027-05-09",
+    "start": "2027-05-08",
+    "end": "2027-05-09",
+    "country": "Frankreich",
+    "city": "Moyeuvre-Grande",
+    "postcode": "57250",
+    "source": "https://fyndling.de/e/6dda0bdc4db444e1",
+    "website": "https://www.facebook.com/profile.php?id=61564319713009",
+    "websites": [
+      "https://www.facebook.com/profile.php?id=61564319713009"
+    ],
+    "lat": 49.247945066464,
+    "lng": 6.049180983896
+  },
+  {
+    "id": "eu-source-9691c48ff4a48f14",
+    "name": "Les Médiévales de Ripaille",
+    "type": "Markt",
+    "date": "2027-05-08 bis 2027-05-09",
+    "start": "2027-05-08",
+    "end": "2027-05-09",
+    "country": "Frankreich",
+    "city": "Thonon-les-Bains",
+    "postcode": "74200",
+    "source": "https://fyndling.de/e/d80a8c6bf824b05a",
+    "website": "https://www.ripaille.fr/",
+    "websites": [
+      "https://www.ripaille.fr/"
+    ],
+    "lat": 46.3883622,
+    "lng": 6.4860943
+  },
+  {
+    "id": "eu-source-7b5eddad71326c2d",
+    "name": "Entorïa",
+    "type": "Markt",
+    "date": "2027-05-08 bis 2027-05-09",
+    "start": "2027-05-08",
+    "end": "2027-05-09",
+    "country": "Frankreich",
+    "city": "Plénée-jugon",
+    "postcode": "22640",
+    "source": "https://fyndling.de/e/feb21163ae52d9bb",
+    "website": "https://www.facebook.com/profile.php?id=100090885192968",
+    "websites": [
+      "https://www.facebook.com/profile.php?id=100090885192968"
+    ],
+    "lat": 48.3625605,
+    "lng": -2.4441081
+  },
+  {
+    "id": "eu-source-3dcbd98f3f5ab720",
+    "name": "Feria Medieval de Molina de Aragón",
+    "type": "Markt",
+    "date": "2027-05-14 bis 2027-05-16",
+    "start": "2027-05-14",
+    "end": "2027-05-16",
+    "country": "Spanien",
+    "city": "Molina de Aragón",
+    "postcode": "19300",
+    "source": "https://fyndling.de/e/18aa1360d1e087a4",
+    "website": "https://demercadosmedievales.info/mercadomedieval/feria-medieval-de-molina-de-aragon-2027-guadalajara/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/feria-medieval-de-molina-de-aragon-2027-guadalajara/"
+    ],
+    "lat": 40.8436,
+    "lng": -1.8876
+  },
+  {
+    "id": "eu-source-a0311fcda15b14e3",
+    "name": "24. Spectaculum Magdeburgense",
+    "type": "Markt",
+    "date": "2027-05-14 bis 2027-05-17",
+    "start": "2027-05-14",
+    "end": "2027-05-17",
+    "country": "Deutschland",
+    "city": "Magdeburg",
+    "postcode": "39104",
+    "source": "https://fyndling.de/e/70ea56d6949de07d",
+    "website": "https://www.kulturszenemd.de/spectaculum/",
+    "websites": [
+      "https://www.kulturszenemd.de/spectaculum/"
+    ],
+    "lat": 52.1151882,
+    "lng": 11.630882
+  },
+  {
+    "id": "eu-source-8d9976b3fbe69c7a",
+    "name": "Feira Mariñeira de o Burgo",
+    "type": "Markt",
+    "date": "2027-05-14 bis 2027-05-17",
+    "start": "2027-05-14",
+    "end": "2027-05-17",
+    "country": "Spanien",
+    "city": "O Burgo",
+    "postcode": "15670",
+    "source": "https://fyndling.de/e/d95a50727d8fa2b6",
+    "website": "https://demercadosmedievales.info/mercadomedieval/feira-marineira-de-o-burgo-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/feira-marineira-de-o-burgo-2027/"
+    ],
+    "lat": 43.3161321,
+    "lng": -8.3687138
+  },
+  {
+    "id": "eu-source-718018a45af146a0",
+    "name": "Flachsmarkt",
+    "type": "Markt",
+    "date": "2027-05-15 bis 2027-05-17",
+    "start": "2027-05-15",
+    "end": "2027-05-17",
+    "country": "Deutschland",
+    "city": "Krefeld - Linn",
+    "postcode": "47809",
+    "source": "https://fyndling.de/e/3dec24d61b3bac47",
+    "website": "https://www.flachsmarkt.de/",
+    "websites": [
+      "https://www.flachsmarkt.de/"
+    ],
+    "lat": 51.3290637,
+    "lng": 6.6467371
+  },
+  {
+    "id": "eu-source-15f6fd9c88b3a297",
+    "name": "Festival médiéval de la pentecôte du Sacré-Cœur",
+    "type": "Markt",
+    "date": "2027-05-15 bis 2027-05-17",
+    "start": "2027-05-15",
+    "end": "2027-05-17",
+    "country": "Frankreich",
+    "city": "Orange",
+    "postcode": "84100",
+    "source": "https://fyndling.de/e/41c20e61b5e6c3e4",
+    "website": "https://www.facebook.com/events/s/festival-medieval-de-pentecote/2208105633259463/",
+    "websites": [
+      "https://www.facebook.com/events/s/festival-medieval-de-pentecote/2208105633259463/"
+    ],
+    "lat": 44.1380989,
+    "lng": 4.807511
+  },
+  {
+    "id": "eu-source-28c6ad6ec8788f9f",
+    "name": "L’Appel des clans",
+    "type": "Markt",
+    "date": "2027-05-15 bis 2027-05-17",
+    "start": "2027-05-15",
+    "end": "2027-05-17",
+    "country": "Frankreich",
+    "city": "Noyelles-sur-l'Escaut",
+    "postcode": "59159",
+    "source": "https://fyndling.de/e/d39723a012b17777",
+    "website": "https://www.facebook.com/profile.php?id=100063587679069",
+    "websites": [
+      "https://www.facebook.com/profile.php?id=100063587679069"
+    ],
+    "lat": 50.13935792017,
+    "lng": 3.1823614595616
+  },
+  {
+    "id": "eu-source-eef64a67f81f2f16",
+    "name": "9. Mittelalterlicher Markt zu Munkbrarup",
+    "type": "Markt",
+    "date": "2027-05-16 bis 2027-05-17",
+    "start": "2027-05-16",
+    "end": "2027-05-17",
+    "country": "Deutschland",
+    "city": "Munkbrarup",
+    "postcode": "24969",
+    "source": "https://fyndling.de/e/d086d297d92b4382",
+    "website": "https://vehi-mercatus.de/marktkalender/mittelaltermarkt-munkbrarup-2027/",
+    "websites": [
+      "https://vehi-mercatus.de/marktkalender/mittelaltermarkt-munkbrarup-2027/"
+    ],
+    "lat": 54.78,
+    "lng": 9.69
+  },
+  {
+    "id": "eu-source-5d13fb5aa15f0645",
+    "name": "Fête Viking d’Isigny-sur-Mer",
+    "type": "Markt",
+    "date": "2027-05-22 bis 2027-05-23",
+    "start": "2027-05-22",
+    "end": "2027-05-23",
+    "country": "Frankreich",
+    "city": "Isigny-sur-Mer",
+    "postcode": "14230",
+    "source": "https://fyndling.de/e/7c859b5604d43e4c",
+    "website": "http://garewal.fr.nf/",
+    "websites": [
+      "http://garewal.fr.nf/"
+    ],
+    "lat": 49.299437,
+    "lng": -1.0752563
+  },
+  {
+    "id": "eu-source-db29a3fee65eee9f",
+    "name": "Ritterfest Taggerhof",
+    "type": "Markt",
+    "date": "2027-05-22 bis 2027-05-23",
+    "start": "2027-05-22",
+    "end": "2027-05-23",
+    "country": "Österreich",
+    "city": "Hoenigtal",
+    "postcode": "8301",
+    "source": "https://fyndling.de/e/c191424c15de2bef",
+    "website": "https://vehi-mercatus.de/marktkalender/ritterfest-taggerhof-2027/",
+    "websites": [
+      "https://vehi-mercatus.de/marktkalender/ritterfest-taggerhof-2027/"
+    ],
+    "lat": 47.095,
+    "lng": 15.593
+  },
+  {
+    "id": "eu-source-00f0ec48371cdf95",
+    "name": "Mittelalterlich Gaudium",
+    "type": "Markt",
+    "date": "2027-05-27 bis 2027-05-30",
+    "start": "2027-05-27",
+    "end": "2027-05-30",
+    "country": "Deutschland",
+    "city": "Waltrop",
+    "postcode": "45731",
+    "source": "https://fyndling.de/e/3091d21f53998b8e",
+    "website": "https://www.mittelalterlich-gaudium.de/",
+    "websites": [
+      "https://www.mittelalterlich-gaudium.de/"
+    ],
+    "lat": 51.6248619,
+    "lng": 7.4074313
+  },
+  {
+    "id": "eu-source-ab53524e33801bee",
+    "name": "Mittelaltermarkt Burg Rabenstein (Frühjahr)",
+    "type": "Markt",
+    "date": "2027-05-27 bis 2027-05-30",
+    "start": "2027-05-27",
+    "end": "2027-05-30",
+    "country": "Deutschland",
+    "city": "Ahorntal",
+    "postcode": "95491",
+    "source": "https://fyndling.de/e/38355133b276a235",
+    "website": "https://vehi-mercatus.de/marktkalender/mittelaltermarkt-burg-rabenstein-ahorntal-2027/",
+    "websites": [
+      "https://vehi-mercatus.de/marktkalender/mittelaltermarkt-burg-rabenstein-ahorntal-2027/"
+    ],
+    "lat": 49.8897,
+    "lng": 11.5248
+  },
+  {
+    "id": "eu-source-18506a44d860f6c7",
+    "name": "Burgfest Immenstadt",
+    "type": "Markt",
+    "date": "2027-05-27 bis 2027-05-29",
+    "start": "2027-05-27",
+    "end": "2027-05-29",
+    "country": "Deutschland",
+    "city": "Immenstadt i.Allgäu",
+    "postcode": "87509",
+    "source": "https://fyndling.de/e/711006f477e8280c",
+    "website": "https://www.stadt-immenstadt.de/freizeit-kultur/burgfest",
+    "websites": [
+      "https://www.stadt-immenstadt.de/freizeit-kultur/burgfest"
+    ],
+    "lat": 47.5713421,
+    "lng": 10.1888003,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-05-29",
+          "open": "12:00",
+          "close": "24:00"
+        }
+      ],
+      "source": "https://www.stadt-immenstadt.de/freizeit-kultur/burgfest",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
   },
   {
     "id": "eu-source-f94ab254e3baf7b4",
@@ -866,22 +2628,148 @@
     "lng": 8.8916242
   },
   {
-    "id": "eu-source-d0897d29876c31b0",
-    "name": "Annamarkt und Stadtfest",
+    "id": "eu-source-d10268978273da0b",
+    "name": "Lid ar morrigan IX",
+    "type": "Markt",
+    "date": "2027-05-29 bis 2027-05-29",
+    "start": "2027-05-29",
+    "end": "2027-05-29",
+    "country": "Frankreich",
+    "city": "Vallet",
+    "postcode": "44330",
+    "source": "https://fyndling.de/e/5b9a737505bdf321",
+    "website": "https://www.helloasso.com/associations/morrigan-productions/evenements/festival-lid-ar-morrigan-ix",
+    "websites": [
+      "https://www.helloasso.com/associations/morrigan-productions/evenements/festival-lid-ar-morrigan-ix"
+    ],
+    "lat": 47.1666532,
+    "lng": -1.2656164
+  },
+  {
+    "id": "eu-source-50167b4dd112849a",
+    "name": "Familienfest am Taggerhof",
+    "type": "Markt",
+    "date": "2027-05-29 bis 2027-05-30",
+    "start": "2027-05-29",
+    "end": "2027-05-30",
+    "country": "Österreich",
+    "city": "Hoenigtal",
+    "postcode": "8301",
+    "source": "https://fyndling.de/e/da09eff7eed59139",
+    "website": "https://vehi-mercatus.de/marktkalender/familienfest-taggerhof-2027/",
+    "websites": [
+      "https://vehi-mercatus.de/marktkalender/familienfest-taggerhof-2027/"
+    ],
+    "lat": 47.095,
+    "lng": 15.593
+  },
+  {
+    "id": "eu-source-5867d7c1bc796901",
+    "name": "Médiévale du Mesnil-Theribus",
+    "type": "Markt",
+    "date": "2027-05-30 bis 2027-05-30",
+    "start": "2027-05-30",
+    "end": "2027-05-30",
+    "country": "Frankreich",
+    "city": "Le Mesnil-Theribus",
+    "postcode": "60240",
+    "source": "https://fyndling.de/e/e40064add2e3ed96",
+    "website": "https://www.facebook.com/profile.php?id=100076195910898",
+    "websites": [
+      "https://www.facebook.com/profile.php?id=100076195910898"
+    ],
+    "lat": 49.3012749,
+    "lng": 1.987546
+  },
+  {
+    "id": "eu-source-e70e22e72214c935",
+    "name": "Fête Médiévale des Traceurs de Temps",
+    "type": "Markt",
+    "date": "2027-06-05 bis 2027-06-06",
+    "start": "2027-06-05",
+    "end": "2027-06-06",
+    "country": "Frankreich",
+    "city": "Saint Pouange",
+    "postcode": "10120",
+    "source": "https://fyndling.de/e/1d1c5f3789e7526b",
+    "website": "https://www.facebook.com/guildetraceurstemps",
+    "websites": [
+      "https://www.facebook.com/guildetraceurstemps"
+    ],
+    "lat": 48.221263,
+    "lng": 4.039121
+  },
+  {
+    "id": "eu-source-4cd76a90442f5f15",
+    "name": "Foire des Sorcières de Mâlain",
+    "type": "Markt",
+    "date": "2027-06-05 bis 2027-06-06",
+    "start": "2027-06-05",
+    "end": "2027-06-06",
+    "country": "Frankreich",
+    "city": "Mâlain",
+    "postcode": "21410",
+    "source": "https://fyndling.de/e/5b048887451867e5",
+    "website": "https://sorcieres-de-malain.com/",
+    "websites": [
+      "https://sorcieres-de-malain.com/"
+    ],
+    "lat": 47.319533,
+    "lng": 4.796299
+  },
+  {
+    "id": "eu-source-517d776d58e2569c",
+    "name": "Les Médiévales d’Usson",
+    "type": "Markt",
+    "date": "2027-06-05 bis 2027-06-06",
+    "start": "2027-06-05",
+    "end": "2027-06-06",
+    "country": "Frankreich",
+    "city": "Usson",
+    "postcode": "63490",
+    "source": "https://fyndling.de/e/75a2bcabe4d3d29a",
+    "website": "https://www.facebook.com/MedievalesUsson",
+    "websites": [
+      "https://www.facebook.com/MedievalesUsson"
+    ],
+    "lat": 45.527593,
+    "lng": 3.337422
+  },
+  {
+    "id": "eu-source-963232de47fc6d88",
+    "name": "Empfinger Ritterspiele",
     "type": "Markt",
     "date": "2027-06-11 bis 2027-06-13",
     "start": "2027-06-11",
     "end": "2027-06-13",
     "country": "Deutschland",
-    "city": "Düren",
-    "postcode": "52349",
-    "source": "https://fyndling.de/e/02a6237e97fece17",
-    "website": "https://www.suendenfrei.tv/terminuebersicht",
+    "city": "Empfingen",
+    "postcode": "72186",
+    "source": "https://fyndling.de/e/049b5c82a771e185",
+    "website": "https://www.fabula-corvinus.de/bewerbungen-2027/reiter-reiterei/",
     "websites": [
-      "https://www.suendenfrei.tv/terminuebersicht"
+      "https://www.fabula-corvinus.de/bewerbungen-2027/reiter-reiterei/"
     ],
-    "lat": 50.8006843,
-    "lng": 6.4710158
+    "lat": 48.397172,
+    "lng": 8.7234128
+  },
+  {
+    "id": "eu-source-5d0a110a2b96fd82",
+    "name": "Feuertanz-Festival mit Markt",
+    "type": "Markt",
+    "date": "2027-06-11 bis 2027-06-12",
+    "start": "2027-06-11",
+    "end": "2027-06-12",
+    "country": "Deutschland",
+    "city": "Abenberg",
+    "postcode": "91183",
+    "source": "https://fyndling.de/e/a51650dedb3b8532",
+    "website": "https://www.feuertanz-festival.com/",
+    "websites": [
+      "https://www.feuertanz-festival.com/"
+    ],
+    "lat": 49.233583,
+    "lng": 10.9458911
   },
   {
     "id": "eu-source-6e02578432fdd9cd",
@@ -902,22 +2790,1072 @@
     "lng": 8.6802923
   },
   {
-    "id": "eu-source-409c2a50ad1212d8",
-    "name": "Mittelalterfestival",
+    "id": "eu-source-993669fff83109fd",
+    "name": "Mittelaltermarkt zum Rathausfest",
     "type": "Markt",
-    "date": "2027-09-17 bis 2027-09-19",
-    "start": "2027-09-17",
-    "end": "2027-09-19",
-    "country": "Schweiz",
-    "city": "Biel",
-    "postcode": "2500",
-    "source": "https://fyndling.de/e/2d811daec447e07b",
-    "website": "http://www.caligatus-feleus.ch/",
+    "date": "2027-06-18 bis 2027-06-20",
+    "start": "2027-06-18",
+    "end": "2027-06-20",
+    "country": "Deutschland",
+    "city": "Wernigerode",
+    "postcode": "38855",
+    "source": "https://fyndling.de/e/1caacd712b69c799",
+    "website": "https://www.wernigerode-tourismus.de/veranstaltungen-in-wernigerode-und-schierke/rathausfest-wernigerode",
     "websites": [
-      "http://www.caligatus-feleus.ch/"
+      "https://www.wernigerode-tourismus.de/veranstaltungen-in-wernigerode-und-schierke/rathausfest-wernigerode"
     ],
-    "lat": 47.1381723,
-    "lng": 7.2554076
+    "lat": 51.8607982,
+    "lng": 10.8199472
+  },
+  {
+    "id": "eu-source-2d12406b31fe20d7",
+    "name": "Schottisches Festival",
+    "type": "Markt",
+    "date": "2027-06-19 bis 2027-06-20",
+    "start": "2027-06-19",
+    "end": "2027-06-20",
+    "country": "Deutschland",
+    "city": "Goch",
+    "postcode": "47574",
+    "source": "https://fyndling.de/e/29f2e45c1e9ef075",
+    "website": "https://scotfest.de",
+    "websites": [
+      "https://scotfest.de"
+    ],
+    "lat": 51.6954346,
+    "lng": 6.1236866
+  },
+  {
+    "id": "eu-source-547e7ca968b4d96e",
+    "name": "Fête médiévale de Sézanne",
+    "type": "Markt",
+    "date": "2027-06-19 bis 2027-06-20",
+    "start": "2027-06-19",
+    "end": "2027-06-20",
+    "country": "Frankreich",
+    "city": "Sézanne",
+    "postcode": "51120",
+    "source": "https://fyndling.de/e/8cc1294fb5fd9dbd",
+    "website": "https://www.facebook.com/profile.php?id=61573760130407",
+    "websites": [
+      "https://www.facebook.com/profile.php?id=61573760130407"
+    ],
+    "lat": 48.7245806,
+    "lng": 3.723275
+  },
+  {
+    "id": "eu-source-346239b0bc8a0283",
+    "name": "Siegharcz 1431",
+    "type": "Markt",
+    "date": "2027-06-19 bis 2027-06-20",
+    "start": "2027-06-19",
+    "end": "2027-06-20",
+    "country": "Österreich",
+    "city": "Groß - Siegharts",
+    "postcode": "3812",
+    "source": "https://fyndling.de/e/9429fdb2ed80067d",
+    "website": "https://www.siegharcz1431.at/",
+    "websites": [
+      "https://www.siegharcz1431.at/"
+    ],
+    "lat": 48.7950365,
+    "lng": 15.4068488
+  },
+  {
+    "id": "eu-source-263983eee4804f61",
+    "name": "Agesthorp Turniertage",
+    "type": "Markt",
+    "date": "2027-06-25 bis 2027-06-27",
+    "start": "2027-06-25",
+    "end": "2027-06-27",
+    "country": "Deutschland",
+    "city": "Eystrup",
+    "postcode": "27324",
+    "source": "https://fyndling.de/e/529d5f7efa971bad",
+    "website": "https://agesthorp.de/veranstaltung.html",
+    "websites": [
+      "https://agesthorp.de/veranstaltung.html"
+    ],
+    "lat": 52.7821657,
+    "lng": 9.2389586
+  },
+  {
+    "id": "eu-source-1edd48cf28498e89",
+    "name": "Staufer-Spektakel",
+    "type": "Markt",
+    "date": "2027-06-25 bis 2027-06-27",
+    "start": "2027-06-25",
+    "end": "2027-06-27",
+    "country": "Deutschland",
+    "city": "Waiblingen",
+    "postcode": "71332",
+    "source": "https://fyndling.de/e/f394619d9c678933",
+    "website": "https://www.staufer-spektakel.de/de",
+    "websites": [
+      "https://www.staufer-spektakel.de/de"
+    ],
+    "lat": 48.830384,
+    "lng": 9.3035159
+  },
+  {
+    "id": "eu-source-66b0cec725df411f",
+    "name": "Night of Kilts",
+    "type": "Markt",
+    "date": "2027-06-26 bis 2027-06-26",
+    "start": "2027-06-26",
+    "end": "2027-06-26",
+    "country": "Deutschland",
+    "city": "Nordhorn",
+    "postcode": "48531",
+    "source": "https://fyndling.de/e/54f4900c7d62936e",
+    "website": "https://grafschafter-highlandgames.de/night-of-kilts",
+    "websites": [
+      "https://grafschafter-highlandgames.de/night-of-kilts"
+    ],
+    "lat": 52.4397296,
+    "lng": 7.129347
+  },
+  {
+    "id": "eu-source-ea87ce8ca4abeaf5",
+    "name": "Féerie fantastique",
+    "type": "Markt",
+    "date": "2027-06-26 bis 2027-06-27",
+    "start": "2027-06-26",
+    "end": "2027-06-27",
+    "country": "Frankreich",
+    "city": "Fumay",
+    "postcode": "08170",
+    "source": "https://fyndling.de/e/5a217c306b55faf6",
+    "website": "https://www.ville-fumay.net/evenements/les-feeries-fantastiques",
+    "websites": [
+      "https://www.ville-fumay.net/evenements/les-feeries-fantastiques"
+    ],
+    "lat": 49.994464,
+    "lng": 4.705971
+  },
+  {
+    "id": "eu-source-40af86a31485336c",
+    "name": "Médiévales de Moret-sur-Loing",
+    "type": "Markt",
+    "date": "2027-07-02 bis 2027-07-04",
+    "start": "2027-07-02",
+    "end": "2027-07-04",
+    "country": "Frankreich",
+    "city": "Moret-sur-Loing",
+    "postcode": "77250",
+    "source": "https://fyndling.de/e/a0130eb9d500c32b",
+    "website": "https://moretloingetorvanne.fr/",
+    "websites": [
+      "https://moretloingetorvanne.fr/"
+    ],
+    "lat": 48.370966162702,
+    "lng": 2.8188712288355
+  },
+  {
+    "id": "eu-source-93184d399cebfbbb",
+    "name": "Les Médiévales de Bayeux",
+    "type": "Markt",
+    "date": "2027-07-03 bis 2027-07-04",
+    "start": "2027-07-03",
+    "end": "2027-07-04",
+    "country": "Frankreich",
+    "city": "Bayeux",
+    "postcode": "14400",
+    "source": "https://fyndling.de/e/475c76e13df7b0d5",
+    "website": "https://lesmedievales.bayeux.fr/",
+    "websites": [
+      "https://lesmedievales.bayeux.fr/"
+    ],
+    "lat": 49.2779242,
+    "lng": -0.6940224
+  },
+  {
+    "id": "eu-source-0658af1b4fcb8282",
+    "name": "Vegan Fantasy Fair",
+    "type": "Markt",
+    "date": "2027-07-03 bis 2027-07-04",
+    "start": "2027-07-03",
+    "end": "2027-07-04",
+    "country": "Deutschland",
+    "city": "Völklingen",
+    "postcode": "66333",
+    "source": "https://fyndling.de/e/532b8e466e287f8e",
+    "website": "https://www.veganfantasyfair.de/",
+    "websites": [
+      "https://www.veganfantasyfair.de/"
+    ],
+    "lat": 49.2203944,
+    "lng": 6.8025676
+  },
+  {
+    "id": "eu-source-ecaf7974d7c13913",
+    "name": "Ar’ Vran Fest",
+    "type": "Markt",
+    "date": "2027-07-03 bis 2027-07-04",
+    "start": "2027-07-03",
+    "end": "2027-07-04",
+    "country": "Frankreich",
+    "city": "Janzé",
+    "postcode": "35150",
+    "source": "https://fyndling.de/e/8aefe8d98ceaf51e",
+    "website": "https://arvranfest.fr/",
+    "websites": [
+      "https://arvranfest.fr/"
+    ],
+    "lat": 47.959272,
+    "lng": -1.498302
+  },
+  {
+    "id": "eu-source-ae84c7dd96b152a9",
+    "name": "Marché Médiéval de Tournai",
+    "type": "Markt",
+    "date": "2027-07-03 bis 2027-07-04",
+    "start": "2027-07-03",
+    "end": "2027-07-04",
+    "country": "Belgien",
+    "city": "Tournai",
+    "postcode": "7500",
+    "source": "https://fyndling.de/e/9c2aca6bef5a920c",
+    "website": "https://www.facebook.com/animassocies",
+    "websites": [
+      "https://www.facebook.com/animassocies"
+    ],
+    "lat": 50.606629110837,
+    "lng": 3.3898103282828
+  },
+  {
+    "id": "eu-source-65e2abcf0ec653b3",
+    "name": "Manifestation Médiévale d’Estrées-les-Crécy",
+    "type": "Markt",
+    "date": "2027-07-03 bis 2027-07-04",
+    "start": "2027-07-03",
+    "end": "2027-07-04",
+    "country": "Frankreich",
+    "city": "Estrées-les-Crécy",
+    "postcode": "80290",
+    "source": "https://fyndling.de/e/de9fb9b10111cce6",
+    "website": "https://www.facebook.com/profile.php?id=61553474975604",
+    "websites": [
+      "https://www.facebook.com/profile.php?id=61553474975604"
+    ],
+    "lat": 50.254225,
+    "lng": 1.928357
+  },
+  {
+    "id": "eu-source-ae960ba8472dca79",
+    "name": "Tänzelfest",
+    "type": "Markt",
+    "date": "2027-07-08 bis 2027-07-19",
+    "start": "2027-07-08",
+    "end": "2027-07-19",
+    "country": "Deutschland",
+    "city": "Kaufbeuren",
+    "postcode": "87600",
+    "source": "https://fyndling.de/e/07a44cd0787a3754",
+    "website": "https://www.taenzelfest.de/",
+    "websites": [
+      "https://www.taenzelfest.de/"
+    ],
+    "lat": 47.8818543,
+    "lng": 10.6036513
+  },
+  {
+    "id": "eu-source-0ab40b01bf35047d",
+    "name": "Horto Historico",
+    "type": "Markt",
+    "date": "2027-07-09 bis 2027-07-11",
+    "start": "2027-07-09",
+    "end": "2027-07-11",
+    "country": "Deutschland",
+    "city": "Teublitz",
+    "postcode": "93158",
+    "source": "https://fyndling.de/e/a6a5670b2b03ef62",
+    "website": "http://www.horto-historico.de/",
+    "websites": [
+      "http://www.horto-historico.de/"
+    ],
+    "lat": 49.233886,
+    "lng": 12.0990738
+  },
+  {
+    "id": "eu-source-e5df3d799bb98164",
+    "name": "Mittelaltermarkt Norgaardholz",
+    "type": "Markt",
+    "date": "2027-07-10 bis 2027-07-11",
+    "start": "2027-07-10",
+    "end": "2027-07-11",
+    "country": "Deutschland",
+    "city": "Norgaardholz",
+    "postcode": "24972",
+    "source": "https://fyndling.de/e/49889e7b5fd1f551",
+    "website": "https://ma.die-pilger1278.de/",
+    "websites": [
+      "https://ma.die-pilger1278.de/"
+    ],
+    "lat": 54.7816518,
+    "lng": 9.8000463
+  },
+  {
+    "id": "eu-source-5be6db38e6d6cd1d",
+    "name": "Médiévales d’Esterre en Pays Toy",
+    "type": "Markt",
+    "date": "2027-07-10 bis 2027-07-11",
+    "start": "2027-07-10",
+    "end": "2027-07-11",
+    "country": "Frankreich",
+    "city": "Esterre",
+    "postcode": "65120",
+    "source": "https://fyndling.de/e/7395df3c3235626f",
+    "website": "https://www.facebook.com/profile.php?id=100063074267030",
+    "websites": [
+      "https://www.facebook.com/profile.php?id=100063074267030"
+    ],
+    "lat": 42.875145,
+    "lng": 0.006315
+  },
+  {
+    "id": "eu-source-a9fc8992a74fb637",
+    "name": "Mittelalter zum Schwörtag",
+    "type": "Markt",
+    "date": "2027-07-16 bis 2027-07-18",
+    "start": "2027-07-16",
+    "end": "2027-07-18",
+    "country": "Deutschland",
+    "city": "Reutlingen",
+    "postcode": "72764",
+    "source": "https://fyndling.de/e/849ac66115523ac3",
+    "website": "https://www.fabula-corvinus.de/bewerbungen-2027/reiter-reiterei/",
+    "websites": [
+      "https://www.fabula-corvinus.de/bewerbungen-2027/reiter-reiterei/"
+    ],
+    "lat": 48.4867576,
+    "lng": 9.2220837
+  },
+  {
+    "id": "eu-source-d3859106fba7f740",
+    "name": "Burgspektakel Oberhausen",
+    "type": "Markt",
+    "date": "2027-07-16 bis 2027-07-18",
+    "start": "2027-07-16",
+    "end": "2027-07-18",
+    "country": "Deutschland",
+    "city": "Oberhausen",
+    "postcode": "46117",
+    "source": "https://fyndling.de/e/84ac0919cc3c6305",
+    "website": "https://www.festa-medievale.de/burgspektakel-oberhausen/",
+    "websites": [
+      "https://www.festa-medievale.de/burgspektakel-oberhausen/"
+    ],
+    "lat": 51.500566,
+    "lng": 6.8928861,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-07-16",
+          "open": "16:00",
+          "close": "22:00"
+        },
+        {
+          "date": "2027-07-17",
+          "open": "11:00",
+          "close": "22:00"
+        },
+        {
+          "date": "2027-07-18",
+          "open": "11:00",
+          "close": "19:00"
+        }
+      ],
+      "source": "https://www.festa-medievale.de/burgspektakel-oberhausen/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-27c21ee49d80ddd3",
+    "name": "Fête médiévale au château de Sigournais",
+    "type": "Markt",
+    "date": "2027-07-16 bis 2027-07-18",
+    "start": "2027-07-16",
+    "end": "2027-07-18",
+    "country": "Frankreich",
+    "city": "Sigournais",
+    "postcode": "85110",
+    "source": "https://fyndling.de/e/aee2fdd700835e3f",
+    "website": "http://chateau-sigournais.fr",
+    "websites": [
+      "http://chateau-sigournais.fr"
+    ],
+    "lat": 46.707421106065,
+    "lng": -0.98535054541148
+  },
+  {
+    "id": "eu-source-72e176b77f470bdc",
+    "name": "Les Médiévales de Cuisel",
+    "type": "Markt",
+    "date": "2027-07-17 bis 2027-07-18",
+    "start": "2027-07-17",
+    "end": "2027-07-18",
+    "country": "Frankreich",
+    "city": "Cuiseaux",
+    "postcode": "71480",
+    "source": "https://fyndling.de/e/0c62b55a7561c5b3",
+    "website": "https://www.facebook.com/lesmedievalesdecuisel",
+    "websites": [
+      "https://www.facebook.com/lesmedievalesdecuisel"
+    ],
+    "lat": 46.49413357805,
+    "lng": 5.3889074127914
+  },
+  {
+    "id": "eu-source-7f2f3a22c2ea3af8",
+    "name": "Fête du millénaire de Grimoult « au temps de Guillaume »",
+    "type": "Markt",
+    "date": "2027-07-17 bis 2027-07-18",
+    "start": "2027-07-17",
+    "end": "2027-07-18",
+    "country": "Frankreich",
+    "city": "Le Plessis-Grimoult",
+    "postcode": "14770",
+    "source": "https://fyndling.de/e/e17e7e233c5ec92f",
+    "website": "https://www.helloasso.com/associations/lire-et-loisirs-au-plessis/collectes/fete-du-millenaire-de-grimoult-au-temps-de-guillaume",
+    "websites": [
+      "https://www.helloasso.com/associations/lire-et-loisirs-au-plessis/collectes/fete-du-millenaire-de-grimoult-au-temps-de-guillaume"
+    ],
+    "lat": 48.961310916196,
+    "lng": -0.6092773226761
+  },
+  {
+    "id": "eu-source-76218599ff89cd00",
+    "name": "Le Village médiéval de Tourouvre",
+    "type": "Markt",
+    "date": "2027-07-24 bis 2027-07-25",
+    "start": "2027-07-24",
+    "end": "2027-07-25",
+    "country": "Frankreich",
+    "city": "Tourouvre",
+    "postcode": "61190",
+    "source": "https://fyndling.de/e/8a9749a0f4902f9c",
+    "website": "https://www.lafermedapolline.com/evenements/",
+    "websites": [
+      "https://www.lafermedapolline.com/evenements/"
+    ],
+    "lat": 48.5818403,
+    "lng": 0.6464848
+  },
+  {
+    "id": "eu-source-a3154805df7ed7e4",
+    "name": "Raceburg Wylag",
+    "type": "Markt",
+    "date": "2027-07-24 bis 2027-08-01",
+    "start": "2027-07-24",
+    "end": "2027-08-01",
+    "country": "Deutschland",
+    "city": "Ratzeburg",
+    "postcode": "23909",
+    "source": "https://fyndling.de/e/f8d17902e4119e5e",
+    "website": "https://wylag.de/",
+    "websites": [
+      "https://wylag.de/"
+    ],
+    "lat": 53.7067922,
+    "lng": 10.7733044
+  },
+  {
+    "id": "eu-source-68b6a3fb35e52a47",
+    "name": "Graf-Engelbert-Fest",
+    "type": "Markt",
+    "date": "2027-07-25 bis 2027-07-25",
+    "start": "2027-07-25",
+    "end": "2027-07-25",
+    "country": "Deutschland",
+    "city": "Lüdenscheid",
+    "postcode": "58511",
+    "source": "https://fyndling.de/e/0e470dc37bb1f10e",
+    "website": "https://www.altstadt-luedenscheid.info/",
+    "websites": [
+      "https://www.altstadt-luedenscheid.info/"
+    ],
+    "lat": 51.2172958,
+    "lng": 7.6494408,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-07-25",
+          "open": "11:30",
+          "close": "18:00"
+        }
+      ],
+      "source": "https://www.altstadt-luedenscheid.info/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-73cbeb94e59d4714",
+    "name": "Wikingerfest am Meer",
+    "type": "Markt",
+    "date": "2027-07-29 bis 2027-08-01",
+    "start": "2027-07-29",
+    "end": "2027-08-01",
+    "country": "Deutschland",
+    "city": "Norden-Norddeich",
+    "postcode": "26506",
+    "source": "https://fyndling.de/e/56f2455ad34e3526",
+    "website": "https://www.norddeich.de/gastgeber/veranstaltungen/wikingerfest",
+    "websites": [
+      "https://www.norddeich.de/gastgeber/veranstaltungen/wikingerfest"
+    ],
+    "lat": 53.6163238,
+    "lng": 7.1606696
+  },
+  {
+    "id": "eu-source-c16f8a7e62c97d1e",
+    "name": "Mittelaltermarkt Burg Rabenstein (Sommer)",
+    "type": "Markt",
+    "date": "2027-07-30 bis 2027-08-01",
+    "start": "2027-07-30",
+    "end": "2027-08-01",
+    "country": "Deutschland",
+    "city": "Ahorntal",
+    "postcode": "95491",
+    "source": "https://fyndling.de/e/0d6864cea2d699b8",
+    "website": "https://vehi-mercatus.de/marktkalender/burg-rabenstein-sommer-2027/",
+    "websites": [
+      "https://vehi-mercatus.de/marktkalender/burg-rabenstein-sommer-2027/"
+    ],
+    "lat": 49.893,
+    "lng": 11.538,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-07-30",
+          "open": "12:00",
+          "close": "22:00"
+        },
+        {
+          "date": "2027-07-31",
+          "open": "10:00",
+          "close": "22:00"
+        },
+        {
+          "date": "2027-08-01",
+          "open": "10:00",
+          "close": "19:00"
+        }
+      ],
+      "source": "https://vehi-mercatus.de/marktkalender/burg-rabenstein-sommer-2027/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-4e31f9b8b614fdac",
+    "name": "Piratenspektakel Eckernförder Bucht",
+    "type": "Markt",
+    "date": "2027-07-30 bis 2027-08-01",
+    "start": "2027-07-30",
+    "end": "2027-08-01",
+    "country": "Deutschland",
+    "city": "Eckernförde",
+    "postcode": "24340",
+    "source": "https://fyndling.de/e/542ba1a9f2e5f549",
+    "website": "https://www.ostseebad-eckernfoerde.de/piratenspektakel",
+    "websites": [
+      "https://www.ostseebad-eckernfoerde.de/piratenspektakel"
+    ],
+    "lat": 54.4609408,
+    "lng": 9.8274927,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-07-31",
+          "open": "14:00",
+          "close": "17:00"
+        }
+      ],
+      "source": "https://www.ostseebad-eckernfoerde.de/piratenspektakel",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-cbe0658edb6e5db9",
+    "name": "Ritterspiele Burg Sommeregg",
+    "type": "Markt",
+    "date": "2027-07-30 bis 2027-08-22",
+    "start": "2027-07-30",
+    "end": "2027-08-22",
+    "country": "Österreich",
+    "city": "Seeboden am Millstätter See",
+    "postcode": "9871",
+    "source": "https://fyndling.de/e/bcd582f2f31436c3",
+    "website": "https://www.sommeregg.at/ritterspiele/",
+    "websites": [
+      "https://www.sommeregg.at/ritterspiele/"
+    ],
+    "lat": 46.8253512,
+    "lng": 13.5206278
+  },
+  {
+    "id": "eu-source-af79f61491d22e1d",
+    "name": "Burgfest zu Hilpoltstein",
+    "type": "Markt",
+    "date": "2027-07-30 bis 2027-08-03",
+    "start": "2027-07-30",
+    "end": "2027-08-03",
+    "country": "Deutschland",
+    "city": "Hilpoltstein",
+    "postcode": "91161",
+    "source": "https://fyndling.de/e/bfea37b96173ec67",
+    "website": "https://tourismus.hilpoltstein.de/veranstaltungen/feste-/-top-events/burgfest-hilpoltstein",
+    "websites": [
+      "https://tourismus.hilpoltstein.de/veranstaltungen/feste-/-top-events/burgfest-hilpoltstein"
+    ],
+    "lat": 49.1722232,
+    "lng": 11.2342697
+  },
+  {
+    "id": "eu-source-36f4f2a2da0c988d",
+    "name": "Charolles Médiévales",
+    "type": "Markt",
+    "date": "2027-07-31 bis 2027-08-01",
+    "start": "2027-07-31",
+    "end": "2027-08-01",
+    "country": "Frankreich",
+    "city": "Charolles",
+    "postcode": "71120",
+    "source": "https://fyndling.de/e/b9dbf542875cd1c7",
+    "website": "https://charolles-medievales.sumupstore.com/",
+    "websites": [
+      "https://charolles-medievales.sumupstore.com/"
+    ],
+    "lat": 46.4340015,
+    "lng": 4.2748184
+  },
+  {
+    "id": "eu-source-1abd898f1f925fe2",
+    "name": "Les Médiévales à GOURDON en Quercy",
+    "type": "Markt",
+    "date": "2027-08-01 bis 2027-08-02",
+    "start": "2027-08-01",
+    "end": "2027-08-02",
+    "country": "Frankreich",
+    "city": "Goudron",
+    "postcode": "46300",
+    "source": "https://fyndling.de/e/032a132005379a7b",
+    "website": "https://medievalesdegourdon.jimdofree.com/",
+    "websites": [
+      "https://medievalesdegourdon.jimdofree.com/"
+    ],
+    "lat": 44.738377416667,
+    "lng": 1.3712515555556
+  },
+  {
+    "id": "eu-source-e5f26346d0236caf",
+    "name": "Historisches Säumerfest",
+    "type": "Markt",
+    "date": "2027-08-06 bis 2027-08-08",
+    "start": "2027-08-06",
+    "end": "2027-08-08",
+    "country": "Deutschland",
+    "city": "Grafenau",
+    "postcode": "94481",
+    "source": "https://fyndling.de/e/9edf96839c3c8c10",
+    "website": "https://www.grafenau.com/veranstaltungen/saeumerfest.html",
+    "websites": [
+      "https://www.grafenau.com/veranstaltungen/saeumerfest.html"
+    ],
+    "lat": 48.8466217,
+    "lng": 13.4004951,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-08-06",
+          "open": "19:00",
+          "close": "23:00"
+        },
+        {
+          "date": "2027-08-07",
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "source": "https://www.grafenau.com/veranstaltungen/saeumerfest.html",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-4acea10c9fd3fdae",
+    "name": "KrähenFee Fantasy-Convention",
+    "type": "Markt",
+    "date": "2027-08-07 bis 2027-08-08",
+    "start": "2027-08-07",
+    "end": "2027-08-08",
+    "country": "Deutschland",
+    "city": "Krefeld",
+    "postcode": "47809",
+    "source": "https://fyndling.de/e/5f6521790a75152d",
+    "website": "https://kraehenfee.com/",
+    "websites": [
+      "https://kraehenfee.com/"
+    ],
+    "lat": 51.3290448,
+    "lng": 6.6120817,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-08-08",
+          "open": "10:00",
+          "close": "17:00"
+        }
+      ],
+      "source": "https://kraehenfee.com/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-a855516138de51b7",
+    "name": "Burgfest Reichsburg",
+    "type": "Markt",
+    "date": "2027-08-07 bis 2027-08-08",
+    "start": "2027-08-07",
+    "end": "2027-08-08",
+    "country": "Deutschland",
+    "city": "Cochem / Mosel",
+    "postcode": "56812",
+    "source": "https://fyndling.de/e/643ba66f22df8270",
+    "website": "https://reichsburg-cochem.de/burgfest/",
+    "websites": [
+      "https://reichsburg-cochem.de/burgfest/"
+    ],
+    "lat": 50.1530731,
+    "lng": 7.1667697
+  },
+  {
+    "id": "eu-source-63364ae0a6c6c9ea",
+    "name": "17. Oberurseler Feyerey",
+    "type": "Markt",
+    "date": "2027-08-07 bis 2027-08-08",
+    "start": "2027-08-07",
+    "end": "2027-08-08",
+    "country": "Deutschland",
+    "city": "Oberursel",
+    "postcode": "61440",
+    "source": "https://fyndling.de/e/9c591bd91275067b",
+    "website": "https://www.oberurseler-feyerey.de/",
+    "websites": [
+      "https://www.oberurseler-feyerey.de/"
+    ],
+    "lat": 50.2062659,
+    "lng": 8.5701522
+  },
+  {
+    "id": "eu-source-1a93d352f0ba8292",
+    "name": "Klosterfest zu Bad Herrenalb",
+    "type": "Markt",
+    "date": "2027-08-07 bis 2027-08-08",
+    "start": "2027-08-07",
+    "end": "2027-08-08",
+    "country": "Deutschland",
+    "city": "Bad Herrenalb",
+    "postcode": "76332",
+    "source": "https://fyndling.de/e/9fe075ed32a92a79",
+    "website": "https://www.fabula-corvinus.de/bewerbungen-2027/reiter-reiterei/",
+    "websites": [
+      "https://www.fabula-corvinus.de/bewerbungen-2027/reiter-reiterei/"
+    ],
+    "lat": 48.7897216,
+    "lng": 8.4399472
+  },
+  {
+    "id": "eu-source-b4d847d7333e9363",
+    "name": "Fête médiévale et fantastique de Saint-Ciers-Sur-Gironde",
+    "type": "Markt",
+    "date": "2027-08-07 bis 2027-08-08",
+    "start": "2027-08-07",
+    "end": "2027-08-08",
+    "country": "Frankreich",
+    "city": "Saint-Ciers-sur-Gironde",
+    "postcode": "33820",
+    "source": "https://fyndling.de/e/dc559c8751fa38cf",
+    "website": "https://www.cdfsaintciers.fr/fete-medievale-et-fantastique",
+    "websites": [
+      "https://www.cdfsaintciers.fr/fete-medievale-et-fantastique"
+    ],
+    "lat": 45.294969034658,
+    "lng": -0.61526901025435
+  },
+  {
+    "id": "eu-source-8d70af09e4cda8d6",
+    "name": "Les MédiéValence",
+    "type": "Markt",
+    "date": "2027-08-13 bis 2027-08-15",
+    "start": "2027-08-13",
+    "end": "2027-08-15",
+    "country": "Frankreich",
+    "city": "Valence-sur-Baïse",
+    "postcode": "32310",
+    "source": "https://fyndling.de/e/0e4c82989411bd77",
+    "website": "https://www.facebook.com/profile.php?id=61573889549471",
+    "websites": [
+      "https://www.facebook.com/profile.php?id=61573889549471"
+    ],
+    "lat": 43.882743,
+    "lng": 0.38123
+  },
+  {
+    "id": "eu-source-d5399b27813c67c9",
+    "name": "Les Médiévales de Brignoles",
+    "type": "Markt",
+    "date": "2027-08-14 bis 2027-08-15",
+    "start": "2027-08-14",
+    "end": "2027-08-15",
+    "country": "Frankreich",
+    "city": "Brignoles",
+    "postcode": "83170",
+    "source": "https://fyndling.de/e/4dbd274ed71dabd7",
+    "website": "https://www.facebook.com/LesMedievales2Brignoles",
+    "websites": [
+      "https://www.facebook.com/LesMedievales2Brignoles"
+    ],
+    "lat": 43.405421638889,
+    "lng": 6.0615348888889
+  },
+  {
+    "id": "eu-source-f7f06c066cf0c6a3",
+    "name": "Schlacht bei Wallsbüll",
+    "type": "Markt",
+    "date": "2027-08-14 bis 2027-08-15",
+    "start": "2027-08-14",
+    "end": "2027-08-15",
+    "country": "Deutschland",
+    "city": "Wallsbüll",
+    "postcode": "24980",
+    "source": "https://fyndling.de/e/57d0a41162e5dc50",
+    "website": "https://valsgaard.de",
+    "websites": [
+      "https://valsgaard.de"
+    ],
+    "lat": 54.7754859,
+    "lng": 9.2386689,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-08-14",
+          "open": "11:00",
+          "close": "19:00"
+        },
+        {
+          "date": "2027-08-15",
+          "open": "10:00",
+          "close": "17:00"
+        }
+      ],
+      "source": "https://valsgaard.de",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-b57f13f275c64507",
+    "name": "37. Altburgfestival",
+    "type": "Markt",
+    "date": "2027-08-20 bis 2027-08-22",
+    "start": "2027-08-20",
+    "end": "2027-08-22",
+    "country": "Deutschland",
+    "city": "Bundenbach",
+    "postcode": "55626",
+    "source": "https://fyndling.de/e/59a011731eebab46",
+    "website": "https://altburgfestival.de/",
+    "websites": [
+      "https://altburgfestival.de/"
+    ],
+    "lat": 49.8447373,
+    "lng": 7.3765919
+  },
+  {
+    "id": "eu-source-242aca1558d8b61e",
+    "name": "14. Dobler Spectaculum",
+    "type": "Markt",
+    "date": "2027-08-20 bis 2027-08-22",
+    "start": "2027-08-20",
+    "end": "2027-08-22",
+    "country": "Deutschland",
+    "city": "Dobel",
+    "postcode": "75335",
+    "source": "https://fyndling.de/e/ec803b77e60d5752",
+    "website": "https://www.dobel.de/freizeit-tourismus/veranstaltungskalender/74/13-dobler-spectaculum",
+    "websites": [
+      "https://www.dobel.de/freizeit-tourismus/veranstaltungskalender/74/13-dobler-spectaculum"
+    ],
+    "lat": 48.7853298,
+    "lng": 8.4979172
+  },
+  {
+    "id": "eu-source-45807a2fd10095ee",
+    "name": "Foire Médiévale de Franchimont",
+    "type": "Markt",
+    "date": "2027-08-21 bis 2027-08-22",
+    "start": "2027-08-21",
+    "end": "2027-08-22",
+    "country": "Belgien",
+    "city": "Theux",
+    "postcode": "4910",
+    "source": "https://fyndling.de/e/0c7f912de87898d2",
+    "website": "https://foiremedievale.be/",
+    "websites": [
+      "https://foiremedievale.be/"
+    ],
+    "lat": 50.5028902,
+    "lng": 5.8221131
+  },
+  {
+    "id": "eu-source-164e51c9dddb26bd",
+    "name": "Les Médiévales de l’Honneur",
+    "type": "Markt",
+    "date": "2027-08-21 bis 2027-08-22",
+    "start": "2027-08-21",
+    "end": "2027-08-22",
+    "country": "Frankreich",
+    "city": "Lesparre-Médoc",
+    "postcode": "33340",
+    "source": "https://fyndling.de/e/16c2f461b2061fd2",
+    "website": "https://www.facebook.com/profile.php?id=100079827577969",
+    "websites": [
+      "https://www.facebook.com/profile.php?id=100079827577969"
+    ],
+    "lat": 45.305814,
+    "lng": -0.93519
+  },
+  {
+    "id": "eu-source-ad99a8c2f3083c41",
+    "name": "Mittelaltermarkt zu Tydal",
+    "type": "Markt",
+    "date": "2027-08-21 bis 2027-08-22",
+    "start": "2027-08-21",
+    "end": "2027-08-22",
+    "country": "Deutschland",
+    "city": "Eggebek",
+    "postcode": "24852",
+    "source": "https://fyndling.de/e/807b98653d9f1ff0",
+    "website": "https://zeytreyse.wixsite.com/zeytreyse/markt-anmeldung-2026",
+    "websites": [
+      "https://zeytreyse.wixsite.com/zeytreyse/markt-anmeldung-2026"
+    ],
+    "lat": 54.5961643,
+    "lng": 9.3507518
+  },
+  {
+    "id": "eu-source-4835907f7a3d07fb",
+    "name": "Fantasy Spektakulum Riedikon zu Uster",
+    "type": "Markt",
+    "date": "2027-08-27 bis 2027-08-29",
+    "start": "2027-08-27",
+    "end": "2027-08-29",
+    "country": "Schweiz",
+    "city": "Riedikon",
+    "postcode": "8616",
+    "source": "https://fyndling.de/e/558cb8940c3a652a",
+    "website": "https://www.turnei.ch/",
+    "websites": [
+      "https://www.turnei.ch/"
+    ],
+    "lat": 47.3321185,
+    "lng": 8.7122501
+  },
+  {
+    "id": "eu-source-017a1fa2e34f984f",
+    "name": "Médiévales de Thietreville",
+    "type": "Markt",
+    "date": "2027-08-28 bis 2027-08-29",
+    "start": "2027-08-28",
+    "end": "2027-08-29",
+    "country": "Frankreich",
+    "city": "Thietreville",
+    "postcode": "76540",
+    "source": "https://fyndling.de/e/99cdbdc5010ae98d",
+    "website": "https://medievales.thietreville.fr/",
+    "websites": [
+      "https://medievales.thietreville.fr/"
+    ],
+    "lat": 49.7191959,
+    "lng": 0.519016
+  },
+  {
+    "id": "eu-source-02f3c3a8c5004eef",
+    "name": "Les médiévales d’Albon",
+    "type": "Markt",
+    "date": "2027-09-04 bis 2027-09-04",
+    "start": "2027-09-04",
+    "end": "2027-09-04",
+    "country": "Frankreich",
+    "city": "Albon",
+    "postcode": "26140",
+    "source": "https://fyndling.de/e/691122716956ee43",
+    "website": "https://www.facebook.com/les.medievales.d.albon/",
+    "websites": [
+      "https://www.facebook.com/les.medievales.d.albon/"
+    ],
+    "lat": 45.2452806,
+    "lng": 4.8506609
+  },
+  {
+    "id": "eu-source-f311c6b882e94789",
+    "name": "Sehusafest",
+    "type": "Markt",
+    "date": "2027-09-04 bis 2027-09-05",
+    "start": "2027-09-04",
+    "end": "2027-09-05",
+    "country": "Deutschland",
+    "city": "Seesen",
+    "postcode": "38723",
+    "source": "https://fyndling.de/e/b10e05b182196ade",
+    "website": "https://www.sehusafest.de/anmeldung",
+    "websites": [
+      "https://www.sehusafest.de/anmeldung"
+    ],
+    "lat": 51.8782466,
+    "lng": 10.1883455
+  },
+  {
+    "id": "eu-source-793b3b5abb7fe3a5",
+    "name": "Zeitreise ins Mittelalter",
+    "type": "Markt",
+    "date": "2027-09-11 bis 2027-09-12",
+    "start": "2027-09-11",
+    "end": "2027-09-12",
+    "country": "Österreich",
+    "city": "Eggenburg",
+    "postcode": "3730",
+    "source": "https://fyndling.de/e/0814c5f972e6afef",
+    "website": "https://www.zeitreise-ins-mittelalter.at/",
+    "websites": [
+      "https://www.zeitreise-ins-mittelalter.at/"
+    ],
+    "lat": 48.6432222,
+    "lng": 15.8162695
+  },
+  {
+    "id": "eu-source-045de1fed766aa60",
+    "name": "Burgfest zu Lichtenberg",
+    "type": "Markt",
+    "date": "2027-09-11 bis 2027-09-11",
+    "start": "2027-09-11",
+    "end": "2027-09-11",
+    "country": "Deutschland",
+    "city": "Lichtenberg",
+    "postcode": "95192",
+    "source": "https://fyndling.de/e/90b616d6f87ec681",
+    "website": "https://burgfreunde-lichtenberg.de/termine/burgfest-zu-lichtenberg-2026,612.html",
+    "websites": [
+      "https://burgfreunde-lichtenberg.de/termine/burgfest-zu-lichtenberg-2026,612.html"
+    ],
+    "lat": 50.3797236,
+    "lng": 11.6696463
   },
   {
     "id": "eu-source-dd1464b1402a7df4",
@@ -938,6 +3876,42 @@
     "lng": 10.3385167
   },
   {
+    "id": "eu-source-4837c5ba57d3ff86",
+    "name": "Spektakulum Mulne",
+    "type": "Markt",
+    "date": "2027-09-17 bis 2027-09-19",
+    "start": "2027-09-17",
+    "end": "2027-09-19",
+    "country": "Deutschland",
+    "city": "Mölln",
+    "postcode": "23879",
+    "source": "https://fyndling.de/e/85de6c4563c712a9",
+    "website": "https://www.moelln-tourismus.de/events-moelln/spektakulum-mulne/uebersicht",
+    "websites": [
+      "https://www.moelln-tourismus.de/events-moelln/spektakulum-mulne/uebersicht"
+    ],
+    "lat": 53.6144951,
+    "lng": 10.6930445
+  },
+  {
+    "id": "eu-source-b8c27f654f8b6fa4",
+    "name": "Immendinger Ritterspiele",
+    "type": "Markt",
+    "date": "2027-09-17 bis 2027-09-19",
+    "start": "2027-09-17",
+    "end": "2027-09-19",
+    "country": "Deutschland",
+    "city": "Immendingen",
+    "postcode": "78194",
+    "source": "https://fyndling.de/e/c2266d47e37391a8",
+    "website": "https://www.fabula-corvinus.de/bewerbungen-2027/",
+    "websites": [
+      "https://www.fabula-corvinus.de/bewerbungen-2027/"
+    ],
+    "lat": 47.9385254,
+    "lng": 8.7230907
+  },
+  {
     "id": "eu-source-59e1f6187b98cc0e",
     "name": "Zwiebelmarkt Apolda",
     "type": "Markt",
@@ -954,6 +3928,136 @@
     ],
     "lat": 51.0227878,
     "lng": 11.5129742
+  },
+  {
+    "id": "eu-source-70fd2fa8c64b6caf",
+    "name": "Mittelalter Handwerkermarkt",
+    "type": "Markt",
+    "date": "2027-09-24 bis 2027-09-26",
+    "start": "2027-09-24",
+    "end": "2027-09-26",
+    "country": "Schweiz",
+    "city": "Bubikon",
+    "postcode": "8608",
+    "source": "https://fyndling.de/e/59e1756b34164320",
+    "website": "https://www.turnei.ch/",
+    "websites": [
+      "https://www.turnei.ch/"
+    ],
+    "lat": 47.2693307,
+    "lng": 8.8173391
+  },
+  {
+    "id": "eu-source-f6cbf50fb6649bcc",
+    "name": "Aloja - Fira Medieval i Fantàstica de Banyoles",
+    "type": "Markt",
+    "date": "2027-09-24 bis 2027-09-26",
+    "start": "2027-09-24",
+    "end": "2027-09-26",
+    "country": "Spanien",
+    "city": "Banyoles",
+    "postcode": "17820",
+    "source": "https://fyndling.de/e/666d1a51da5b595f",
+    "website": "https://demercadosmedievales.info/mercadomedieval/fira-medieval-i-fantastica-de-banyoles-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/fira-medieval-i-fantastica-de-banyoles-2027/"
+    ],
+    "lat": 42.1167,
+    "lng": 2.7675
+  },
+  {
+    "id": "eu-source-56bbaf21a7683e43",
+    "name": "Scots on the Castle",
+    "type": "Markt",
+    "date": "2027-09-24 bis 2027-09-26",
+    "start": "2027-09-24",
+    "end": "2027-09-26",
+    "country": "Deutschland",
+    "city": "Oberhausen",
+    "postcode": "46117",
+    "source": "https://fyndling.de/e/80709a80a028508a",
+    "website": "https://www.festa-medievale.de/scots-on-the-castle/",
+    "websites": [
+      "https://www.festa-medievale.de/scots-on-the-castle/"
+    ],
+    "lat": 51.500566,
+    "lng": 6.8928861,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-09-24",
+          "open": "16:00",
+          "close": "24:00"
+        },
+        {
+          "date": "2027-09-25",
+          "open": "10:00",
+          "close": "24:00"
+        },
+        {
+          "date": "2027-09-26",
+          "open": "11:00",
+          "close": "18:00"
+        }
+      ],
+      "source": "https://www.festa-medievale.de/scots-on-the-castle/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-459bcee52cfc0fca",
+    "name": "Ritterspiele zu Dornstetten",
+    "type": "Markt",
+    "date": "2027-10-01 bis 2027-10-03",
+    "start": "2027-10-01",
+    "end": "2027-10-03",
+    "country": "Deutschland",
+    "city": "Dornstetten/Hallwangen",
+    "postcode": "72280",
+    "source": "https://fyndling.de/e/475a015a0269ee8c",
+    "website": "https://www.fabula-corvinus.de/bewerbungen-2027/reiter-reiterei/",
+    "websites": [
+      "https://www.fabula-corvinus.de/bewerbungen-2027/reiter-reiterei/"
+    ],
+    "lat": 48.4882025,
+    "lng": 8.5115211
+  },
+  {
+    "id": "eu-source-9ac1e6bf2bba1d92",
+    "name": "Spielkurs Passau - Workshop",
+    "type": "Markt",
+    "date": "2027-10-01 bis 2027-10-03",
+    "start": "2027-10-01",
+    "end": "2027-10-03",
+    "country": "Deutschland",
+    "city": "Passau",
+    "postcode": "94032",
+    "source": "https://fyndling.de/e/734e8b9fdb7b1bcf",
+    "website": "https://spielkurs-passau.de/",
+    "websites": [
+      "https://spielkurs-passau.de/"
+    ],
+    "lat": 48.5673568,
+    "lng": 13.4621956
+  },
+  {
+    "id": "eu-source-35a1726f4042f429",
+    "name": "Médiéval de Fournols",
+    "type": "Markt",
+    "date": "2027-10-02 bis 2027-10-03",
+    "start": "2027-10-02",
+    "end": "2027-10-03",
+    "country": "Frankreich",
+    "city": "Fournols",
+    "postcode": "63980",
+    "source": "https://fyndling.de/e/09b90dc018c382b0",
+    "website": "https://www.facebook.com/share/g/1H2voq42pM/",
+    "websites": [
+      "https://www.facebook.com/share/g/1H2voq42pM/"
+    ],
+    "lat": 45.517881,
+    "lng": 3.588068
   },
   {
     "id": "eu-source-e05dc884fd4681aa",
@@ -974,6 +4078,970 @@
     "lng": 11.3235477
   },
   {
+    "id": "eu-source-d2b1b2f3d46f5544",
+    "name": "Glanz der Ritterzeit",
+    "type": "Markt",
+    "date": "2027-10-08 bis 2027-10-10",
+    "start": "2027-10-08",
+    "end": "2027-10-10",
+    "country": "Deutschland",
+    "city": "Albstadt Lautlingen",
+    "postcode": "72459",
+    "source": "https://fyndling.de/e/3865078859310ef0",
+    "website": "https://www.fabula-corvinus.de/bewerbungen-2027/reiter-reiterei/",
+    "websites": [
+      "https://www.fabula-corvinus.de/bewerbungen-2027/reiter-reiterei/"
+    ],
+    "lat": 48.2136543,
+    "lng": 8.955063
+  },
+  {
+    "id": "eu-source-963eac9a00dc795e",
+    "name": "Halloween Mittelalterspektakel zu Winterthur",
+    "type": "Markt",
+    "date": "2027-10-15 bis 2027-10-17",
+    "start": "2027-10-15",
+    "end": "2027-10-17",
+    "country": "Schweiz",
+    "city": "Winterthur",
+    "postcode": "8400",
+    "source": "https://fyndling.de/e/01111955e91febdb",
+    "website": "https://www.turnei.ch/",
+    "websites": [
+      "https://www.turnei.ch/"
+    ],
+    "lat": 47.5017038,
+    "lng": 8.7266781
+  },
+  {
+    "id": "eu-source-cdc1406e261e6779",
+    "name": "Dieburger Martinsmarkt",
+    "type": "Markt",
+    "date": "2027-11-05 bis 2027-11-07",
+    "start": "2027-11-05",
+    "end": "2027-11-07",
+    "country": "Deutschland",
+    "city": "Dieburg",
+    "postcode": "64807",
+    "source": "https://fyndling.de/e/06b4c6831e3ad438",
+    "website": "https://gewerbeverein-dieburg.com/",
+    "websites": [
+      "https://gewerbeverein-dieburg.com/"
+    ],
+    "lat": 49.9054256,
+    "lng": 8.8163987,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-11-05",
+          "open": "16:30",
+          "close": "22:00"
+        },
+        {
+          "date": "2027-11-06",
+          "open": "11:00",
+          "close": "17:00"
+        }
+      ],
+      "source": "https://gewerbeverein-dieburg.com/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-473e34499d900caa",
+    "name": "Advent im Kloster",
+    "type": "Markt",
+    "date": "2027-11-19 bis 2027-11-28",
+    "start": "2027-11-19",
+    "end": "2027-11-28",
+    "country": "Schweiz",
+    "city": "Solothurn",
+    "postcode": "4500",
+    "source": "https://fyndling.de/e/b41d1ebe7d5eb3d9",
+    "website": "https://www.adventimkloster.ch/",
+    "websites": [
+      "https://www.adventimkloster.ch/"
+    ],
+    "lat": 47.2072347,
+    "lng": 7.5332626
+  },
+  {
+    "id": "eu-source-459e786b1e56fb8c",
+    "name": "Gommer Adventsmärt",
+    "type": "Markt",
+    "date": "2027-11-19 bis 2027-11-21",
+    "start": "2027-11-19",
+    "end": "2027-11-21",
+    "country": "Schweiz",
+    "city": "Fiesch",
+    "postcode": "3984",
+    "source": "https://fyndling.de/e/d7b98d53216517bf",
+    "website": "https://www.aletscharena.ch/hier-jetzt/veranstaltung/gommer-adventsmaert",
+    "websites": [
+      "https://www.aletscharena.ch/hier-jetzt/veranstaltung/gommer-adventsmaert"
+    ],
+    "lat": 46.4101738,
+    "lng": 8.1373587,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-11-19",
+          "open": "18:00",
+          "close": "22:00"
+        },
+        {
+          "date": "2027-11-20",
+          "open": "14:00",
+          "close": "22:00"
+        },
+        {
+          "date": "2027-11-21",
+          "open": "10:00",
+          "close": "17:00"
+        }
+      ],
+      "source": "https://www.aletscharena.ch/hier-jetzt/veranstaltung/gommer-adventsmaert",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-4da2a2f152f7d353",
+    "name": "Basler Weihnachtsmarkt",
+    "type": "Markt",
+    "date": "2027-11-25 bis 2027-12-23",
+    "start": "2027-11-25",
+    "end": "2027-12-23",
+    "country": "Schweiz",
+    "city": "Basel",
+    "postcode": "4051",
+    "source": "https://fyndling.de/e/f81d01c1fd6189ce",
+    "website": "https://www.bs.ch/pd/marketing/messenundmaerkte/weihnachtsmarkt",
+    "websites": [
+      "https://www.bs.ch/pd/marketing/messenundmaerkte/weihnachtsmarkt"
+    ],
+    "lat": 47.5549752,
+    "lng": 7.5858048
+  },
+  {
+    "id": "eu-source-781462e2b4a00c6e",
+    "name": "Adventsmarkt Bischofszell",
+    "type": "Markt",
+    "date": "2027-11-26 bis 2027-11-28",
+    "start": "2027-11-26",
+    "end": "2027-11-28",
+    "country": "Schweiz",
+    "city": "Bischofszell",
+    "postcode": "9220",
+    "source": "https://fyndling.de/e/c5c5983c08adc716",
+    "website": "https://www.adventsmarkt-bischofszell.ch/",
+    "websites": [
+      "https://www.adventsmarkt-bischofszell.ch/"
+    ],
+    "lat": 47.4948951,
+    "lng": 9.2447628,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-11-26",
+          "open": "17:00",
+          "close": "21:00"
+        },
+        {
+          "date": "2027-11-27",
+          "open": "11:00",
+          "close": "21:00"
+        },
+        {
+          "date": "2027-11-28",
+          "open": "11:00",
+          "close": "18:00"
+        }
+      ],
+      "source": "https://www.adventsmarkt-bischofszell.ch/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-af196ff3097c6e4b",
+    "name": "Mittelaltermarkt Schloss Chillon",
+    "type": "Markt",
+    "date": "2027-11-27 bis 2027-12-12",
+    "start": "2027-11-27",
+    "end": "2027-12-12",
+    "country": "Schweiz",
+    "city": "Veytaux",
+    "postcode": "1820",
+    "source": "https://fyndling.de/e/0236ee87340ee72a",
+    "website": "https://www.chillon.ch/en/evenement/medieval-christmas-at-chillon/",
+    "websites": [
+      "https://www.chillon.ch/en/evenement/medieval-christmas-at-chillon/"
+    ],
+    "lat": 46.4215725,
+    "lng": 6.9275648
+  },
+  {
+    "id": "eu-source-85df6c5b99e18ec6",
+    "name": "Arboner Christkindlimarkt",
+    "type": "Markt",
+    "date": "2027-11-27 bis 2027-11-27",
+    "start": "2027-11-27",
+    "end": "2027-11-27",
+    "country": "Schweiz",
+    "city": "Arbon",
+    "postcode": "9320",
+    "source": "https://fyndling.de/e/eaedd7934897ef3c",
+    "website": "https://www.arbon.ch/freizeit/tourismus-und-mobilitaet/veranstaltungen/maerkte.html/198",
+    "websites": [
+      "https://www.arbon.ch/freizeit/tourismus-und-mobilitaet/veranstaltungen/maerkte.html/198"
+    ],
+    "lat": 47.5146854,
+    "lng": 9.4211571
+  },
+  {
+    "id": "eu-source-57a4a4071f0a3334",
+    "name": "Samichlaus-Einzug & Chlausmarkt",
+    "type": "Markt",
+    "date": "2027-11-28 bis 2027-11-28",
+    "start": "2027-11-28",
+    "end": "2027-11-28",
+    "country": "Schweiz",
+    "city": "Näfels",
+    "postcode": "8752",
+    "source": "https://fyndling.de/e/42f2dc269e494121",
+    "website": "https://nikolaus-naefels.ch/chlausmaert-und-chlauseinzug/",
+    "websites": [
+      "https://nikolaus-naefels.ch/chlausmaert-und-chlauseinzug/"
+    ],
+    "lat": 47.0997753,
+    "lng": 9.0630051
+  },
+  {
+    "id": "eu-source-1d8e284246d27455",
+    "name": "Chlausemäret Solothurn",
+    "type": "Markt",
+    "date": "2027-12-01 bis 2027-12-02",
+    "start": "2027-12-01",
+    "end": "2027-12-02",
+    "country": "Schweiz",
+    "city": "Solothurn",
+    "postcode": "4500",
+    "source": "https://fyndling.de/e/5bc75c06a5a9bc54",
+    "website": "https://chlausemaeret.ch/",
+    "websites": [
+      "https://chlausemaeret.ch/"
+    ],
+    "lat": 47.2072347,
+    "lng": 7.5332626
+  },
+  {
+    "id": "eu-source-5423ae9fbeb37dba",
+    "name": "Weihnachtszauber Büdingen",
+    "type": "Markt",
+    "date": "2027-12-01 bis 2027-12-05",
+    "start": "2027-12-01",
+    "end": "2027-12-05",
+    "country": "Deutschland",
+    "city": "Büdingen",
+    "postcode": "63654",
+    "source": "https://fyndling.de/e/654e9034e5186889",
+    "website": "https://www.stadt-buedingen.de/Stadtleben/Kultur/M%C3%A4rkte-Feste/Weihnachtszauber/",
+    "websites": [
+      "https://www.stadt-buedingen.de/Stadtleben/Kultur/M%C3%A4rkte-Feste/Weihnachtszauber/"
+    ],
+    "lat": 50.2868427,
+    "lng": 9.1073152,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-12-01",
+          "open": "15:00",
+          "close": "21:00"
+        },
+        {
+          "date": "2027-12-02",
+          "open": "15:00",
+          "close": "21:00"
+        },
+        {
+          "date": "2027-12-03",
+          "open": "15:00",
+          "close": "22:00"
+        },
+        {
+          "date": "2027-12-04",
+          "open": "13:00",
+          "close": "22:00"
+        },
+        {
+          "date": "2027-12-05",
+          "open": "11:00",
+          "close": "20:00"
+        }
+      ],
+      "source": "https://www.stadt-buedingen.de/Stadtleben/Kultur/M%C3%A4rkte-Feste/Weihnachtszauber/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-3b0bba7292a3d82d",
+    "name": "Sankt-Nikolaus-Fest Freiburg mit Markt",
+    "type": "Markt",
+    "date": "2027-12-03 bis 2027-12-05",
+    "start": "2027-12-03",
+    "end": "2027-12-05",
+    "country": "Schweiz",
+    "city": "Freiburg",
+    "postcode": "1700",
+    "source": "https://fyndling.de/e/1520020bc4ddc693",
+    "website": "https://st-nicolas.ch/de/",
+    "websites": [
+      "https://st-nicolas.ch/de/"
+    ],
+    "lat": 46.8035384,
+    "lng": 7.1555985
+  },
+  {
+    "id": "eu-source-d2fff86d28778601",
+    "name": "Christkindli Märt",
+    "type": "Markt",
+    "date": "2027-12-03 bis 2027-12-05",
+    "start": "2027-12-03",
+    "end": "2027-12-05",
+    "country": "Schweiz",
+    "city": "Willisau",
+    "postcode": "6130",
+    "source": "https://fyndling.de/e/cd4414e222604a4e",
+    "website": "https://www.xn--christkindlimrt-willisau-2bc.ch/",
+    "websites": [
+      "https://www.xn--christkindlimrt-willisau-2bc.ch/"
+    ],
+    "lat": 47.1171315,
+    "lng": 7.9903542
+  },
+  {
+    "id": "eu-source-9632540a8c4755e2",
+    "name": "Trogener Adventsmarkt",
+    "type": "Markt",
+    "date": "2027-12-04 bis 2027-12-04",
+    "start": "2027-12-04",
+    "end": "2027-12-04",
+    "country": "Schweiz",
+    "city": "Trogen",
+    "postcode": "9043",
+    "source": "https://fyndling.de/e/d4f8860d12dc9624",
+    "website": "https://adventsmarkt-trogen.ch/",
+    "websites": [
+      "https://adventsmarkt-trogen.ch/"
+    ],
+    "lat": 47.4046617,
+    "lng": 9.4682383
+  },
+  {
+    "id": "eu-source-700172a2a799104c",
+    "name": "Dietliker Weihnachtsmarkt",
+    "type": "Markt",
+    "date": "2027-12-04 bis 2027-12-04",
+    "start": "2027-12-04",
+    "end": "2027-12-04",
+    "country": "Schweiz",
+    "city": "Dietlikon",
+    "postcode": "8305",
+    "source": "https://fyndling.de/e/e0d6ac371e0c3b40",
+    "website": "https://www.dietliker-weihnachtsmarkt.ch/",
+    "websites": [
+      "https://www.dietliker-weihnachtsmarkt.ch/"
+    ],
+    "lat": 47.4222079,
+    "lng": 8.6175579
+  },
+  {
+    "id": "eu-source-ec0976e37c53a57b",
+    "name": "Christkindlimärt Rapperswil-Jona",
+    "type": "Markt",
+    "date": "2027-12-08 bis 2027-12-12",
+    "start": "2027-12-08",
+    "end": "2027-12-12",
+    "country": "Schweiz",
+    "city": "Rapperswil-Jona",
+    "postcode": "8640",
+    "source": "https://fyndling.de/e/1d15fe5b098c00b9",
+    "website": "https://www.rapperswil-zuerichsee.ch/de/christkindlimaert-rapperswil-jona",
+    "websites": [
+      "https://www.rapperswil-zuerichsee.ch/de/christkindlimaert-rapperswil-jona"
+    ],
+    "lat": 47.2275029,
+    "lng": 8.822025,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-12-08",
+          "open": "14:00",
+          "close": "21:00"
+        },
+        {
+          "date": "2027-12-09",
+          "open": "14:00",
+          "close": "21:00"
+        },
+        {
+          "date": "2027-12-10",
+          "open": "14:00",
+          "close": "21:00"
+        },
+        {
+          "date": "2027-12-11",
+          "open": "11:00",
+          "close": "21:00"
+        },
+        {
+          "date": "2027-12-12",
+          "open": "11:00",
+          "close": "19:30"
+        }
+      ],
+      "source": "https://www.rapperswil-zuerichsee.ch/de/christkindlimaert-rapperswil-jona",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-38674e476a12cc4d",
+    "name": "\"kleiner aber feiner\" Weihnachtsmarkt",
+    "type": "Markt",
+    "date": "2027-12-10 bis 2027-12-11",
+    "start": "2027-12-10",
+    "end": "2027-12-11",
+    "country": "Schweiz",
+    "city": "Langnau im Emmental",
+    "postcode": "3550",
+    "source": "https://fyndling.de/e/db4aeb51faef4836",
+    "website": "https://www.myfarm.ch/de/veranstaltungen/langnau-im-emmental/kleiner-aber-feiner-weihnachtsmarkt_AxiR5VN",
+    "websites": [
+      "https://www.myfarm.ch/de/veranstaltungen/langnau-im-emmental/kleiner-aber-feiner-weihnachtsmarkt_AxiR5VN"
+    ],
+    "lat": 46.9397014,
+    "lng": 7.7849832
+  },
+  {
+    "id": "eu-source-c990aee12fe6c758",
+    "name": "Mittelalterlicher Weihnachtsmarkt zu Haigerloch",
+    "type": "Markt",
+    "date": "2027-12-11 bis 2027-12-12",
+    "start": "2027-12-11",
+    "end": "2027-12-12",
+    "country": "Deutschland",
+    "city": "Haigerloch",
+    "postcode": "72401",
+    "source": "https://fyndling.de/e/843cfffd8c7d90c1",
+    "website": "https://www.fabula-corvinus.de/bewerbungen-2027/reiter-reiterei/",
+    "websites": [
+      "https://www.fabula-corvinus.de/bewerbungen-2027/reiter-reiterei/"
+    ],
+    "lat": 48.3656772,
+    "lng": 8.7940997
+  },
+  {
+    "id": "eu-source-074883108ea064f8",
+    "name": "Weihnachtsmarkt im Rittergut",
+    "type": "Markt",
+    "date": "2027-12-11 bis 2027-12-12",
+    "start": "2027-12-11",
+    "end": "2027-12-12",
+    "country": "Deutschland",
+    "city": "Endschütz",
+    "postcode": "07570",
+    "source": "https://fyndling.de/e/8e251be3de053f78",
+    "website": "https://rittergut-endschuetz.de/aktuelle-termine/",
+    "websites": [
+      "https://rittergut-endschuetz.de/aktuelle-termine/"
+    ],
+    "lat": 50.7839926,
+    "lng": 12.1399764
+  },
+  {
+    "id": "eu-source-7242e20b65acd102",
+    "name": "X Feria Modernista de Oliva",
+    "type": "Markt",
+    "date": "2027-01-08 bis 2027-01-10",
+    "start": "2027-01-08",
+    "end": "2027-01-10",
+    "country": "Spanien",
+    "city": "Oliva",
+    "postcode": "",
+    "source": "https://fyndling.de/e/d0e9cd727aba28a9",
+    "website": "https://demercadosmedievales.info/mercadomedieval/x-feria-modernista-de-oliva-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/x-feria-modernista-de-oliva-2027/"
+    ],
+    "lat": 38.919,
+    "lng": -0.1183
+  },
+  {
+    "id": "eu-source-e81afd5c562a864a",
+    "name": "Mercado Medieval de Alguazas",
+    "type": "Markt",
+    "date": "2027-01-09 bis 2027-01-10",
+    "start": "2027-01-09",
+    "end": "2027-01-10",
+    "country": "Spanien",
+    "city": "Alguazas",
+    "postcode": "",
+    "source": "https://fyndling.de/e/50f2d70cea0fb3b3",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-alguazas-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-alguazas-2027/"
+    ],
+    "lat": 38.0521,
+    "lng": -1.2457
+  },
+  {
+    "id": "eu-source-4555f02e47cc09ed",
+    "name": "Mercado Renacentista de Torrejón de la Calzada",
+    "type": "Markt",
+    "date": "2027-01-15 bis 2027-01-17",
+    "start": "2027-01-15",
+    "end": "2027-01-17",
+    "country": "Spanien",
+    "city": "Torrejón de la Calzada",
+    "postcode": "",
+    "source": "https://fyndling.de/e/0bd30603f26aafac",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-renacentista-de-torrejon-de-la-calzada-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-renacentista-de-torrejon-de-la-calzada-2027/"
+    ],
+    "lat": 40.1989,
+    "lng": -3.797
+  },
+  {
+    "id": "eu-source-150a298d87063ea2",
+    "name": "Fireta de Sant Antoni",
+    "type": "Markt",
+    "date": "2027-01-15 bis 2027-01-17",
+    "start": "2027-01-15",
+    "end": "2027-01-17",
+    "country": "Spanien",
+    "city": "Muro de Alcoy",
+    "postcode": "",
+    "source": "https://fyndling.de/e/e790f4a90346b2f7",
+    "website": "https://demercadosmedievales.info/mercadomedieval/fireta-de-sant-antoni-2027-en-muro-de-alcoy-alicante/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/fireta-de-sant-antoni-2027-en-muro-de-alcoy-alicante/"
+    ],
+    "lat": 38.7812,
+    "lng": -0.4361
+  },
+  {
+    "id": "eu-source-01cb94db09103e14",
+    "name": "Porrat Valencià de Beniopa",
+    "type": "Markt",
+    "date": "2027-01-15 bis 2027-01-17",
+    "start": "2027-01-15",
+    "end": "2027-01-17",
+    "country": "Spanien",
+    "city": "Gandia",
+    "postcode": "",
+    "source": "https://fyndling.de/e/ef6374266a91af3b",
+    "website": "https://demercadosmedievales.info/mercadomedieval/porrat-valencia-de-beniopa-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/porrat-valencia-de-beniopa-2027/"
+    ],
+    "lat": 38.966817,
+    "lng": -0.1854
+  },
+  {
+    "id": "eu-source-5be33e01bd0cb03d",
+    "name": "Mercado Medieval de Loriguilla",
+    "type": "Markt",
+    "date": "2027-01-16 bis 2027-01-17",
+    "start": "2027-01-16",
+    "end": "2027-01-17",
+    "country": "Spanien",
+    "city": "Loriguilla",
+    "postcode": "",
+    "source": "https://fyndling.de/e/0ddc1663c0f3cf09",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-loriguilla-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-loriguilla-2027/"
+    ],
+    "lat": 39.4902,
+    "lng": -0.5709
+  },
+  {
+    "id": "eu-source-b615506dfaf4a302",
+    "name": "Mercado Medieval de Murcia",
+    "type": "Markt",
+    "date": "2027-01-22 bis 2027-01-24",
+    "start": "2027-01-22",
+    "end": "2027-01-24",
+    "country": "Spanien",
+    "city": "Murcia",
+    "postcode": "",
+    "source": "https://fyndling.de/e/04d0cc1f228903e6",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-murcia-2027-fiestas-de-san-anton/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-murcia-2027-fiestas-de-san-anton/"
+    ],
+    "lat": 37.987857,
+    "lng": -1.130024
+  },
+  {
+    "id": "eu-source-a730e428fd20c2b1",
+    "name": "Mercado Renacentista de Llombai",
+    "type": "Markt",
+    "date": "2027-01-22 bis 2027-01-24",
+    "start": "2027-01-22",
+    "end": "2027-01-24",
+    "country": "Spanien",
+    "city": "Llombai",
+    "postcode": "",
+    "source": "https://fyndling.de/e/8c5db8201df77fd9",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-renacentista-de-llombai-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-renacentista-de-llombai-2027/"
+    ],
+    "lat": 39.2784,
+    "lng": -0.5695
+  },
+  {
+    "id": "eu-source-7b312d32dd35c7ba",
+    "name": "XXVI Feria de San Sebastián de Silla",
+    "type": "Markt",
+    "date": "2027-01-22 bis 2027-01-24",
+    "start": "2027-01-22",
+    "end": "2027-01-24",
+    "country": "Spanien",
+    "city": "Silla",
+    "postcode": "",
+    "source": "https://fyndling.de/e/b173cc074347ed16",
+    "website": "https://demercadosmedievales.info/mercadomedieval/xxvi-feria-de-san-sebastian-de-silla-2027-valencia/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/xxvi-feria-de-san-sebastian-de-silla-2027-valencia/"
+    ],
+    "lat": 39.3628,
+    "lng": -0.4121
+  },
+  {
+    "id": "eu-source-ef7a45dd562435be",
+    "name": "Mercado Medieval de Benissa",
+    "type": "Markt",
+    "date": "2027-01-22 bis 2027-01-24",
+    "start": "2027-01-22",
+    "end": "2027-01-24",
+    "country": "Spanien",
+    "city": "Benissa",
+    "postcode": "",
+    "source": "https://fyndling.de/e/b6c60cdff7c8b2e8",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-benissa-2027-alicante-convocatoria/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-benissa-2027-alicante-convocatoria/"
+    ],
+    "lat": 38.7151,
+    "lng": 0.0504
+  },
+  {
+    "id": "eu-source-7a16a377657e93c9",
+    "name": "Middeleeuws weekend op Kasteel Radboud",
+    "type": "Markt",
+    "date": "2027-01-23 bis 2027-01-24",
+    "start": "2027-01-23",
+    "end": "2027-01-24",
+    "country": "Niederlande",
+    "city": "Medemblik",
+    "postcode": "",
+    "source": "https://fyndling.de/e/838783a021fa2af3",
+    "website": "https://www.kasteelradboud.nl/middeleeuws-weekend/",
+    "websites": [
+      "https://www.kasteelradboud.nl/middeleeuws-weekend/"
+    ],
+    "lat": 52.7907137,
+    "lng": 5.1686228
+  },
+  {
+    "id": "eu-source-7109626de8b00cc0",
+    "name": "Mercado Medieval de Parets del Vallès",
+    "type": "Markt",
+    "date": "2027-01-23 bis 2027-01-24",
+    "start": "2027-01-23",
+    "end": "2027-01-24",
+    "country": "Spanien",
+    "city": "Parets del Vallès",
+    "postcode": "",
+    "source": "https://fyndling.de/e/b00912c64b6d0f39",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-parets-del-valles-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-parets-del-valles-2027/"
+    ],
+    "lat": 41.5748,
+    "lng": 2.2331
+  },
+  {
+    "id": "eu-source-7461696651f65482",
+    "name": "Mercado Medieval de Cortes",
+    "type": "Markt",
+    "date": "2027-01-23 bis 2027-01-23",
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "country": "Spanien",
+    "city": "Cortes",
+    "postcode": "",
+    "source": "https://fyndling.de/e/dc23ab0d58f8cf0e",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-cortes-2027-navarra/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-cortes-2027-navarra/"
+    ],
+    "lat": 41.9219,
+    "lng": -1.4203,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-01-23",
+          "open": "00:00",
+          "close": "23:59"
+        }
+      ],
+      "source": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-cortes-2027-navarra/",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-7c96a8257a25ee5f",
+    "name": "Mercado tradicional de las Candelas de Palencia",
+    "type": "Markt",
+    "date": "2027-01-29 bis 2027-02-02",
+    "start": "2027-01-29",
+    "end": "2027-02-02",
+    "country": "Spanien",
+    "city": "Palencia",
+    "postcode": "",
+    "source": "https://fyndling.de/e/15795aa069ec4a58",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-tradicional-de-las-candelas-de-palencia-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-tradicional-de-las-candelas-de-palencia-2027/"
+    ],
+    "lat": 42.009733,
+    "lng": -4.527711
+  },
+  {
+    "id": "eu-source-18e74e869d6af598",
+    "name": "Mercado Tradicional de San Blas de Ruzafa, Valencia",
+    "type": "Markt",
+    "date": "2027-01-29 bis 2027-01-31",
+    "start": "2027-01-29",
+    "end": "2027-01-31",
+    "country": "Spanien",
+    "city": "Valencia",
+    "postcode": "",
+    "source": "https://fyndling.de/e/a7dfe1b43739b3c9",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-tradicional-de-san-blas-de-ruzafa-2027-valencia/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-tradicional-de-san-blas-de-ruzafa-2027-valencia/"
+    ],
+    "lat": 39.470807,
+    "lng": -0.37871
+  },
+  {
+    "id": "eu-source-ce22ab5a44afff38",
+    "name": "Mercado Medieval de Albal",
+    "type": "Markt",
+    "date": "2027-01-29 bis 2027-01-31",
+    "start": "2027-01-29",
+    "end": "2027-01-31",
+    "country": "Spanien",
+    "city": "Albal",
+    "postcode": "",
+    "source": "https://fyndling.de/e/ef70541438c0a3c1",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-albal-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-albal-2027/"
+    ],
+    "lat": 39.3967,
+    "lng": -0.4136
+  },
+  {
+    "id": "eu-source-0fa80262366801ee",
+    "name": "Middeleeuwse markt Vleanderia",
+    "type": "Markt",
+    "date": "2027-01-30 bis 2027-01-31",
+    "start": "2027-01-30",
+    "end": "2027-01-31",
+    "country": "Belgien",
+    "city": "Wieze",
+    "postcode": "",
+    "source": "https://fyndling.de/e/95e9757d070f0248",
+    "website": "https://www.toesj.eu/fr/vlaendria",
+    "websites": [
+      "https://www.toesj.eu/fr/vlaendria"
+    ],
+    "lat": 50.9801493,
+    "lng": 4.0803159
+  },
+  {
+    "id": "eu-source-91419f8961846b9e",
+    "name": "Mittelalterlicher Wintermarkt zu Wülfrath",
+    "type": "Markt",
+    "date": "2027-01-30 bis 2027-01-31",
+    "start": "2027-01-30",
+    "end": "2027-01-31",
+    "country": "Deutschland",
+    "city": "Wülfrrath",
+    "postcode": "42489",
+    "source": "https://fyndling.de/e/e465fdf342a978f6",
+    "venue": "Schwanenstrasse",
+    "website": "https://www.ablassfrei.de/",
+    "websites": [
+      "https://www.ablassfrei.de/"
+    ]
+  },
+  {
+    "id": "eu-source-03e4213b8d237c29",
+    "name": "Feria del Chocolate de Torrent",
+    "type": "Markt",
+    "date": "2027-02-03 bis 2027-02-07",
+    "start": "2027-02-03",
+    "end": "2027-02-07",
+    "country": "Spanien",
+    "city": "Torrent",
+    "postcode": "",
+    "source": "https://fyndling.de/e/cc090b517df9449c",
+    "website": "https://demercadosmedievales.info/mercadomedieval/feria-del-chocolate-de-torrent-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/feria-del-chocolate-de-torrent-2027/"
+    ],
+    "lat": 39.4353,
+    "lng": -0.469
+  },
+  {
+    "id": "eu-source-df6bba141777dd23",
+    "name": "Mercado Medieval de Orihuela",
+    "type": "Markt",
+    "date": "2027-02-05 bis 2027-02-07",
+    "start": "2027-02-05",
+    "end": "2027-02-07",
+    "country": "Spanien",
+    "city": "Orihuela",
+    "postcode": "",
+    "source": "https://fyndling.de/e/b7ed210fd54c1ae1",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-orihuela-2027-alicante/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-orihuela-2027-alicante/"
+    ],
+    "lat": 38.087,
+    "lng": -0.9469
+  },
+  {
+    "id": "eu-source-4dc8e20fc3c144d3",
+    "name": "Mercado Medieval Porrat de Campanar",
+    "type": "Markt",
+    "date": "2027-02-05 bis 2027-02-07",
+    "start": "2027-02-05",
+    "end": "2027-02-07",
+    "country": "Spanien",
+    "city": "Valencia",
+    "postcode": "",
+    "source": "https://fyndling.de/e/cd5931ba38bd8d46",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-porrat-de-campanar-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-porrat-de-campanar-2027/"
+    ],
+    "lat": 39.470807,
+    "lng": -0.37871
+  },
+  {
+    "id": "eu-source-8076514a4c5f2aa8",
+    "name": "Mercado de Artesanía y del Libro de Campanar",
+    "type": "Markt",
+    "date": "2027-02-12 bis 2027-02-14",
+    "start": "2027-02-12",
+    "end": "2027-02-14",
+    "country": "Spanien",
+    "city": "Valencia",
+    "postcode": "",
+    "source": "https://fyndling.de/e/f0c3bc15f004cd68",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-de-artesania-y-del-libro-de-campanar-2027-valencia/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-de-artesania-y-del-libro-de-campanar-2027-valencia/"
+    ],
+    "lat": 39.470807,
+    "lng": -0.37871
+  },
+  {
+    "id": "eu-source-c253a38fcb26e014",
+    "name": "II Feria de Esoterismo de Vegadeo",
+    "type": "Markt",
+    "date": "2027-02-12 bis 2027-02-14",
+    "start": "2027-02-12",
+    "end": "2027-02-14",
+    "country": "Spanien",
+    "city": "Vegadeo",
+    "postcode": "",
+    "source": "https://fyndling.de/e/fe3b732e5f14af8e",
+    "website": "https://demercadosmedievales.info/mercadomedieval/ii-feria-de-esoterismo-de-vegadeo-2027-asturias/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/ii-feria-de-esoterismo-de-vegadeo-2027-asturias/"
+    ],
+    "lat": 43.4683,
+    "lng": -7.0539
+  },
+  {
+    "id": "eu-source-c5c199ea4fa5093b",
+    "name": "Muiderslot Muiden Middeleeuws ambachtenweekend",
+    "type": "Markt",
+    "date": "2027-02-13 bis 2027-02-14",
+    "start": "2027-02-13",
+    "end": "2027-02-14",
+    "country": "Niederlande",
+    "city": "Muiden",
+    "postcode": "",
+    "source": "https://fyndling.de/e/65734c5391b451b1",
+    "website": "https://www.muiderslot.nl/agenda/ridders-in-de-winter",
+    "websites": [
+      "https://www.muiderslot.nl/agenda/ridders-in-de-winter"
+    ],
+    "lat": 52.3301851,
+    "lng": 5.0692658
+  },
+  {
+    "id": "eu-source-87c79053776be371",
+    "name": "Mercado Vikingo de Villaviciosa de Odón",
+    "type": "Markt",
+    "date": "2027-02-19 bis 2027-02-21",
+    "start": "2027-02-19",
+    "end": "2027-02-21",
+    "country": "Spanien",
+    "city": "Villaviciosa de Odón",
+    "postcode": "",
+    "source": "https://fyndling.de/e/45572627ab55ec99",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-vikingo-de-villaviciosa-de-odon-2027-madrid/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-vikingo-de-villaviciosa-de-odon-2027-madrid/"
+    ],
+    "lat": 40.3569,
+    "lng": -3.9001
+  },
+  {
+    "id": "eu-source-bb3c95cb80b67267",
+    "name": "Mercado Artesanal Feria de la Magdalena",
+    "type": "Markt",
+    "date": "2027-02-27 bis 2027-03-07",
+    "start": "2027-02-27",
+    "end": "2027-03-07",
+    "country": "Spanien",
+    "city": "Castellon de la plana",
+    "postcode": "",
+    "source": "https://fyndling.de/e/8c6b8ecfc70dab7e",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-artesanal-feria-de-la-magdalena-2027-castellon/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-artesanal-feria-de-la-magdalena-2027-castellon/"
+    ],
+    "lat": 39.9860347,
+    "lng": -0.0377354
+  },
+  {
     "id": "eu-source-b074450c07fe0f32",
     "name": "LARPcon",
     "type": "Markt",
@@ -992,6 +5060,204 @@
     "lng": 9.4978479
   },
   {
+    "id": "eu-source-1c8b4e5987532934",
+    "name": "klein Middeleeuwse Paasevenement op Erve Eme in Zutphen",
+    "type": "Markt",
+    "date": "2027-03-27 bis 2027-03-29",
+    "start": "2027-03-27",
+    "end": "2027-03-29",
+    "country": "Niederlande",
+    "city": "Zutphen",
+    "postcode": "",
+    "source": "https://fyndling.de/e/0eacd268fa0b6620",
+    "website": "http://erve-eme.com/nieuws/",
+    "websites": [
+      "http://erve-eme.com/nieuws/"
+    ],
+    "lat": 52.1396933,
+    "lng": 6.194772
+  },
+  {
+    "id": "eu-source-6f85bcf330e25d96",
+    "name": "Mittelalter Tage Schloss Lenzburg - Comthurey Alpinum auf der",
+    "type": "Markt",
+    "date": "2027-04-04 bis 2027-04-04",
+    "start": "2027-04-04",
+    "end": "2027-04-04",
+    "country": "Schweiz",
+    "city": "Lenzburg AG",
+    "postcode": "",
+    "source": "https://fyndling.de/e/f3656e79f3c0b39a",
+    "website": "https://www.museumaargau.ch/schloss-lenzburg",
+    "websites": [
+      "https://www.museumaargau.ch/schloss-lenzburg"
+    ],
+    "lat": 47.3873136,
+    "lng": 8.1821873
+  },
+  {
+    "id": "eu-source-cc93b97b2962202d",
+    "name": "Die Wikinger kommen! Schladitzer Bucht",
+    "type": "Markt",
+    "date": "2027-04-17 bis 2027-04-18",
+    "start": "2027-04-17",
+    "end": "2027-04-18",
+    "country": "Deutschland",
+    "city": "Leipzig",
+    "postcode": "",
+    "source": "https://fyndling.de/e/239236e3660fd09e",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.3406321,
+    "lng": 12.3747329
+  },
+  {
+    "id": "eu-source-4879471a8ef33b10",
+    "name": "Mercado Medieval de Monteagudo",
+    "type": "Markt",
+    "date": "2027-04-23 bis 2027-04-25",
+    "start": "2027-04-23",
+    "end": "2027-04-25",
+    "country": "Spanien",
+    "city": "Monteagudo",
+    "postcode": "",
+    "source": "https://fyndling.de/e/6efdd90508fc7741",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-monteagudo-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-monteagudo-2027/"
+    ],
+    "lat": 38.0218,
+    "lng": -1.0983
+  },
+  {
+    "id": "eu-source-9c7d75511340b54d",
+    "name": "Middeleeuws Festijn Kasteel Cannenburch",
+    "type": "Markt",
+    "date": "2027-05-01 bis 2027-05-02",
+    "start": "2027-05-01",
+    "end": "2027-05-02",
+    "country": "Niederlande",
+    "city": "Vaassen",
+    "postcode": "",
+    "source": "https://fyndling.de/e/cd8c5693e109c749",
+    "website": "https://www.middeleeuws-festijn.nl/",
+    "websites": [
+      "https://www.middeleeuws-festijn.nl/"
+    ],
+    "lat": 52.2901716,
+    "lng": 5.9686728
+  },
+  {
+    "id": "eu-source-26a22e28edf00e17",
+    "name": "Eivissa Fira Medieval",
+    "type": "Markt",
+    "date": "2027-05-06 bis 2027-05-09",
+    "start": "2027-05-06",
+    "end": "2027-05-09",
+    "country": "Spanien",
+    "city": "Ibiza",
+    "postcode": "",
+    "source": "https://fyndling.de/e/8463eda696394252",
+    "website": "https://demercadosmedievales.info/mercadomedieval/eivissa-fira-medieval-2027-feria-medieval-de-ibiza/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/eivissa-fira-medieval-2027-feria-medieval-de-ibiza/"
+    ],
+    "lat": 38.9088,
+    "lng": 1.4283
+  },
+  {
+    "id": "eu-source-adc396ede94a8fe3",
+    "name": "Mercado Romano de Linares",
+    "type": "Markt",
+    "date": "2027-05-13 bis 2027-05-16",
+    "start": "2027-05-13",
+    "end": "2027-05-16",
+    "country": "Spanien",
+    "city": "Linares",
+    "postcode": "",
+    "source": "https://fyndling.de/e/cd84a7dafb138e2b",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-romano-de-linares-2027-las-fiestas-ibero-romanas-de-castulo/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-romano-de-linares-2027-las-fiestas-ibero-romanas-de-castulo/"
+    ],
+    "lat": 38.095,
+    "lng": -3.633
+  },
+  {
+    "id": "eu-source-75e954543d0dfb42",
+    "name": "Mercat Medieval de Capdepera",
+    "type": "Markt",
+    "date": "2027-05-14 bis 2027-05-16",
+    "start": "2027-05-14",
+    "end": "2027-05-16",
+    "country": "Spanien",
+    "city": "Capdepera",
+    "postcode": "",
+    "source": "https://fyndling.de/e/33e7b73c38a6e23f",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercat-medieval-de-capdepera-2027-mallorca/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercat-medieval-de-capdepera-2027-mallorca/"
+    ],
+    "lat": 39.7023,
+    "lng": 3.4328
+  },
+  {
+    "id": "eu-source-e76aeeaf43baddf8",
+    "name": "Historische Tage Scherneck",
+    "type": "Markt",
+    "date": "2027-05-15 bis 2027-05-17",
+    "start": "2027-05-15",
+    "end": "2027-05-17",
+    "country": "Deutschland",
+    "city": "Augsburg",
+    "postcode": "",
+    "source": "https://fyndling.de/e/31b8035bfe877a4a",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 48.3690341,
+    "lng": 10.8979522
+  },
+  {
+    "id": "eu-source-2561d37ba961a923",
+    "name": "Nassaudag Breda",
+    "type": "Markt",
+    "date": "2027-05-17 bis 2027-05-17",
+    "start": "2027-05-17",
+    "end": "2027-05-17",
+    "country": "Niederlande",
+    "city": "Breda",
+    "postcode": "",
+    "source": "https://fyndling.de/e/c7e9bcaa6cf878de",
+    "website": "http://www.bredanassaustad.nl/nassaudag",
+    "websites": [
+      "http://www.bredanassaustad.nl/nassaudag"
+    ],
+    "lat": 51.5887845,
+    "lng": 4.7760237
+  },
+  {
+    "id": "eu-source-a09a2a76fd60318b",
+    "name": "Mercado Medieval de Behobia, Irún",
+    "type": "Markt",
+    "date": "2027-05-20 bis 2027-05-23",
+    "start": "2027-05-20",
+    "end": "2027-05-23",
+    "country": "Spanien",
+    "city": "Irun",
+    "postcode": "",
+    "source": "https://fyndling.de/e/cae378427111ae23",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-behobia-2027-irun-guipuzcoa/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-behobia-2027-irun-guipuzcoa/"
+    ],
+    "lat": 43.338283,
+    "lng": -1.797983
+  },
+  {
     "id": "eu-source-09c3f69011000e43",
     "name": "Mittelalterdorf Falkensteinsee",
     "type": "Markt",
@@ -1007,18 +5273,803 @@
     "lng": 8.53521
   },
   {
-    "id": "eu-source-7bbaeb7706fd17df",
-    "name": "Viking Rock Festival mit Mittelaltermarkt",
+    "id": "eu-source-cbeb5e4979682c23",
+    "name": "Kaeskoppenstad Alkmaar",
     "type": "Markt",
-    "date": "2027-05-21 bis 2027-05-23",
-    "start": "2027-05-21",
-    "end": "2027-05-23",
-    "country": "Schweiz",
-    "city": "Neues OK",
+    "date": "2027-06-05 bis 2027-06-06",
+    "start": "2027-06-05",
+    "end": "2027-06-06",
+    "country": "Niederlande",
+    "city": "Alkmaar",
     "postcode": "",
-    "source": "https://fyndling.de/e/bd4d0e5aca09a15c",
-    "lat": 47.5436323,
-    "lng": 8.5752465
+    "source": "https://fyndling.de/e/16ef6a0f2eb83945",
+    "website": "http://www.kaeskoppenstad.nl/",
+    "websites": [
+      "http://www.kaeskoppenstad.nl/"
+    ],
+    "lat": 52.6008538,
+    "lng": 4.8170994
+  },
+  {
+    "id": "eu-source-81b6c550651dcb75",
+    "name": "Slag om Bourtange 1640",
+    "type": "Markt",
+    "date": "2027-06-05 bis 2027-06-06",
+    "start": "2027-06-05",
+    "end": "2027-06-06",
+    "country": "Niederlande",
+    "city": "Bourtange",
+    "postcode": "",
+    "source": "https://fyndling.de/e/fc5936a8b7bd06d6",
+    "website": "https://www.bourtange.nl/",
+    "websites": [
+      "https://www.bourtange.nl/"
+    ],
+    "lat": 53.0067206,
+    "lng": 7.1920883
+  },
+  {
+    "id": "eu-source-0d858d90407a0514",
+    "name": "Greenfield Festival mit Mittelaltermarkt",
+    "type": "Markt",
+    "date": "2027-06-09 bis 2027-06-12",
+    "start": "2027-06-09",
+    "end": "2027-06-12",
+    "country": "Schweiz",
+    "city": "Interlaken",
+    "postcode": "",
+    "source": "https://fyndling.de/e/aa796f96b99d956a",
+    "website": "http://www.corvus-nidum.ch",
+    "websites": [
+      "http://www.corvus-nidum.ch"
+    ],
+    "lat": 46.6855231,
+    "lng": 7.8585139
+  },
+  {
+    "id": "eu-source-e2a584d6e5dbd986",
+    "name": "Mercat del Llaurador de Oliva",
+    "type": "Markt",
+    "date": "2027-06-11 bis 2027-06-13",
+    "start": "2027-06-11",
+    "end": "2027-06-13",
+    "country": "Spanien",
+    "city": "Oliva",
+    "postcode": "",
+    "source": "https://fyndling.de/e/55773a88b7591530",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercat-del-llaurador-de-oliva-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercat-del-llaurador-de-oliva-2027/"
+    ],
+    "lat": 38.919,
+    "lng": -0.1183
+  },
+  {
+    "id": "eu-source-9a1445ecda443db9",
+    "name": "Hanzefeest Doesburg",
+    "type": "Markt",
+    "date": "2027-06-12 bis 2027-06-12",
+    "start": "2027-06-12",
+    "end": "2027-06-12",
+    "country": "Niederlande",
+    "city": "Doesburg",
+    "postcode": "",
+    "source": "https://fyndling.de/e/b2c6fa540ccacbd4",
+    "website": "https://doesburgsehanzefeesten.nl/",
+    "websites": [
+      "https://doesburgsehanzefeesten.nl/"
+    ],
+    "lat": 52.0139605,
+    "lng": 6.1393699
+  },
+  {
+    "id": "eu-source-ba83184b97a567cc",
+    "name": "ANNO 1127 - Walkenried",
+    "type": "Markt",
+    "date": "2027-06-26 bis 2027-06-27",
+    "start": "2027-06-26",
+    "end": "2027-06-27",
+    "country": "Deutschland",
+    "city": "Walkenried",
+    "postcode": "",
+    "source": "https://fyndling.de/e/0ae9647045e3edb9",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.5880823,
+    "lng": 10.6160849
+  },
+  {
+    "id": "eu-source-6cb9109a1e468d5a",
+    "name": "Spectaculum gebhardi hagensis",
+    "type": "Markt",
+    "date": "2027-06-26 bis 2027-06-27",
+    "start": "2027-06-26",
+    "end": "2027-06-27",
+    "country": "Deutschland",
+    "city": "Salzgitter",
+    "postcode": "",
+    "source": "https://fyndling.de/e/16176f90a0ebea22",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 52.1503721,
+    "lng": 10.3593147
+  },
+  {
+    "id": "eu-source-87ccdd1c01213fd5",
+    "name": "Slag om Doornenburg Kasteel",
+    "type": "Markt",
+    "date": "2027-07-03 bis 2027-07-04",
+    "start": "2027-07-03",
+    "end": "2027-07-04",
+    "country": "Niederlande",
+    "city": "Doornenburg",
+    "postcode": "",
+    "source": "https://fyndling.de/e/522bbd758ff66d35",
+    "website": "https://www.facebook.com/SlagomDoornenburg/",
+    "websites": [
+      "https://www.facebook.com/SlagomDoornenburg/"
+    ],
+    "lat": 51.8901756,
+    "lng": 6.0015443
+  },
+  {
+    "id": "eu-source-a18c79d1fa69f48b",
+    "name": "Ter Quabeke",
+    "type": "Markt",
+    "date": "2027-07-03 bis 2027-07-04",
+    "start": "2027-07-03",
+    "end": "2027-07-04",
+    "country": "Belgien",
+    "city": "Boutersem",
+    "postcode": "",
+    "source": "https://fyndling.de/e/e24145dc433592fa",
+    "website": "https://www.facebook.com/events/streekcaf%C3%A9-ter-quabeecke/ter-quabeke/1379069432529078/?__cft__%5b0%5d=AZWvmE3xRjmniQTVAdr2dvplVNGqqaCJCTBzScJuUvUZeoE0uLaCiKVdX8JFqpIjXhKICCfinhE3Do234-duripDKMYkcAlfz9x42Ex3Ttj2qmuBzZF-R9k5ZVSBUC8E0YxK_Cf-c7ZuM80ROywDbq3l&__tn__=-UK-R",
+    "websites": [
+      "https://www.facebook.com/events/streekcaf%C3%A9-ter-quabeecke/ter-quabeke/1379069432529078/?__cft__%5b0%5d=AZWvmE3xRjmniQTVAdr2dvplVNGqqaCJCTBzScJuUvUZeoE0uLaCiKVdX8JFqpIjXhKICCfinhE3Do234-duripDKMYkcAlfz9x42Ex3Ttj2qmuBzZF-R9k5ZVSBUC8E0YxK_Cf-c7ZuM80ROywDbq3l&__tn__=-UK-R"
+    ],
+    "lat": 50.8399894,
+    "lng": 4.8321318
+  },
+  {
+    "id": "eu-source-f946e253541b02b3",
+    "name": "8.Lager für Lagernde",
+    "type": "Markt",
+    "date": "2027-07-08 bis 2027-07-11",
+    "start": "2027-07-08",
+    "end": "2027-07-11",
+    "country": "Schweiz",
+    "city": "Bauma ZH",
+    "postcode": "",
+    "source": "https://fyndling.de/e/914ace0ac13e54ea",
+    "website": "https://forms.gle/TF9Q5DpYxFoeyNWw6",
+    "websites": [
+      "https://forms.gle/TF9Q5DpYxFoeyNWw6"
+    ],
+    "lat": 47.3677633,
+    "lng": 8.8792873
+  },
+  {
+    "id": "eu-source-79bf444692bab58e",
+    "name": "Middeleeuws Montfort",
+    "type": "Markt",
+    "date": "2027-07-17 bis 2027-07-18",
+    "start": "2027-07-17",
+    "end": "2027-07-18",
+    "country": "Niederlande",
+    "city": "Montfort",
+    "postcode": "",
+    "source": "https://fyndling.de/e/fced715f86181a8a",
+    "website": "https://www.middeleeuwsmontfort.nl/",
+    "websites": [
+      "https://www.middeleeuwsmontfort.nl/"
+    ],
+    "lat": 51.1294393,
+    "lng": 5.94533
+  },
+  {
+    "id": "eu-source-47419dc610f06339",
+    "name": "Drachenfest",
+    "type": "Markt",
+    "date": "2027-07-26 bis 2027-08-01",
+    "start": "2027-07-26",
+    "end": "2027-08-01",
+    "country": "Deutschland",
+    "city": "Waldeck",
+    "postcode": "",
+    "source": "https://fyndling.de/e/69543be62df83766",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.2425113,
+    "lng": 9.0381211
+  },
+  {
+    "id": "eu-source-435a3bbc820aa99f",
+    "name": "ConQuest of Mythodea",
+    "type": "Markt",
+    "date": "2027-08-02 bis 2027-08-08",
+    "start": "2027-08-02",
+    "end": "2027-08-08",
+    "country": "Deutschland",
+    "city": "Landesbergen",
+    "postcode": "",
+    "source": "https://fyndling.de/e/94f4c04717033801",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 52.5610203,
+    "lng": 9.1238142
+  },
+  {
+    "id": "eu-source-8dea0d06594b88db",
+    "name": "Coopluydenmarkt Appingedam",
+    "type": "Markt",
+    "date": "2027-08-06 bis 2027-08-06",
+    "start": "2027-08-06",
+    "end": "2027-08-06",
+    "country": "Niederlande",
+    "city": "Appingedam",
+    "postcode": "",
+    "source": "https://fyndling.de/e/437df1ed82e0f708",
+    "website": "https://www.facebook.com/groups/168164969879250/user/100001207808450/?__cft__%5b0%5d=AZWvmE3xRjmniQTVAdr2dvplVNGqqaCJCTBzScJuUvUZeoE0uLaCiKVdX8JFqpIjXhKICCfinhE3Do234-duripDKMYkcAlfz9x42Ex3Ttj2qmuBzZF-R9k5ZVSBUC8E0YxK_Cf-c7ZuM80ROywDbq3l&__tn__=-%5dK-R",
+    "websites": [
+      "https://www.facebook.com/groups/168164969879250/user/100001207808450/?__cft__%5b0%5d=AZWvmE3xRjmniQTVAdr2dvplVNGqqaCJCTBzScJuUvUZeoE0uLaCiKVdX8JFqpIjXhKICCfinhE3Do234-duripDKMYkcAlfz9x42Ex3Ttj2qmuBzZF-R9k5ZVSBUC8E0YxK_Cf-c7ZuM80ROywDbq3l&__tn__=-%5dK-R"
+    ],
+    "lat": 53.3203563,
+    "lng": 6.8577654
+  },
+  {
+    "id": "eu-source-57cf5cfdeb222ffb",
+    "name": "MPS Weil am Rhein",
+    "type": "Markt",
+    "date": "2027-08-14 bis 2027-08-15",
+    "start": "2027-08-14",
+    "end": "2027-08-15",
+    "country": "Deutschland",
+    "city": "Weil am Rhein",
+    "postcode": "",
+    "source": "https://fyndling.de/e/7d898621545690bd",
+    "website": "https://www.spectaculum.de",
+    "websites": [
+      "https://www.spectaculum.de"
+    ],
+    "lat": 47.6056484,
+    "lng": 7.6120793
+  },
+  {
+    "id": "eu-source-99a79c395ffa3ab4",
+    "name": "Mittelalterliches Markttreiben",
+    "type": "Markt",
+    "date": "2027-08-28 bis 2027-08-29",
+    "start": "2027-08-28",
+    "end": "2027-08-29",
+    "country": "Deutschland",
+    "city": "Hannover",
+    "postcode": "30629",
+    "source": "https://fyndling.de/e/11472d7f579f9dca",
+    "venue": "Am blauen See Hannover-Misburg",
+    "lat": 52.3966547,
+    "lng": 9.8646569
+  },
+  {
+    "id": "eu-source-863ca2e15907e3b7",
+    "name": "Mittelaltertage Burg Gutenberg",
+    "type": "Markt",
+    "date": "2027-09-04 bis 2027-09-05",
+    "start": "2027-09-04",
+    "end": "2027-09-05",
+    "country": "Liechtenstein",
+    "city": "Balzers",
+    "postcode": "",
+    "source": "https://fyndling.de/e/2874a4cf58d8b682",
+    "website": "https://mittelaltertage-gutenberg.li/",
+    "websites": [
+      "https://mittelaltertage-gutenberg.li/"
+    ],
+    "lat": 47.0688822,
+    "lng": 9.506159
+  },
+  {
+    "id": "eu-source-6a63e5b84f4096fe",
+    "name": "31e editie Middeleeuws",
+    "type": "Markt",
+    "date": "2027-09-04 bis 2027-09-05",
+    "start": "2027-09-04",
+    "end": "2027-09-05",
+    "country": "Niederlande",
+    "city": "Ter Apel",
+    "postcode": "",
+    "source": "https://fyndling.de/e/55c6f3a681c2b016",
+    "website": "https://middeleeuwsterapel.nl/",
+    "websites": [
+      "https://middeleeuwsterapel.nl/"
+    ],
+    "lat": 52.8742433,
+    "lng": 7.0617746
+  },
+  {
+    "id": "eu-source-9bc10c092a608936",
+    "name": "Mittelaltermarkt Schloss",
+    "type": "Markt",
+    "date": "2027-09-10 bis 2027-09-12",
+    "start": "2027-09-10",
+    "end": "2027-09-12",
+    "country": "Schweiz",
+    "city": "Lenzburg AG",
+    "postcode": "",
+    "source": "https://fyndling.de/e/421319c3d725a967",
+    "website": "http://www.museumaargau.ch/schloss-lenzburg",
+    "websites": [
+      "http://www.museumaargau.ch/schloss-lenzburg"
+    ],
+    "lat": 47.3873136,
+    "lng": 8.1821873
+  },
+  {
+    "id": "eu-source-fff8bdbce91c773b",
+    "name": "Mittelaltermarkt im Park Seleger Moor",
+    "type": "Markt",
+    "date": "2027-09-18 bis 2027-09-19",
+    "start": "2027-09-18",
+    "end": "2027-09-19",
+    "country": "Schweiz",
+    "city": "Rifferswil",
+    "postcode": "",
+    "source": "https://fyndling.de/e/dbe143b2e00f3a09",
+    "website": "http://www.selegermoor.ch",
+    "websites": [
+      "http://www.selegermoor.ch"
+    ],
+    "lat": 47.241563,
+    "lng": 8.4971398
+  },
+  {
+    "id": "eu-source-bb4180f0e5018ab1",
+    "name": "Mercado Medieval de Vitoria-Gasteiz",
+    "type": "Markt",
+    "date": "2027-09-24 bis 2027-09-26",
+    "start": "2027-09-24",
+    "end": "2027-09-26",
+    "country": "Spanien",
+    "city": "Vitoria",
+    "postcode": "",
+    "source": "https://fyndling.de/e/45d7b8d17533a25f",
+    "website": "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-vitoria-gasteiz-2027/",
+    "websites": [
+      "https://demercadosmedievales.info/mercadomedieval/mercado-medieval-de-vitoria-gasteiz-2027/"
+    ],
+    "lat": 42.848733,
+    "lng": -2.676053
+  },
+  {
+    "id": "eu-source-3c75c293cda134ab",
+    "name": "Historica - Festival",
+    "type": "Markt",
+    "date": "2027-10-16 bis 2027-10-17",
+    "start": "2027-10-16",
+    "end": "2027-10-17",
+    "country": "Deutschland",
+    "city": "Kassel",
+    "postcode": "",
+    "source": "https://fyndling.de/e/a0c4d470a853611f",
+    "website": "https://mytholon.com/5vents/index.php",
+    "websites": [
+      "https://mytholon.com/5vents/index.php"
+    ],
+    "lat": 51.3157833,
+    "lng": 9.4978479
+  },
+  {
+    "id": "eu-source-3e1c670da1818f59",
+    "name": "Zotte Zaterdag ambachtsmarkt",
+    "type": "Markt",
+    "date": "2027-10-16 bis 2027-10-16",
+    "start": "2027-10-16",
+    "end": "2027-10-16",
+    "country": "Niederlande",
+    "city": "Gouda",
+    "postcode": "",
+    "source": "https://fyndling.de/e/ba3b399068b40f25",
+    "website": "https://www.zottezaterdag.nl/",
+    "websites": [
+      "https://www.zottezaterdag.nl/"
+    ],
+    "lat": 52.0114922,
+    "lng": 4.7106094
+  },
+  {
+    "id": "eu-source-e07cd4d9b435628b",
+    "name": "Mittelaltermarkt Bremgarten",
+    "type": "Markt",
+    "date": "2027-10-22 bis 2027-10-24",
+    "start": "2027-10-22",
+    "end": "2027-10-24",
+    "country": "Schweiz",
+    "city": "Bremgarten AG",
+    "postcode": "",
+    "source": "https://fyndling.de/e/69155e9866b96e26",
+    "website": "https://mittelalter-bremgarten.ch",
+    "websites": [
+      "https://mittelalter-bremgarten.ch"
+    ],
+    "lat": 47.3514557,
+    "lng": 8.3423906,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-10-22",
+          "open": "16:00",
+          "close": "20:00"
+        },
+        {
+          "date": "2027-10-23",
+          "open": "10:00",
+          "close": "20:00"
+        },
+        {
+          "date": "2027-10-24",
+          "open": "10:00",
+          "close": "17:00"
+        }
+      ],
+      "source": "https://mittelalter-bremgarten.ch",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-558ed002ac92a7ed",
+    "name": "Historisches Handwerk Bremgarten am Markt der Vielfalt",
+    "type": "Markt",
+    "date": "2027-10-23 bis 2027-10-24",
+    "start": "2027-10-23",
+    "end": "2027-10-24",
+    "country": "Schweiz",
+    "city": "Bremgarten AG",
+    "postcode": "",
+    "source": "https://fyndling.de/e/35527eefedff0f4e",
+    "website": "https://historisches-handwerk.ch",
+    "websites": [
+      "https://historisches-handwerk.ch"
+    ],
+    "lat": 47.3514557,
+    "lng": 8.3423906,
+    "hoursReview": {
+      "status": "pending",
+      "dailyHours": [
+        {
+          "date": "2027-10-23",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "date": "2027-10-24",
+          "open": "10:00",
+          "close": "17:00"
+        }
+      ],
+      "source": "https://historisches-handwerk.ch",
+      "method": "event-jsonld-or-labelled-day-text"
+    }
+  },
+  {
+    "id": "eu-source-1354c400b5f693fe",
+    "name": "Weihnachtsmarkt der Sinne mit Mittelaltermarkt",
+    "type": "Markt",
+    "date": "2027-12-03 bis 2027-12-05",
+    "start": "2027-12-03",
+    "end": "2027-12-05",
+    "country": "Schweiz",
+    "city": "Zofingen AG",
+    "postcode": "",
+    "source": "https://fyndling.de/e/5f5e2308f04db5de",
+    "website": "https://www.weihnachtsmarkt-der-sinne.ch/",
+    "websites": [
+      "https://www.weihnachtsmarkt-der-sinne.ch/"
+    ],
+    "lat": 47.288491,
+    "lng": 7.9458259
+  },
+  {
+    "id": "eu-source-a7304eef55d65efa",
+    "name": "Mittelalterliche Tafeley",
+    "type": "Markt",
+    "date": "2027-01-16 bis 2027-01-16",
+    "start": "2027-01-16",
+    "end": "2027-01-16",
+    "country": "Deutschland",
+    "city": "Huy-Dedeleben",
+    "postcode": "38836",
+    "source": "https://fyndling.de/e/89a1d0b659baf9f0",
+    "lat": 52.0377006,
+    "lng": 10.8882252
+  },
+  {
+    "id": "eu-source-9fc4bb69d942d2a4",
+    "name": "Burgkurzweyl zu Cullesheym",
+    "type": "Markt",
+    "date": "2027-05-01 bis 2027-05-02",
+    "start": "2027-05-01",
+    "end": "2027-05-02",
+    "country": "Deutschland",
+    "city": "Külsheim",
+    "postcode": "97900",
+    "source": "https://fyndling.de/e/a5d68571f174107a",
+    "lat": 49.6729518,
+    "lng": 9.5073805
+  },
+  {
+    "id": "eu-source-d77e4a080c244b99",
+    "name": "Aethercircus Steampunk Festival",
+    "type": "Markt",
+    "date": "2027-05-07 bis 2027-05-09",
+    "start": "2027-05-07",
+    "end": "2027-05-09",
+    "country": "Deutschland",
+    "city": "Buxtehude",
+    "postcode": "21614",
+    "source": "https://fyndling.de/e/a3218d3a80985816",
+    "lat": 53.4629121,
+    "lng": 9.692253
+  },
+  {
+    "id": "eu-source-6ca2c8e18e4f4c6f",
+    "name": "Mittelalterfest in Klosterneuburg",
+    "type": "Markt",
+    "date": "2027-05-08 bis 2027-05-09",
+    "start": "2027-05-08",
+    "end": "2027-05-09",
+    "country": "Österreich",
+    "city": "Klosterneuburg",
+    "postcode": "",
+    "source": "https://fyndling.de/e/12898c0be2a114a8",
+    "venue": "Klosterneuburg",
+    "lat": 48.3066203,
+    "lng": 16.3255115
+  },
+  {
+    "id": "eu-source-4b5d27dc47ec34e0",
+    "name": "Kivelingsfest - das historisches Volksfest",
+    "type": "Markt",
+    "date": "2027-05-15 bis 2027-05-17",
+    "start": "2027-05-15",
+    "end": "2027-05-17",
+    "country": "Deutschland",
+    "city": "Lingen (Ems)",
+    "postcode": "49808",
+    "source": "https://fyndling.de/e/2fbd7c59e6b16664",
+    "lat": 52.5389063,
+    "lng": 7.2821011
+  },
+  {
+    "id": "eu-source-7570d5da5cfbecb5",
+    "name": "Lenzen 929 - Schlacht um",
+    "type": "Markt",
+    "date": "2027-05-28 bis 2027-05-30",
+    "start": "2027-05-28",
+    "end": "2027-05-30",
+    "country": "Deutschland",
+    "city": "Lenzen (Elbe)",
+    "postcode": "19309",
+    "source": "https://fyndling.de/e/4bda4705b8f55637",
+    "lat": 53.0924565,
+    "lng": 11.4941691
+  },
+  {
+    "id": "eu-source-5ffe953fa9624b78",
+    "name": "Mittelaltermarkt",
+    "type": "Markt",
+    "date": "2027-06-12 bis 2027-06-13",
+    "start": "2027-06-12",
+    "end": "2027-06-13",
+    "country": "Deutschland",
+    "city": "Grefrath",
+    "postcode": "47929",
+    "source": "https://fyndling.de/e/72ecad5069e497fd",
+    "lat": 51.3419686,
+    "lng": 6.3466638
+  },
+  {
+    "id": "eu-source-8f6c47d350bb94f7",
+    "name": "fête Médiévale de Chérencé-le-Héron",
+    "type": "Markt",
+    "date": "2027-06-12 bis 2027-06-13",
+    "start": "2027-06-12",
+    "end": "2027-06-13",
+    "country": "Frankreich",
+    "city": "Chérencé-le-Héron",
+    "postcode": "50800",
+    "source": "https://fyndling.de/e/aea16fdc534abcaf",
+    "lat": 48.800761,
+    "lng": -1.195406
+  },
+  {
+    "id": "eu-source-1c13240f4295e594",
+    "name": "9. Lager für Lagernde - Heerlager und Lagergruppen",
+    "type": "Markt",
+    "date": "2027-06-22 bis 2027-06-27",
+    "start": "2027-06-22",
+    "end": "2027-06-27",
+    "country": "Schweiz",
+    "city": "Liebistorf FR",
+    "postcode": "3213",
+    "source": "https://fyndling.de/e/94411823d5b1b53b",
+    "lat": 46.9081988,
+    "lng": 7.194163
+  },
+  {
+    "id": "eu-source-9595f6dbe1428771",
+    "name": "The Viking Festival",
+    "type": "Markt",
+    "date": "2027-06-26 bis 2027-06-27",
+    "start": "2027-06-26",
+    "end": "2027-06-27",
+    "country": "Vereinigtes Königreich",
+    "city": "Derby",
+    "postcode": "DE21 7BW",
+    "source": "https://fyndling.de/e/1c9642258cf6fb39",
+    "lat": 52.94157,
+    "lng": -1.3875995
+  },
+  {
+    "id": "eu-source-74894a03b4c80f83",
+    "name": "MPS - Mittelalterliches Phantasie Spectaculum",
+    "type": "Markt",
+    "date": "2027-06-26 bis 2027-06-27",
+    "start": "2027-06-26",
+    "end": "2027-06-27",
+    "country": "Deutschland",
+    "city": "Weil am Rhein",
+    "postcode": "79576",
+    "source": "https://fyndling.de/e/3c0f59414e33343c",
+    "lat": 47.6059875,
+    "lng": 7.6109566
+  },
+  {
+    "id": "eu-source-0b8815e7bc479702",
+    "name": "Historisches Marktplatzfest",
+    "type": "Markt",
+    "date": "2027-07-09 bis 2027-07-11",
+    "start": "2027-07-09",
+    "end": "2027-07-11",
+    "country": "Deutschland",
+    "city": "Waldkirch",
+    "postcode": "79183",
+    "source": "https://fyndling.de/e/e07c3f0980294b9d",
+    "lat": 48.0894245,
+    "lng": 7.9696516
+  },
+  {
+    "id": "eu-source-9e6fb9af1b8c6964",
+    "name": "Fête médiévale Labeuvriere",
+    "type": "Markt",
+    "date": "2027-07-24 bis 2027-07-25",
+    "start": "2027-07-24",
+    "end": "2027-07-25",
+    "country": "Frankreich",
+    "city": "Labeuvrière",
+    "postcode": "62122",
+    "source": "https://fyndling.de/e/61789d47eefe5e57",
+    "lat": 50.5221454,
+    "lng": 2.5405902
+  },
+  {
+    "id": "eu-source-a67277e492d3920d",
+    "name": "Campement médiéval Château de Ranrouêt",
+    "type": "Markt",
+    "date": "2027-08-07 bis 2027-08-08",
+    "start": "2027-08-07",
+    "end": "2027-08-08",
+    "country": "Frankreich",
+    "city": "Herbignac",
+    "postcode": "44410",
+    "source": "https://fyndling.de/e/6cdf5ca494819994",
+    "lat": 47.445030368544,
+    "lng": -2.2991245161819
+  },
+  {
+    "id": "eu-source-fa11579cf6ed2938",
+    "name": "Historienspektakel Fort Kugelbake",
+    "type": "Markt",
+    "date": "2027-08-12 bis 2027-08-14",
+    "start": "2027-08-12",
+    "end": "2027-08-14",
+    "country": "Deutschland",
+    "city": "Cuxhaven",
+    "postcode": "27454",
+    "source": "https://fyndling.de/e/bf86e71240052d61",
+    "lat": 53.8255062,
+    "lng": 8.6939846
+  },
+  {
+    "id": "eu-source-c9c5d64a5de00b6c",
+    "name": "Mittelalter-Advent",
+    "type": "Markt",
+    "date": "2027-11-26 bis 2027-11-28",
+    "start": "2027-11-26",
+    "end": "2027-11-28",
+    "country": "Deutschland",
+    "city": "Herne",
+    "postcode": "44629",
+    "source": "https://fyndling.de/e/341db559568dfd2a",
+    "lat": 51.5495541,
+    "lng": 7.2099072
+  },
+  {
+    "id": "eu-source-3682441fe3f10a9e",
+    "name": "Mittelaltermarkt Schloss",
+    "type": "Markt",
+    "date": "2027-04-16 bis 2027-04-18",
+    "start": "2027-04-16",
+    "end": "2027-04-18",
+    "country": "Schweiz",
+    "city": "Laupen BE",
+    "postcode": "",
+    "source": "https://fyndling.de/e/f79b2a4aa9d5b4aa",
+    "lat": 46.9033021,
+    "lng": 7.239642
+  },
+  {
+    "id": "eu-source-f5fb698c0a76332a",
+    "name": "Quaeye Werelt kasteel Sterckshof Deurne/ Antwerpen",
+    "type": "Markt",
+    "date": "2027-06-05 bis 2027-06-06",
+    "start": "2027-06-05",
+    "end": "2027-06-06",
+    "country": "Belgien",
+    "city": "Antwerpen",
+    "postcode": "",
+    "source": "https://fyndling.de/e/6e6e0078e3e772d1",
+    "lat": 51.2211097,
+    "lng": 4.3997081
+  },
+  {
+    "id": "eu-source-3b852f2ee399f0c2",
+    "name": "Middeleeuwse adelmiddag Kasteel Wijchen, Wijchen Marcilius van Inghen groep",
+    "type": "Markt",
+    "date": "2027-08-12 bis 2027-08-12",
+    "start": "2027-08-12",
+    "end": "2027-08-12",
+    "country": "Niederlande",
+    "city": "Wijchen",
+    "postcode": "",
+    "source": "https://fyndling.de/e/7119b6bac83c2555",
+    "lat": 51.8202529,
+    "lng": 5.6960903
+  },
+  {
+    "id": "eu-source-8aa4361220b5a391",
+    "name": "Condacum Vivit 25",
+    "type": "Markt",
+    "date": "2027-08-14 bis 2027-08-15",
+    "start": "2027-08-14",
+    "end": "2027-08-15",
+    "country": "Belgien",
+    "city": "Antwerpen",
+    "postcode": "",
+    "source": "https://fyndling.de/e/3e48627a83af1358",
+    "lat": 51.2211097,
+    "lng": 4.3997081
+  },
+  {
+    "id": "eu-source-498ff7a6cecdc6a5",
+    "name": "Dikke Tinne festival",
+    "type": "Markt",
+    "date": "2027-09-03 bis 2027-09-05",
+    "start": "2027-09-03",
+    "end": "2027-09-05",
+    "country": "Niederlande",
+    "city": "Hattem",
+    "postcode": "",
+    "source": "https://fyndling.de/e/fb43095df361ffc3",
+    "lat": 52.4773176,
+    "lng": 6.0560015
   },
   {
     "id": "eu-source-7fa5ad238dafe613",
@@ -1037,20 +6088,18 @@
     ]
   },
   {
-    "id": "eu-source-1cc54c004ef71e30",
-    "name": "Mittelaltermarkt im Park Seleger Moor Geplant!",
+    "id": "eu-source-610bccb5889d90b6",
+    "name": "Mittelalterspektakel Biel/Nidau",
     "type": "Markt",
-    "date": "2027-09-18 bis 2027-09-19",
-    "start": "2027-09-18",
+    "date": "2027-09-17 bis 2027-09-19",
+    "start": "2027-09-17",
     "end": "2027-09-19",
     "country": "Schweiz",
-    "city": "im Park Seleger Moor Geplant!",
+    "city": "Biel-Nidau",
     "postcode": "",
-    "source": "https://fyndling.de/e/dbe143b2e00f3a09",
-    "website": "http://www.selegermoor.ch",
-    "websites": [
-      "http://www.selegermoor.ch"
-    ]
+    "source": "https://fyndling.de/e/2d811daec447e07b",
+    "lat": 47.1250287,
+    "lng": 7.241157
   },
   {
     "id": "eu-source-4bbdb1268869059c",
@@ -1081,18 +6130,6 @@
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
-    "id": "mittelalterkalender-26bce6f417076ed2",
-    "name": "Burgkurzweyl zu Cullesheym",
-    "type": "Markt",
-    "date": "2027-05-01 bis 2027-05-02",
-    "start": "2027-05-01",
-    "end": "2027-05-02",
-    "country": "Deutschland",
-    "city": "Külsheim",
-    "postcode": "97900",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
     "id": "mittelalterkalender-b436bec0a63f9ef6",
     "name": "Burgkurzweyl zu Cullesheym",
     "type": "Markt",
@@ -1117,18 +6154,6 @@
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
-    "id": "mittelalterkalender-b3ce591f0d16264b",
-    "name": "Historisches Marktplatzfest",
-    "type": "Markt",
-    "date": "2027-07-09 bis 2027-07-11",
-    "start": "2027-07-09",
-    "end": "2027-07-11",
-    "country": "Deutschland",
-    "city": "Waldkirch",
-    "postcode": "79183",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
     "id": "mittelalterkalender-4523d169f38a30ef",
     "name": "Reichsstadtfest Heidelsheim",
     "type": "Markt",
@@ -1150,30 +6175,6 @@
     "country": "Deutschland",
     "city": "Angelbachtal",
     "postcode": "74918",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
-    "id": "mittelalterkalender-7b1706ac674202d9",
-    "name": "Aethercircus Steampunk Festival",
-    "type": "Markt",
-    "date": "2027-05-07 bis 2027-05-09",
-    "start": "2027-05-07",
-    "end": "2027-05-09",
-    "country": "Deutschland",
-    "city": "Buxtehude",
-    "postcode": "21614",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
-    "id": "mittelalterkalender-397b9a2b854b3b4e",
-    "name": "Kivelingsfest - das historisches Volksfest",
-    "type": "Markt",
-    "date": "2027-05-15 bis 2027-05-17",
-    "start": "2027-05-15",
-    "end": "2027-05-17",
-    "country": "Deutschland",
-    "city": "Lingen (Ems)",
-    "postcode": "49808",
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
@@ -1297,18 +6298,6 @@
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
-    "id": "mittelalterkalender-bc4baee81bab544a",
-    "name": "Mittelalterliche Tafeley",
-    "type": "Markt",
-    "date": "2027-01-16 bis 2027-01-16",
-    "start": "2027-01-16",
-    "end": "2027-01-16",
-    "country": "Deutschland",
-    "city": "Huy-Dedeleben",
-    "postcode": "38836",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
     "id": "mittelalterkalender-3697d2fe5a49f0ef",
     "name": "Mittelalterliche Tafeley",
     "type": "Markt",
@@ -1390,18 +6379,6 @@
     "country": "Deutschland",
     "city": "Greifenstein",
     "postcode": "35753",
-    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
-  },
-  {
-    "id": "mittelalterkalender-b9add4f243a16e3d",
-    "name": "Mittelalter-Advent",
-    "type": "Markt",
-    "date": "2027-11-26 bis 2027-11-28",
-    "start": "2027-11-26",
-    "end": "2027-11-28",
-    "country": "Deutschland",
-    "city": "Herne",
-    "postcode": "44629",
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
@@ -1609,6 +6586,78 @@
     "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
   },
   {
+    "id": "mittelalterkalender-59f13acc943ff431",
+    "name": "MPS - Mittelalterliches Phantasie Spectaculum",
+    "type": "Markt",
+    "date": "2027-08-14 bis 2027-08-15",
+    "start": "2027-08-14",
+    "end": "2027-08-15",
+    "country": "Deutschland",
+    "city": "Weil am Rhein",
+    "postcode": "79576",
+    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
+  },
+  {
+    "id": "mittelalterkalender-0481d452ae229879",
+    "name": "Retro-MPS - Mittelalterliches Phantasie Spectaculum",
+    "type": "Markt",
+    "date": "2027-09-25 bis 2027-09-26",
+    "start": "2027-09-25",
+    "end": "2027-09-26",
+    "country": "Deutschland",
+    "city": "Borken",
+    "postcode": "46325",
+    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2027-nach-bundesland.php"
+  },
+  {
+    "id": "mittelalterkalender-d91303d0dbaa9960",
+    "name": "Mittelalterliches Spektakulum Angelbachtal",
+    "type": "Markt",
+    "date": "2028-08-12 bis 2028-08-13",
+    "start": "2028-08-12",
+    "end": "2028-08-13",
+    "country": "Deutschland",
+    "city": "Angelbachtal",
+    "postcode": "74918",
+    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2028-nach-bundesland.php"
+  },
+  {
+    "id": "mittelalterkalender-cf359c56a890f935",
+    "name": "Fleckenmauerfest",
+    "type": "Markt",
+    "date": "2028-09-08 bis 2028-09-10",
+    "start": "2028-09-08",
+    "end": "2028-09-10",
+    "country": "Deutschland",
+    "city": "Flörsheim-Dalsheim",
+    "postcode": "67592",
+    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2028-nach-bundesland.php"
+  },
+  {
+    "id": "mittelalterkalender-cab125426f033301",
+    "name": "Dresdner Rauhnächte",
+    "type": "Markt",
+    "date": "2028-01-01 bis 2028-01-05",
+    "start": "2028-01-01",
+    "end": "2028-01-05",
+    "country": "Deutschland",
+    "city": "Dresden",
+    "postcode": "01067",
+    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2028-nach-bundesland.php"
+  },
+  {
+    "id": "mittelalterkalender-8f420f096bc5ae60",
+    "name": "Heureka-Zunkftmarkt zum Peter & Paul - Fest",
+    "type": "Markt",
+    "date": "2028-06-30 bis 2028-07-02",
+    "start": "2028-06-30",
+    "end": "2028-07-02",
+    "country": "Deutschland",
+    "city": "Delitzsch",
+    "postcode": "04509",
+    "source": "https://www.mittelalterkalender.info/mittelaltermarkt/mittelalterfeste-2028-nach-bundesland.php"
+  },
+  {
     "id": "eu-source-d23363e2a21e77da",
     "name": "Marché médiéval d'Enter",
     "type": "Markt",
@@ -1619,17 +6668,5 @@
     "city": "Derendingen",
     "postcode": "",
     "source": "https://vehi-mercatus.fr/calendrier-des-marches/mittelaltermarkt-enter-2026/"
-  },
-  {
-    "id": "eu-source-80d77336404b0224",
-    "name": "Mittelaltermarkt Schloss",
-    "type": "Markt",
-    "date": "2027-04-16 bis 2027-04-18",
-    "start": "2027-04-16",
-    "end": "2027-04-18",
-    "country": "Schweiz",
-    "city": "Laupen BE Neues OK",
-    "postcode": "",
-    "source": "https://fyndling.de/e/8ee9268213454553"
   }
 ]
